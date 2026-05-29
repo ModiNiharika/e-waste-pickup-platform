@@ -1,3 +1,32 @@
+// ─── Reward points table (mirrors backend REWARD_POINTS) ─────────────────────
+const REWARD_POINTS_MAP = {
+    'Mobile':          200,
+    'Laptop':          500,
+    'Accessories':     50,
+    'Large Appliances': 1000,
+};
+
+function updateRewardPreview() {
+    const category = document.getElementById('category')?.value || 'Mobile';
+    const rawQty   = parseInt(document.getElementById('quantity')?.value) || 1;
+    const qty      = Math.max(1, rawQty);
+
+    // Clamp to minimum 1 in the input itself
+    const qtyEl = document.getElementById('quantity');
+    if (qtyEl && parseInt(qtyEl.value) < 1) qtyEl.value = 1;
+
+    const pts   = (REWARD_POINTS_MAP[category] || 0) * qty;
+    const ptsEl = document.getElementById('preview-pts');
+    if (!ptsEl) return;
+
+    ptsEl.textContent = pts.toLocaleString();
+
+    // Brief scale-up animation on change
+    ptsEl.classList.remove('pts-bump');
+    void ptsEl.offsetWidth; // force reflow so animation replays
+    ptsEl.classList.add('pts-bump');
+}
+
 // ─── Pre-fill from saved login ────────────────────────────────────────────────
 // Returns a YYYY-MM-DD string in the user's local timezone
 function localDateStr(date) {
@@ -28,14 +57,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Wire up live reward preview listeners
+    const categoryEl = document.getElementById('category');
+    const quantityEl = document.getElementById('quantity');
+    if (categoryEl) categoryEl.addEventListener('change', updateRewardPreview);
+    if (quantityEl) quantityEl.addEventListener('input',  updateRewardPreview);
+    updateRewardPreview(); // initialise with default values
+
     // Pre-fill and show context when user is logged in
     const user = typeof getUser === 'function' ? getUser() : null;
     if (user) {
         const nameEl2  = document.getElementById('fullName');
         const phoneEl2 = document.getElementById('phone');
-        // Strip non-digits from stored phone in case it was saved with formatting
-        if (nameEl2  && !nameEl2.value)  nameEl2.value  = user.full_name;
-        if (phoneEl2 && !phoneEl2.value) phoneEl2.value = (user.phone_number || '').replace(/\D/g, '');
+
+        if (nameEl2 && !nameEl2.value) {
+            nameEl2.value = user.full_name;
+        }
+        if (phoneEl2 && !phoneEl2.value) {
+            phoneEl2.value    = (user.phone_number || '').replace(/\D/g, '');
+            phoneEl2.readOnly = true;   // phone is identity — don't let user change it
+        }
 
         // Show the "scheduling as" context strip
         const strip     = document.getElementById('schedule-as-strip');
@@ -225,8 +266,13 @@ resetBtn.addEventListener('click', function () {
         const nameEl  = document.getElementById('fullName');
         const phoneEl = document.getElementById('phone');
         if (nameEl)  nameEl.value  = user.full_name;
-        if (phoneEl) phoneEl.value = (user.phone_number || '').replace(/\D/g, '');
+        if (phoneEl) {
+            phoneEl.value    = (user.phone_number || '').replace(/\D/g, '');
+            phoneEl.readOnly = true;
+        }
     }
+
+    updateRewardPreview(); // reset preview to default after form.reset()
 });
 
 // --- NEW HELPER FUNCTION ---

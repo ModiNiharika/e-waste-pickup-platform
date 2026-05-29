@@ -57,6 +57,61 @@
         margin-top: 5px;
         opacity: 0.8;
     }
+
+    /* ── Live reward preview ── */
+    .reward-preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, rgba(16,185,129,0.09), rgba(16,185,129,0.04));
+        border: 1px solid rgba(16,185,129,0.22);
+        border-radius: 14px;
+        padding: 13px 18px;
+        margin: 10px 0 6px;
+    }
+
+    .reward-preview-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+    .reward-preview-body { flex: 1; }
+
+    .reward-preview-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .reward-preview-pts {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        line-height: 1;
+        transition: transform 0.15s ease;
+    }
+
+    .reward-preview-pts.pts-bump {
+        animation: ptsBump 0.22s ease-out;
+    }
+
+    .reward-preview-sub {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    @keyframes ptsBump {
+        0%   { transform: scale(1.14); }
+        100% { transform: scale(1); }
+    }
+
+    /* ── Readonly field state ── */
+    input[readonly] {
+        opacity: 0.65;
+        cursor: not-allowed;
+        background: rgba(255,255,255,0.03) !important;
+    }
 </style>
 
 <body>
@@ -109,6 +164,17 @@
                             <input type="number" id="quantity" required min="1" value="1">
                         </div>
                     </div>
+
+                    <!-- Live reward estimate — updates as category/quantity change -->
+                    <div class="reward-preview" id="reward-preview">
+                        <span class="reward-preview-icon">&#127873;</span>
+                        <div class="reward-preview-body">
+                            <div class="reward-preview-label">Estimated Reward</div>
+                            <div class="reward-preview-pts" id="preview-pts">200</div>
+                            <div class="reward-preview-sub">pts &bull; multiplied by quantity</div>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <div class="input-group">
                             <label for="preferred-date">Preferred Pickup Date</label>

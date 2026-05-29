@@ -618,7 +618,15 @@
             <!-- State: Loading (skeleton cards injected by JS) -->
             <div id="state-loading" class="hidden"></div>
 
-            <!-- State: Not found -->
+            <!-- State: First-time user — logged in but no requests yet -->
+            <div id="state-first-time" class="state-box hidden">
+                <div class="empty-illustration">&#9851;&#65039;</div>
+                <p class="state-title">No pickups yet!</p>
+                <p>You haven&rsquo;t scheduled a pickup yet.<br>Start recycling today and earn reward points.</p>
+                <a href="schedule.html" class="empty-cta" style="margin-top:20px;display:inline-block">&#128666; Schedule Your First Pickup</a>
+            </div>
+
+            <!-- State: Not found (manual search) -->
             <div id="state-empty" class="state-box hidden">
                 <div class="empty-illustration">&#128237;</div>
                 <p class="state-title">No Requests Found</p>
@@ -640,10 +648,10 @@
                 <!-- Filter tabs (shown only for phone-based multi-result searches) -->
                 <div id="filter-tabs" class="filter-tabs hidden">
                     <button class="filter-btn active" data-filter="All">All</button>
-                    <button class="filter-btn" data-filter="Pending">Pending</button>
-                    <button class="filter-btn" data-filter="Accepted">Accepted</button>
+                    <button class="filter-btn" data-filter="Pending">Received</button>
+                    <button class="filter-btn" data-filter="Accepted">Confirmed</button>
                     <button class="filter-btn" data-filter="Pickup Scheduled">Scheduled</button>
-                    <button class="filter-btn" data-filter="Completed">Completed</button>
+                    <button class="filter-btn" data-filter="Completed">Recycled</button>
                     <button class="filter-btn" data-filter="Cancelled">Cancelled</button>
                 </div>
 

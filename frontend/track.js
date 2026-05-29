@@ -12,6 +12,28 @@ const CATEGORY_ICONS = {
 const STATUS_STEPS    = ['Pending', 'Accepted', 'Pickup Scheduled', 'Completed'];
 const STATUS_POSITION = { 'Pending': 0, 'Accepted': 1, 'Pickup Scheduled': 2, 'Completed': 3 };
 
+// Customer-facing labels — keep internal statuses unchanged for admin/API
+const FRIENDLY_STATUS = {
+    'Pending':          'Request Received',
+    'Accepted':         'Pickup Confirmed',
+    'Pickup Scheduled': 'Pickup Confirmed',
+    'Completed':        'Recycled Successfully',
+    'Cancelled':        'Cancelled',
+};
+
+// Short labels for the 4-step timeline (one per step, must stay distinct)
+const FRIENDLY_STEPS = ['Received', 'Confirmed', 'Scheduled', 'Recycled ✓'];
+
+// Short labels for filter tab text (data-filter values stay as backend statuses)
+const FILTER_TAB_LABELS = {
+    'All':             'All',
+    'Pending':         'Received',
+    'Accepted':        'Confirmed',
+    'Pickup Scheduled':'Scheduled',
+    'Completed':       'Recycled',
+    'Cancelled':       'Cancelled',
+};
+
 // ─── State ────────────────────────────────────────────────────────────────────
 
 let currentMode     = 'phone'; // 'phone' | 'id'
@@ -26,11 +48,12 @@ const searchError    = document.getElementById('search-error');
 const resultsSection = document.getElementById('results-section');
 const filterTabs     = document.getElementById('filter-tabs');
 
-const stateLoading   = document.getElementById('state-loading');
-const stateEmpty     = document.getElementById('state-empty');
-const stateError     = document.getElementById('state-error');
-const stateResults   = document.getElementById('state-results');
-const errorDetail    = document.getElementById('error-detail');
+const stateLoading    = document.getElementById('state-loading');
+const stateFirstTime  = document.getElementById('state-first-time');
+const stateEmpty      = document.getElementById('state-empty');
+const stateError      = document.getElementById('state-error');
+const stateResults    = document.getElementById('state-results');
+const errorDetail     = document.getElementById('error-detail');
 
 const statTotal      = document.getElementById('stat-total');
 const statActive     = document.getElementById('stat-active');
@@ -67,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneInput.value = user.phone_number;
         document.getElementById('hero-subtitle').textContent =
             `Welcome back, ${user.full_name || user.phone_number}! Your pickups are loading…`;
-        fetchByPhone(user.phone_number);
+        fetchByPhone(user.phone_number, true); // isAutoLoad — shows first-time state if no requests
     }
 });
 
@@ -220,7 +243,7 @@ function handleSearch() {
 
 // ─── API: fetch by phone ──────────────────────────────────────────────────────
 
-async function fetchByPhone(phone) {
+async function fetchByPhone(phone, isAutoLoad = false) {
     startLoading();
     const coldStart = showColdStartHint();
 
@@ -230,7 +253,10 @@ async function fetchByPhone(phone) {
         );
         clearColdStartHint(coldStart);
 
-        if (response.status === 404) { showState('empty'); return; }
+        if (response.status === 404) {
+            showState(isAutoLoad ? 'first-time' : 'empty');
+            return;
+        }
         if (!response.ok) throw new Error(`Server returned status ${response.status}.`);
 
         const data = await response.json();
@@ -244,7 +270,10 @@ async function fetchByPhone(phone) {
             currentUserName = data.user ? data.user.full_name : '';
         }
 
-        if (requests.length === 0) { showState('empty'); return; }
+        if (requests.length === 0) {
+            showState(isAutoLoad ? 'first-time' : 'empty');
+            return;
+        }
 
         allRequests = requests;
         totalPoints = sumCompletedPoints(allRequests);
@@ -328,8 +357,9 @@ function updateFilterCounts(requests) {
     requests.forEach(r => { if (r.status in counts) counts[r.status]++; });
 
     filterTabs.querySelectorAll('.filter-btn').forEach(btn => {
-        const f = btn.dataset.filter;
-        if (f in counts) btn.textContent = `${f}  ${counts[f]}`;
+        const f     = btn.dataset.filter;
+        const label = FILTER_TAB_LABELS[f] || f;
+        if (f in counts) btn.textContent = `${label}  ${counts[f]}`;
     });
 }
 
@@ -389,7 +419,7 @@ function buildCard(req, index) {
                 <span class="category-icon">${icon}</span>
                 <span>${escHtml(req.category)} ${quantity}</span>
             </div>
-            <span class="status-badge ${badgeClass}">${escHtml(req.status)}</span>
+            <span class="status-badge ${badgeClass}">${escHtml(FRIENDLY_STATUS[req.status] || req.status)}</span>
         </div>
 
         <div class="card-detail">
@@ -429,7 +459,7 @@ function buildTimeline(status) {
 
         html += `<div class="tl-step ${cls}">
             <div class="tl-dot"></div>
-            <div class="tl-label">${step}</div>
+            <div class="tl-label">${FRIENDLY_STEPS[i]}</div>
         </div>`;
 
         if (i < STATUS_STEPS.length - 1) {
@@ -541,15 +571,17 @@ function showFetchError(err) {
 
 function showState(state) {
     stateLoading.classList.add('hidden');
+    stateFirstTime.classList.add('hidden');
     stateEmpty.classList.add('hidden');
     stateError.classList.add('hidden');
     stateResults.classList.add('hidden');
 
     switch (state) {
-        case 'loading': stateLoading.classList.remove('hidden'); break;
-        case 'empty':   stateEmpty.classList.remove('hidden');   break;
-        case 'error':   stateError.classList.remove('hidden');   break;
-        case 'results': stateResults.classList.remove('hidden'); break;
+        case 'loading':    stateLoading.classList.remove('hidden');    break;
+        case 'first-time': stateFirstTime.classList.remove('hidden');  break;
+        case 'empty':      stateEmpty.classList.remove('hidden');      break;
+        case 'error':      stateError.classList.remove('hidden');      break;
+        case 'results':    stateResults.classList.remove('hidden');    break;
     }
 }
 
