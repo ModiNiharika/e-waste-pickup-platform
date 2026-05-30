@@ -38,14 +38,17 @@ function localDateStr(date) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Default and minimum date = tomorrow (real pickups need at least 1 day lead time)
+    // Minimum = tomorrow; default = 2 days from now (matches realistic confirmation window)
     const dateInput = document.getElementById('preferred-date');
     if (dateInput) {
-        const tomorrow = new Date();
+        const tomorrow    = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
-        const tomorrowStr = localDateStr(tomorrow);
-        dateInput.min   = tomorrowStr;
-        dateInput.value = tomorrowStr;
+
+        const twoDaysOut  = new Date();
+        twoDaysOut.setDate(twoDaysOut.getDate() + 2);
+
+        dateInput.min   = localDateStr(tomorrow);   // user can still pick tomorrow if they want
+        dateInput.value = localDateStr(twoDaysOut); // but we suggest 2 days as the realistic window
     }
 
     // Live phone sanitizer — strip any non-digit character as the user types
@@ -125,14 +128,19 @@ form.addEventListener('submit', async function (event) {
 
     // Validate preferred date: must be at least tomorrow
     let prefDateVal = document.getElementById('preferred-date')?.value || '';
-    const tomorrow = new Date();
+    const tomorrow   = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const tomorrowStr = localDateStr(tomorrow);
+
+    const twoDaysOut    = new Date();
+    twoDaysOut.setDate(twoDaysOut.getDate() + 2);
+    const twoDaysOutStr = localDateStr(twoDaysOut);
+
     if (!prefDateVal) {
         // Mobile browsers (iOS Safari, older Android) sometimes lose a
         // programmatically-set date value between DOMContentLoaded and submit.
-        // Fall back to tomorrow, which matches the pre-filled field default.
-        prefDateVal = tomorrowStr;
+        // Fall back to the same 2-day default used at page load.
+        prefDateVal = twoDaysOutStr;
         const dateEl = document.getElementById('preferred-date');
         if (dateEl) dateEl.value = prefDateVal;
     } else if (prefDateVal < tomorrowStr) {
@@ -250,14 +258,17 @@ resetBtn.addEventListener('click', function () {
     // Show form again
     formSection.classList.remove('hidden');
 
-    // Re-set date minimum/default to tomorrow after reset clears it
+    // Re-set date after reset clears it — same defaults as initial load
     const dateInput = document.getElementById('preferred-date');
     if (dateInput) {
-        const tomorrow = new Date();
+        const tomorrow   = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
-        const tomorrowStr = localDateStr(tomorrow);
-        dateInput.min   = tomorrowStr;
-        dateInput.value = tomorrowStr;
+
+        const twoDaysOut = new Date();
+        twoDaysOut.setDate(twoDaysOut.getDate() + 2);
+
+        dateInput.min   = localDateStr(tomorrow);
+        dateInput.value = localDateStr(twoDaysOut);
     }
 
     // Re-fill name/phone from session after reset clears them
