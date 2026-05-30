@@ -432,51 +432,151 @@
 
         .onboarding-hero {
             text-align: center;
-            padding: 36px 20px 28px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 22px;
-            margin-bottom: 28px;
+            padding: 48px 28px 38px;
+            background: linear-gradient(160deg, rgba(16,185,129,0.06) 0%, rgba(16,185,129,0.02) 60%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(16,185,129,0.18);
+            border-radius: 26px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Radial glow behind the icon */
+        .onboarding-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px; left: 50%;
+            transform: translateX(-50%);
+            width: 320px; height: 220px;
+            background: radial-gradient(ellipse, rgba(16,185,129,0.14) 0%, transparent 70%);
+            pointer-events: none;
         }
 
         .onboarding-hero-icon {
-            font-size: 3.8rem;
+            font-size: 5rem;
             display: block;
-            margin-bottom: 16px;
-            animation: fadeInDown 0.5s ease-out 0.1s both;
+            margin-bottom: 22px;
+            line-height: 1;
+            position: relative;
+            animation: fadeInDown 0.5s ease-out 0.08s both;
         }
 
         .onboarding-hero h3 {
-            font-size: 1.65rem;
+            font-size: 2.1rem;
             font-weight: 700;
-            margin-bottom: 12px;
+            line-height: 1.18;
+            margin-bottom: 14px;
+            position: relative;
         }
 
-        .onboarding-hero p {
+        .onboarding-hero h3 .green { color: var(--primary-color); }
+
+        .onboarding-hero .hero-sub {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.65;
-            max-width: 440px;
-            margin: 0 auto 28px;
+            font-size: 0.96rem;
+            line-height: 1.68;
+            max-width: 380px;
+            margin: 0 auto 30px;
+            position: relative;
         }
+
+        .onboarding-hero .hero-sub strong { color: var(--text-main); }
 
         .onboarding-cta {
             display: inline-block;
-            padding: 15px 34px;
-            font-size: 1rem;
+            padding: 17px 40px;
+            font-size: 1.06rem;
             font-weight: 700;
             font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            background: linear-gradient(135deg, #10b981, #059669);
             color: #fff;
-            border-radius: 14px;
+            border-radius: 16px;
             text-decoration: none;
-            box-shadow: 0 4px 22px rgba(16,185,129,0.32);
+            box-shadow: 0 6px 28px rgba(16,185,129,0.38);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
+            letter-spacing: 0.15px;
+            position: relative;
         }
 
         .onboarding-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(16,185,129,0.42);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 38px rgba(16,185,129,0.48);
+        }
+
+        .onboarding-cta-sub {
+            font-size: 0.77rem;
+            color: rgba(16,185,129,0.65);
+            margin-top: 13px;
+            position: relative;
+        }
+
+        /* ── Trust pills ── */
+        .onboarding-trust {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            animation: fadeInUp 0.5s ease-out 0.14s both;
+        }
+
+        .trust-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* ── Impact stats ── */
+        .onboarding-impact {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.5s ease-out 0.22s both;
+        }
+
+        .impact-stat {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px 10px;
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .impact-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .onboarding-steps { animation: fadeInUp 0.5s ease-out 0.3s both; }
+
+        @media (max-width: 480px) {
+            .onboarding-hero          { padding: 36px 18px 30px; }
+            .onboarding-hero h3       { font-size: 1.75rem; }
+            .onboarding-hero-icon     { font-size: 4rem; }
+            .onboarding-cta           { padding: 15px 28px; font-size: 0.98rem; }
+            .onboarding-trust         { gap: 8px; }
+            .trust-pill               { font-size: 0.76rem; padding: 7px 13px; }
+            .onboarding-impact        { gap: 8px; }
+            .impact-number            { font-size: 1.2rem; }
+            .impact-label             { font-size: 0.67rem; }
         }
 
         /* Quick actions */
@@ -751,16 +851,43 @@
                 </div>
             </div>
 
-            <!-- First-time onboarding (hidden until we know user has no requests) -->
+            <!-- First-time onboarding (shown when user has no requests) -->
             <div id="dash-onboarding" class="dash-onboarding hidden">
+
+                <!-- Hero card -->
                 <div class="onboarding-hero">
                     <span class="onboarding-hero-icon">&#9851;&#65039;</span>
-                    <h3>Welcome to Eco-Collect!</h3>
-                    <p>You're all set. Schedule your first free doorstep pickup and earn reward points for responsible recycling. It takes under 2 minutes.</p>
-                    <a href="schedule.html" class="onboarding-cta">&#128666; Schedule Your First Pickup</a>
+                    <h3>Recycle Smarter.<br><span class="green">Earn Rewards.</span></h3>
+                    <p class="hero-sub">Schedule a <strong>free doorstep pickup</strong> for your old electronics. We collect, recycle responsibly, and reward you for it.</p>
+                    <a href="schedule.html" class="onboarding-cta">&#128666;&nbsp; Schedule Your First Pickup</a>
+                    <p class="onboarding-cta-sub">Free &bull; Takes 2 minutes &bull; No commitment</p>
                 </div>
 
-                <section class="how-section" style="margin-bottom:16px">
+                <!-- Trust pills -->
+                <div class="onboarding-trust">
+                    <div class="trust-pill"><span>&#9989;</span> Free Doorstep Pickup</div>
+                    <div class="trust-pill"><span>&#128274;</span> Safe &amp; Certified Recycling</div>
+                    <div class="trust-pill"><span>&#11088;</span> Earn Reward Points</div>
+                </div>
+
+                <!-- Impact stats -->
+                <div class="onboarding-impact">
+                    <div class="impact-stat">
+                        <div class="impact-number">1,200+</div>
+                        <div class="impact-label">Pickups Completed</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-number">850+</div>
+                        <div class="impact-label">Users Served</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-number">3.2 T</div>
+                        <div class="impact-label">E-Waste Recycled</div>
+                    </div>
+                </div>
+
+                <!-- How It Works — shown once here; the bottom duplicate is hidden for first-timers -->
+                <section class="how-section onboarding-steps">
                     <p class="section-label">Get Started in 3 Simple Steps</p>
                     <h2>How It Works</h2>
                     <div class="steps-row">
@@ -786,6 +913,7 @@
                         </div>
                     </div>
                 </section>
+
             </div>
 
             <!-- Recent pickups (hidden for first-time users) -->
@@ -801,14 +929,14 @@
                 </div>
             </div>
 
-            <!-- Quick actions -->
-            <div class="quick-actions">
+            <!-- Quick actions (hidden for first-time users — onboarding CTA takes its place) -->
+            <div class="quick-actions" id="dash-quick-actions">
                 <a href="schedule.html" class="quick-btn quick-btn-primary">&#128666; Schedule Pickup</a>
                 <a href="track.html" class="quick-btn quick-btn-secondary">&#128230; All Requests</a>
             </div>
 
-            <!-- How It Works -->
-            <section class="how-section">
+            <!-- How It Works (returning users; hidden for first-timers who see it inside onboarding) -->
+            <section class="how-section" id="dash-how-section">
                 <p class="section-label">Simple Process</p>
                 <h2>How It Works</h2>
                 <div class="steps-row">
@@ -1015,22 +1143,28 @@
                 ? (Array.isArray(data) ? data : (data.requests || []))
                 : [];
 
-            const statsSection  = document.getElementById('dash-stats-section');
-            const recentSection = document.getElementById('dash-recent-section');
-            const onboarding    = document.getElementById('dash-onboarding');
+            const statsSection   = document.getElementById('dash-stats-section');
+            const recentSection  = document.getElementById('dash-recent-section');
+            const quickActions   = document.getElementById('dash-quick-actions');
+            const howSection     = document.getElementById('dash-how-section');
+            const onboarding     = document.getElementById('dash-onboarding');
 
             if (requests.length === 0) {
-                // First-time user: hide stats and recents, show onboarding
+                // First-time user — hide all returning-user content, show onboarding
                 if (statsSection)  statsSection.classList.add('hidden');
                 if (recentSection) recentSection.classList.add('hidden');
+                if (quickActions)  quickActions.classList.add('hidden');
+                if (howSection)    howSection.classList.add('hidden');
                 if (onboarding)    onboarding.classList.remove('hidden');
                 return;
             }
 
-            // Returning user: hide onboarding, show stats and recent list
+            // Returning user — hide onboarding, restore all sections
             if (onboarding)    onboarding.classList.add('hidden');
             if (statsSection)  statsSection.classList.remove('hidden');
             if (recentSection) recentSection.classList.remove('hidden');
+            if (quickActions)  quickActions.classList.remove('hidden');
+            if (howSection)    howSection.classList.remove('hidden');
 
             const total     = requests.length;
             const completed = requests.filter(r => r.status === 'Completed').length;
