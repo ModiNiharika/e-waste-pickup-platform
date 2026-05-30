@@ -464,6 +464,32 @@
             color: #fca5a5;
         }
 
+        /* --- Status context message (what happened / what's next) --- */
+        .status-context {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            border-radius: 12px;
+            padding: 13px 14px;
+            margin: 10px 0 2px;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            border: 1px solid rgba(255,255,255,0.07);
+            background: rgba(255,255,255,0.03);
+        }
+        .sc-icon { font-size: 1.05rem; flex-shrink: 0; padding-top: 1px; }
+        .sc-body  { flex: 1; }
+        .sc-done  { color: var(--text-main); font-weight: 600; margin-bottom: 3px; }
+        .sc-next  { color: var(--text-muted); }
+        .sc-eta   { color: var(--text-muted); opacity: 0.72; font-size: 0.76rem; margin-top: 4px; }
+
+        /* Per-status colour tint */
+        .ctx-pending   { background: rgba(251,191,36,0.06);  border-color: rgba(251,191,36,0.18); }
+        .ctx-accepted  { background: rgba(99,102,241,0.06);  border-color: rgba(99,102,241,0.18); }
+        .ctx-scheduled { background: rgba(139,92,246,0.06);  border-color: rgba(139,92,246,0.18); }
+        .ctx-completed { background: rgba(16,185,129,0.07);  border-color: rgba(16,185,129,0.22); }
+        .ctx-cancelled { background: rgba(239,68,68,0.04);   border-color: rgba(239,68,68,0.14); }
+
         /* --- Cancel modal overlay --- */
         .cancel-overlay {
             position: fixed;

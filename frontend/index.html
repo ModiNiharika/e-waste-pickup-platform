@@ -427,6 +427,58 @@
             cursor: pointer;
         }
 
+        /* ── First-time onboarding view ── */
+        .dash-onboarding { animation: fadeInUp 0.55s ease-out; }
+
+        .onboarding-hero {
+            text-align: center;
+            padding: 36px 20px 28px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            margin-bottom: 28px;
+        }
+
+        .onboarding-hero-icon {
+            font-size: 3.8rem;
+            display: block;
+            margin-bottom: 16px;
+            animation: fadeInDown 0.5s ease-out 0.1s both;
+        }
+
+        .onboarding-hero h3 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .onboarding-hero p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            max-width: 440px;
+            margin: 0 auto 28px;
+        }
+
+        .onboarding-cta {
+            display: inline-block;
+            padding: 15px 34px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: #fff;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 4px 22px rgba(16,185,129,0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .onboarding-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(16,185,129,0.42);
+        }
+
         /* Quick actions */
         .quick-actions {
             display: grid;
@@ -680,8 +732,8 @@
                 <button class="btn-logout" id="btn-logout">Logout</button>
             </div>
 
-            <!-- Stats -->
-            <div class="dash-stats">
+            <!-- Stats (hidden for first-time users) -->
+            <div class="dash-stats" id="dash-stats-section">
                 <div class="dash-card">
                     <span class="dash-icon">&#128230;</span>
                     <div class="dash-number loading" id="home-total">&#183;&#183;&#183;</div>
@@ -699,8 +751,45 @@
                 </div>
             </div>
 
-            <!-- Recent pickups -->
-            <div class="recent-section">
+            <!-- First-time onboarding (hidden until we know user has no requests) -->
+            <div id="dash-onboarding" class="dash-onboarding hidden">
+                <div class="onboarding-hero">
+                    <span class="onboarding-hero-icon">&#9851;&#65039;</span>
+                    <h3>Welcome to Eco-Collect!</h3>
+                    <p>You're all set. Schedule your first free doorstep pickup and earn reward points for responsible recycling. It takes under 2 minutes.</p>
+                    <a href="schedule.html" class="onboarding-cta">&#128666; Schedule Your First Pickup</a>
+                </div>
+
+                <section class="how-section" style="margin-bottom:16px">
+                    <p class="section-label">Get Started in 3 Simple Steps</p>
+                    <h2>How It Works</h2>
+                    <div class="steps-row">
+                        <div class="step-card">
+                            <div class="step-num">1</div>
+                            <span class="step-icon">&#128221;</span>
+                            <h4>Fill the Form</h4>
+                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.</p>
+                        </div>
+                        <div class="step-arrow">&#8594;</div>
+                        <div class="step-card">
+                            <div class="step-num">2</div>
+                            <span class="step-icon">&#128666;</span>
+                            <h4>We Pick It Up</h4>
+                            <p>Our verified team contacts you and visits your doorstep at a convenient time.</p>
+                        </div>
+                        <div class="step-arrow">&#8594;</div>
+                        <div class="step-card">
+                            <div class="step-num">3</div>
+                            <span class="step-icon">&#11088;</span>
+                            <h4>Earn Rewards</h4>
+                            <p>Points are credited to your account the moment your pickup is marked complete.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recent pickups (hidden for first-time users) -->
+            <div class="recent-section" id="dash-recent-section">
                 <div class="recent-header">
                     <h3>Recent Pickups</h3>
                     <a href="track.html">View all &#8594;</a>
@@ -912,10 +1001,36 @@
             }
         }
 
+        // Customer-facing status labels (mirrors track.js — keep in sync)
+        const FRIENDLY_STATUS_DASH = {
+            'Pending':          'Request Received',
+            'Accepted':         'Pickup Confirmed',
+            'Pickup Scheduled': 'Pickup Confirmed',
+            'Completed':        'Recycled ✓',
+            'Cancelled':        'Cancelled',
+        };
+
         function renderDashboard(data) {
             let requests = data
                 ? (Array.isArray(data) ? data : (data.requests || []))
                 : [];
+
+            const statsSection  = document.getElementById('dash-stats-section');
+            const recentSection = document.getElementById('dash-recent-section');
+            const onboarding    = document.getElementById('dash-onboarding');
+
+            if (requests.length === 0) {
+                // First-time user: hide stats and recents, show onboarding
+                if (statsSection)  statsSection.classList.add('hidden');
+                if (recentSection) recentSection.classList.add('hidden');
+                if (onboarding)    onboarding.classList.remove('hidden');
+                return;
+            }
+
+            // Returning user: hide onboarding, show stats and recent list
+            if (onboarding)    onboarding.classList.add('hidden');
+            if (statsSection)  statsSection.classList.remove('hidden');
+            if (recentSection) recentSection.classList.remove('hidden');
 
             const total     = requests.length;
             const completed = requests.filter(r => r.status === 'Completed').length;
@@ -930,19 +1045,11 @@
         function renderRecentList(requests) {
             const el = document.getElementById('recent-list');
 
-            if (!requests.length) {
-                el.innerHTML = `
-                    <div class="recent-empty">
-                        No pickups yet. &nbsp;
-                        <a href="schedule.html">Schedule your first &#8594;</a>
-                    </div>`;
-                return;
-            }
-
             const recent = [...requests].reverse().slice(0, 4);
             el.innerHTML = recent.map(r => {
-                const icon = CATEGORY_ICONS[r.category] || '📦';
-                const cls  = 'status-' + (r.status || 'pending').toLowerCase().replace(/\s+/g, '-');
+                const icon         = CATEGORY_ICONS[r.category] || '📦';
+                const cls          = 'status-' + (r.status || 'pending').toLowerCase().replace(/\s+/g, '-');
+                const friendlyLabel = FRIENDLY_STATUS_DASH[r.status] || r.status;
                 return `
                     <div class="recent-card">
                         <span class="recent-icon">${icon}</span>
@@ -950,7 +1057,7 @@
                             <span class="recent-category">${esc(r.category)}</span>
                             <span class="recent-addr">${esc(r.address)}</span>
                         </div>
-                        <span class="recent-status ${cls}">${esc(r.status)}</span>
+                        <span class="recent-status ${cls}">${esc(friendlyLabel)}</span>
                     </div>`;
             }).join('');
         }

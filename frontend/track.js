@@ -24,6 +24,60 @@ const FRIENDLY_STATUS = {
 // Short labels for the 4-step timeline (one per step, must stay distinct)
 const FRIENDLY_STEPS = ['Received', 'Confirmed', 'Scheduled', 'Recycled ✓'];
 
+// Per-status contextual messaging shown on every card —
+// tells the customer what happened, what comes next, and roughly when.
+const STATUS_CONTEXT = {
+    'Pending': {
+        icon:     '📋',
+        done:     'Your request has been received.',
+        next:     'Our team will review and confirm it shortly.',
+        eta:      'Usually within 1 business day.',
+        ctxClass: 'ctx-pending',
+    },
+    'Accepted': {
+        icon:     '✅',
+        done:     "Great news — we've accepted your pickup request!",
+        next:     "We're arranging your pickup. Expect a call to confirm the time.",
+        eta:      'Pickup typically scheduled within 2–3 days.',
+        ctxClass: 'ctx-accepted',
+    },
+    'Pickup Scheduled': {
+        icon:     '📅',
+        done:     'Your pickup date and time are confirmed.',
+        next:     'Our team will arrive at your address at the agreed slot.',
+        eta:      'Be ready — keep the items accessible at your door.',
+        ctxClass: 'ctx-scheduled',
+    },
+    'Completed': {
+        icon:     '🎉',
+        done:     'Your e-waste has been collected and responsibly recycled.',
+        next:     'Reward points have been credited to your account.',
+        eta:      null,
+        ctxClass: 'ctx-completed',
+    },
+    'Cancelled': {
+        icon:     '❌',
+        done:     'This pickup request was cancelled.',
+        next:     "You can schedule a new pickup anytime — we’re here when you’re ready.",
+        eta:      null,
+        ctxClass: 'ctx-cancelled',
+    },
+};
+
+function buildStatusContext(status) {
+    const ctx = STATUS_CONTEXT[status];
+    if (!ctx) return '';
+    return `
+        <div class="status-context ${ctx.ctxClass}">
+            <span class="sc-icon">${ctx.icon}</span>
+            <div class="sc-body">
+                <p class="sc-done">${ctx.done}</p>
+                <p class="sc-next">&#8594;&nbsp;${ctx.next}</p>
+                ${ctx.eta ? `<p class="sc-eta">&#9201;&nbsp;${ctx.eta}</p>` : ''}
+            </div>
+        </div>`;
+}
+
 // Short labels for filter tab text (data-filter values stay as backend statuses)
 const FILTER_TAB_LABELS = {
     'All':             'All',
@@ -430,6 +484,7 @@ function buildCard(req, index) {
         ${slotLine}
 
         ${buildTimeline(req.status)}
+        ${buildStatusContext(req.status)}
 
         <div class="card-footer">
             <span class="request-id">Request #${req.id}</span>
