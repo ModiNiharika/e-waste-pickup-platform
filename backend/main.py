@@ -17,6 +17,9 @@ with engine.connect() as _conn:
     for _stmt in [
         "ALTER TABLE pickup_requests ADD COLUMN preferred_date TEXT",
         "ALTER TABLE pickup_requests ADD COLUMN time_slot TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN is_rescheduled BOOLEAN DEFAULT FALSE",
+        "ALTER TABLE pickup_requests ADD COLUMN cancellation_reason TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
         "CREATE INDEX IF NOT EXISTS idx_pr_user_id ON pickup_requests (user_id)",
         "CREATE INDEX IF NOT EXISTS idx_pr_status  ON pickup_requests (status)",
     ]:
