@@ -89,16 +89,10 @@ const FILTER_TAB_LABELS = {
 };
 
 // ─── State ────────────────────────────────────────────────────────────────────
-
-let currentMode     = 'phone'; // 'phone' | 'id'
 let allRequests     = [];      // full unfiltered list from last successful fetch
-let currentUserName = '';      // user's name from last phone-based search
+let currentUserName = '';      // user's name
 
 // ─── DOM references ───────────────────────────────────────────────────────────
-
-const phoneInput     = document.getElementById('phone-input');
-const searchBtn      = document.getElementById('search-btn');
-const searchError    = document.getElementById('search-error');
 const resultsSection = document.getElementById('results-section');
 const filterTabs     = document.getElementById('filter-tabs');
 
@@ -117,83 +111,68 @@ const cardsList      = document.getElementById('cards-list');
 // Certificate modal elements
 const certOverlay    = document.getElementById('cert-overlay');
 const certName       = document.getElementById('cert-name');
-const certDesc       = document.getElementById('cert-desc');
+const certCategory   = document.getElementById('cert-category');
 const certDevices    = document.getElementById('cert-devices');
 const certPoints     = document.getElementById('cert-points');
 const certReqId      = document.getElementById('cert-req-id');
 const certDate       = document.getElementById('cert-date');
+const certPaper      = document.getElementById('cert-paper');
 
-// ─── Auth pre-fill ────────────────────────────────────────────────────────────
-
+// ─── Auth auto-load ───────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     const user = typeof getUser === 'function' ? getUser() : null;
-    if (user && user.phone_number) {
-        const strip = document.getElementById('logged-in-strip');
-        document.getElementById('strip-phone').textContent = user.phone_number;
-        strip.classList.remove('hidden');
-
-        document.getElementById('strip-switch-btn').addEventListener('click', () => {
-            strip.classList.add('hidden');
-            phoneInput.value = '';
-            phoneInput.focus();
-            resultsSection.classList.add('hidden');
-            filterTabs.classList.add('hidden');
-            allRequests = [];
-        });
-
-        phoneInput.value = user.phone_number;
-        document.getElementById('hero-subtitle').textContent =
-            `Welcome back, ${user.full_name || user.phone_number}! Your pickups are loading…`;
-        fetchByPhone(user.phone_number, true); // isAutoLoad — shows first-time state if no requests
+    if (!user || !user.phone_number) {
+        window.location.href = 'index.html#login';
+        return;
     }
+    
+    currentUserName = user.full_name || user.phone_number;
+    document.getElementById('hero-subtitle').textContent = `Loading your pickups…`;
+    fetchByPhone(user.phone_number, true);
 });
-
-// ─── Mode toggle ──────────────────────────────────────────────────────────────
-
-document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => setMode(btn.dataset.mode));
-});
-
-function setMode(mode) {
-    currentMode = mode;
-    document.querySelectorAll('.mode-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.mode === mode)
-    );
-    phoneInput.value       = '';
-    phoneInput.placeholder = mode === 'phone' ? 'e.g. 9876543210' : 'e.g. 42';
-    phoneInput.type        = mode === 'phone' ? 'tel' : 'number';
-    phoneInput.removeAttribute('maxlength');
-    if (mode === 'phone') phoneInput.setAttribute('maxlength', '15');
-    searchError.classList.add('hidden');
-    resultsSection.classList.add('hidden');
-    filterTabs.classList.add('hidden');
-    allRequests     = [];
-    currentUserName = '';
-}
 
 // ─── Event listeners ──────────────────────────────────────────────────────────
 
-searchBtn.addEventListener('click', handleSearch);
-phoneInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSearch(); });
 
 filterTabs.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
 });
 
-document.getElementById('retry-btn').addEventListener('click', handleSearch);
+document.getElementById('retry-btn').addEventListener('click', () => window.location.reload());
 
 document.getElementById('cert-close-btn').addEventListener('click', closeCertificate);
 document.getElementById('cert-download-btn').addEventListener('click', downloadCertificate);
+document.getElementById('cert-share-btn').addEventListener('click', shareCertificate);
 
 cardsList.addEventListener('click', e => {
     const certBtn   = e.target.closest('.cert-open-btn');
+    const dlBtn     = e.target.closest('.cert-card-download-btn');
+    const shareBtn  = e.target.closest('.cert-share-btn');
     const cancelBtn = e.target.closest('.cancel-req-btn');
+    const editBtn   = e.target.closest('.edit-req-btn');
+    const reschedBtn = e.target.closest('.reschedule-req-btn');
 
     if (certBtn) {
         const req = allRequests.find(r => r.id === parseInt(certBtn.dataset.reqId));
         if (req) openCertificate(req);
+    } else if (dlBtn) {
+        const req = allRequests.find(r => r.id === parseInt(dlBtn.dataset.reqId));
+        if (req) {
+            openCertificate(req);
+            setTimeout(downloadCertificate, 150); // allow DOM to update
+        }
+    } else if (shareBtn) {
+        const req = allRequests.find(r => r.id === parseInt(shareBtn.dataset.reqId));
+        if (req) {
+            openCertificate(req);
+            setTimeout(shareCertificate, 150); // allow DOM to update
+        }
     } else if (cancelBtn) {
         openCancelModal(parseInt(cancelBtn.dataset.reqId));
+    } else if (editBtn) {
+        window.location.href = 'schedule.html?edit=' + editBtn.dataset.reqId;
+    } else if (reschedBtn) {
+        window.location.href = 'schedule.html?reschedule=' + reschedBtn.dataset.reqId;
     }
 });
 
@@ -235,11 +214,21 @@ cancelConfirmBtn.addEventListener('click', async () => {
     cancelConfirmBtn.disabled     = true;
     cancelConfirmBtn.textContent  = 'Cancelling…';
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000);
+
     try {
+        const callingUser = typeof getUser === 'function' ? getUser() : null;
         const res = await fetch(`${API_BASE}/api/requests/${id}/cancel`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                phone_number: (callingUser?.phone_number || '').replace(/\D/g, ''),
+                reason: reason || null,
+            }),
+            signal: controller.signal
         });
+        clearTimeout(timeoutId);
         if (!res.ok) throw new Error(`Server returned ${res.status}`);
 
         if (reason) localStorage.setItem(`eco_cancel_reason_${id}`, reason);
@@ -248,10 +237,18 @@ cancelConfirmBtn.addEventListener('click', async () => {
         closeCancelModal();
         updateFilterCounts(allRequests);
         renderResults(allRequests, sumCompletedPoints(allRequests));
+        
+        showToast('Request Cancelled Successfully', 'success');
     } catch (err) {
+        clearTimeout(timeoutId);
         const errEl = document.createElement('p');
-        errEl.style.cssText = 'color:#f87171;font-size:0.83rem;margin-top:10px;text-align:center';
-        errEl.textContent = 'Could not cancel — please try again.';
+        errEl.style.cssText = 'color:#f87171;font-size:0.9rem;margin-top:10px;text-align:center';
+        errEl.textContent = err.name === 'AbortError' 
+            ? 'Server took too long. Please try again.' 
+            : 'Could not cancel — please try again.';
+            
+        showToast(errEl.textContent, 'error');
+            
         cancelConfirmBtn.parentElement.appendChild(errEl);
         setTimeout(() => errEl.remove(), 3000);
     } finally {
@@ -267,44 +264,24 @@ document.addEventListener('keydown', e => {
     }
 });
 
-// ─── Main handler ─────────────────────────────────────────────────────────────
-
-function handleSearch() {
-    const value = phoneInput.value.trim();
-    searchError.classList.add('hidden');
-
-    if (currentMode === 'phone') {
-        const digits = value.replace(/\D/g, '');
-        if (digits.length < 10) {
-            searchError.textContent = 'Please enter a valid phone number (at least 10 digits).';
-            searchError.classList.remove('hidden');
-            phoneInput.focus();
-            return;
-        }
-        fetchByPhone(value);
-
-    } else {
-        const id = parseInt(value, 10);
-        if (!value || isNaN(id) || id < 1) {
-            searchError.textContent = 'Please enter a valid Request ID (a positive number).';
-            searchError.classList.remove('hidden');
-            phoneInput.focus();
-            return;
-        }
-        fetchById(id);
-    }
-}
+// ─── Main Logic ─────────────────────────────────────────────────────────────
 
 // ─── API: fetch by phone ──────────────────────────────────────────────────────
 
 async function fetchByPhone(phone, isAutoLoad = false) {
     startLoading();
     const coldStart = showColdStartHint();
+    
+    // Set a 2 second timeout to prevent UI from freezing or getting stuck
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2000);
 
     try {
         const response = await fetch(
-            `${API_BASE}/api/requests/track?phone=${encodeURIComponent(phone)}`
+            `${API_BASE}/api/requests/track?phone=${encodeURIComponent(phone)}`,
+            { signal: controller.signal }
         );
+        clearTimeout(timeoutId);
         clearColdStartHint(coldStart);
 
         if (response.status === 404) {
@@ -339,40 +316,19 @@ async function fetchByPhone(phone, isAutoLoad = false) {
         showState('results');
 
     } catch (err) {
+        clearTimeout(timeoutId);
         clearColdStartHint(coldStart);
+        
+        // Handle timeout specifically
+        if (err.name === 'AbortError') {
+            err = new Error('The server is taking too long to respond. Please try again later.');
+        }
+        
         showFetchError(err);
-    } finally {
-        searchBtn.disabled = false;
     }
 }
 
-// ─── API: fetch by Request ID ─────────────────────────────────────────────────
 
-async function fetchById(id) {
-    startLoading();
-    const coldStart = showColdStartHint();
-
-    try {
-        const response = await fetch(`${API_BASE}/api/requests/${id}`);
-        clearColdStartHint(coldStart);
-
-        if (response.status === 404) { showState('empty'); return; }
-        if (!response.ok) throw new Error(`Server returned status ${response.status}.`);
-
-        const found = await response.json();
-        allRequests = [found];
-        filterTabs.classList.add('hidden');
-        const pts = found.status === 'Completed' ? (found.estimated_points || 0) : 0;
-        renderResults([found], pts);
-        showState('results');
-
-    } catch (err) {
-        clearColdStartHint(coldStart);
-        showFetchError(err);
-    } finally {
-        searchBtn.disabled = false;
-    }
-}
 
 // ─── Filter ───────────────────────────────────────────────────────────────────
 
@@ -463,9 +419,34 @@ function buildCard(req, index) {
         ? `<button class="cert-open-btn" data-req-id="${req.id}">&#127881; Certificate</button>`
         : '';
 
-    const cancelBtn = req.status === 'Pending'
-        ? `<button class="cancel-req-btn" data-req-id="${req.id}">Cancel</button>`
+    const actionBtns = req.status === 'Pending'
+        ? `<button class="edit-req-btn" data-req-id="${req.id}" style="margin-right:8px;">Edit</button><button class="cancel-req-btn" data-req-id="${req.id}">Cancel</button>`
         : '';
+
+    if (req.status === 'Completed') {
+        card.classList.add('completed-celebration-card');
+        card.innerHTML = `
+            <div class="celebration-header">
+                <h3>&#127881; Your e-waste has been officially recycled!</h3>
+                <p>Thank you for disposing of your e-waste responsibly. Your contribution helps reduce landfill waste and protects our environment.</p>
+                <div class="celebration-impact-badge">+${escHtml(ptsText)} Earned</div>
+            </div>
+            
+            <div class="certificate-focus-area">
+                <div class="cert-focus-actions">
+                    <button class="cert-open-btn btn-primary" data-req-id="${req.id}">&#128065; View Certificate</button>
+                    <button class="cert-card-download-btn btn-secondary" data-req-id="${req.id}">&#11015;&#65039; Download PDF</button>
+                    <button class="cert-share-btn btn-outline" data-req-id="${req.id}">&#10150; Share Achievement</button>
+                </div>
+            </div>
+            
+            <div class="card-footer" style="border-top: 1px solid rgba(255,255,255,0.05);">
+                <span class="request-id">Request #${req.id}</span>
+                <span class="card-category"><span class="category-icon">${icon}</span> ${escHtml(req.category)} ${quantity}</span>
+            </div>
+        `;
+        return card;
+    }
 
     card.innerHTML = `
         <div class="card-header">
@@ -485,13 +466,29 @@ function buildCard(req, index) {
 
         ${buildTimeline(req.status)}
         ${buildStatusContext(req.status)}
+        
+        ${req.status === 'Cancelled' ? (
+            req.is_rescheduled ? `
+            <div style="margin: 16px 0 0; padding: 12px; border-radius: 8px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--primary-color); font-size: 1.2rem;">&#10004;&#65039;</span>
+                <div>
+                    <div style="font-weight: 600; color: #e2e8f0; font-size: 0.95rem;">Rescheduled</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">A replacement request was created.</div>
+                </div>
+            </div>` : `
+            <div style="background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2); border-radius: 8px; padding: 16px; margin: 16px 0 0; text-align: center;">
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 12px; line-height: 1.4; font-weight: 500;">Changed your mind or selected the wrong date?<br>You can easily reschedule your pickup.</p>
+                <button class="reschedule-req-btn" data-req-id="${req.id}" style="background: var(--primary-color); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; width: 100%;">
+                    &#128260; Reschedule Pickup
+                </button>
+            </div>`
+        ) : ''}
 
         <div class="card-footer">
             <span class="request-id">Request #${req.id}</span>
             <div style="display:flex;align-items:center;gap:8px">
                 <span class="pts-display ${ptsCls}">${ptsText}</span>
-                ${certBtn}
-                ${cancelBtn}
+                ${actionBtns}
             </div>
         </div>
     `;
@@ -586,12 +583,12 @@ function openCertificate(req) {
         ? new Date(req.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
         : new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
-    certName.textContent    = name;
-    certDesc.textContent    = `has responsibly recycled ${qty} ${req.category.toLowerCase()} device${qty > 1 ? 's' : ''} through our verified pickup program.`;
-    certDevices.textContent = qty;
-    certPoints.textContent  = pts;
-    certReqId.textContent   = req.id;
-    certDate.textContent    = dateStr;
+    if (certName) certName.textContent = name;
+    if (certCategory) certCategory.textContent = req.category;
+    if (certDevices) certDevices.textContent = qty;
+    if (certPoints) certPoints.textContent = pts;
+    if (certReqId) certReqId.textContent = req.id;
+    if (certDate) certDate.textContent = dateStr;
 
     certOverlay.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -602,8 +599,95 @@ function closeCertificate() {
     document.body.style.overflow = '';
 }
 
-function downloadCertificate() {
-    window.print();
+async function generateCertificateBlob() {
+    if (!window.html2canvas) {
+        throw new Error("html2canvas not loaded");
+    }
+    const canvas = await html2canvas(certPaper, {
+        scale: 2, // High resolution
+        useCORS: true,
+        backgroundColor: '#0a192f'
+    });
+    return new Promise((resolve) => {
+        canvas.toBlob(blob => resolve(blob), 'image/png');
+    });
+}
+
+async function shareCertificate() {
+    try {
+        const shareBtn = document.getElementById('cert-share-btn');
+        const originalText = shareBtn.innerHTML;
+        shareBtn.innerHTML = '&#8987; Preparing...';
+        shareBtn.disabled = true;
+
+        const blob = await generateCertificateBlob();
+        const file = new File([blob], `eco-collect-certificate-${certReqId.textContent}.png`, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+                title: 'Eco-Collect Certificate',
+                text: 'I just recycled my e-waste and earned Eco-Points! 🌍♻️',
+                files: [file]
+            });
+        } else {
+            // Fallback: download the file and show toast
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = file.name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            if (typeof showToast === 'function') {
+                showToast('Certificate downloaded! Sharing not supported on this device.', 'success');
+            } else {
+                alert('Certificate downloaded! Sharing not supported on this device.');
+            }
+        }
+        
+        shareBtn.innerHTML = originalText;
+        shareBtn.disabled = false;
+    } catch (err) {
+        console.error("Error sharing certificate:", err);
+        const shareBtn = document.getElementById('cert-share-btn');
+        shareBtn.innerHTML = '&#10150; Share';
+        shareBtn.disabled = false;
+        
+        if (typeof showToast === 'function') {
+            showToast('Failed to prepare certificate.', 'error');
+        }
+    }
+}
+
+async function downloadCertificate() {
+    try {
+        const dlBtn = document.getElementById('cert-download-btn');
+        const originalText = dlBtn.innerHTML;
+        dlBtn.innerHTML = '&#8987; Generating...';
+        dlBtn.disabled = true;
+
+        const blob = await generateCertificateBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `eco-collect-certificate-${certReqId.textContent}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        dlBtn.innerHTML = originalText;
+        dlBtn.disabled = false;
+    } catch (err) {
+        console.error("Error downloading certificate:", err);
+        // Fallback to window.print if html2canvas fails
+        window.print();
+        const dlBtn = document.getElementById('cert-download-btn');
+        dlBtn.innerHTML = '&#11015;&#65039; Download';
+        dlBtn.disabled = false;
+    }
 }
 
 // ─── State helpers ─────────────────────────────────────────────────────────────
@@ -613,7 +697,6 @@ function startLoading() {
     filterTabs.classList.add('hidden');
     renderSkeletons();
     showState('loading');
-    searchBtn.disabled = true;
 }
 
 function showFetchError(err) {

@@ -1,7 +1,8 @@
 import os
 from fastapi import FastAPI, Depends, HTTPException, Query, Header
+from typing import Optional
 from sqlalchemy.orm import Session, joinedload
-from sqlalchemy import text
+from sqlalchemy import text, func
 from fastapi.middleware.cors import CORSMiddleware
 
 import models
@@ -64,6 +65,13 @@ REWARD_POINTS = {
     "Large Appliances": 1000,
 }
 
+CATEGORY_WEIGHTS_KG = {
+    "Mobile": 0.2,
+    "Laptop": 2.5,
+    "Accessories": 0.5,
+    "Large Appliances": 15.0,
+}
+
 def normalize_phone(raw: str) -> str:
     phone = raw.strip().lstrip("+")
     if len(phone) > 10 and phone.startswith("91"):
@@ -115,6 +123,15 @@ def create_pickup_request(
         status="Pending",
     )
     db.add(new_request)
+    
+    if request_data.rescheduled_from_id:
+        old_req = db.query(models.PickupRequest).filter(
+            models.PickupRequest.id == request_data.rescheduled_from_id,
+            models.PickupRequest.user_id == user.id
+        ).first()
+        if old_req and old_req.status == "Cancelled":
+            old_req.is_rescheduled = True
+            
     db.commit()
     db.refresh(new_request)
 
@@ -171,19 +188,91 @@ def get_single_request(req_id: int, db: Session = Depends(get_db)):
 
 
 @app.post("/api/requests/{req_id}/cancel")
-def cancel_request(req_id: int, db: Session = Depends(get_db)):
-    """User-facing cancel — only allows Pending → Cancelled, no token required."""
+def cancel_request(
+    req_id: int,
+    payload: schemas.CancelRequestPayload,
+    db: Session = Depends(get_db),
+):
+    """User-facing cancel — verifies ownership via phone_number, only Pending → Cancelled."""
+    clean_phone = normalize_phone(payload.phone_number)
+    user = db.query(models.User).filter(models.User.phone_number == clean_phone).first()
+    if not user:
+        raise HTTPException(status_code=403, detail="Phone number does not match any account.")
+
     req = db.query(models.PickupRequest).filter(models.PickupRequest.id == req_id).first()
     if not req:
         raise HTTPException(status_code=404, detail=f"Request #{req_id} not found.")
+    if req.user_id != user.id:
+        raise HTTPException(status_code=403, detail="You do not have permission to cancel this request.")
     if req.status != "Pending":
         raise HTTPException(
             status_code=400,
             detail="Only Pending requests can be cancelled by users.",
         )
     req.status = "Cancelled"
+    if payload.reason:
+        req.cancellation_reason = payload.reason
     db.commit()
     return {"id": req.id, "status": req.status}
+
+
+@app.put("/api/requests/{req_id}", response_model=schemas.PickupRequestResponse)
+def update_request(
+    req_id: int,
+    update_data: schemas.PickupRequestUpdate,
+    db: Session = Depends(get_db),
+):
+    """User-facing update — verifies ownership via phone_number, only allows editing Pending requests."""
+    clean_phone = normalize_phone(update_data.phone_number)
+    user = db.query(models.User).filter(models.User.phone_number == clean_phone).first()
+    if not user:
+        raise HTTPException(status_code=403, detail="Phone number does not match any account.")
+
+    req = db.query(models.PickupRequest).filter(models.PickupRequest.id == req_id).first()
+    if not req:
+        raise HTTPException(status_code=404, detail=f"Request #{req_id} not found.")
+    if req.user_id != user.id:
+        raise HTTPException(status_code=403, detail="You do not have permission to edit this request.")
+    if req.status != "Pending":
+        raise HTTPException(
+            status_code=400,
+            detail="Only Pending requests can be edited."
+        )
+
+    points_per_item = REWARD_POINTS.get(update_data.category, 0)
+    total_estimated = points_per_item * update_data.estimated_quantity
+
+    req.address = update_data.address
+    req.category = update_data.category
+    req.estimated_quantity = update_data.estimated_quantity
+    req.preferred_date = update_data.preferred_date
+    req.time_slot = update_data.time_slot
+    req.estimated_points = total_estimated
+
+    db.commit()
+    db.refresh(req)
+    return req
+
+
+@app.get("/api/stats")
+def get_platform_stats(db: Session = Depends(get_db)):
+    """Public endpoint — returns real aggregate counts for the landing page."""
+    total_users = db.query(func.count(models.User.id)).scalar() or 0
+    completed = (
+        db.query(models.PickupRequest)
+        .filter(models.PickupRequest.status == "Completed")
+        .all()
+    )
+    total_pickups = len(completed)
+    total_ewaste_kg = sum(
+        CATEGORY_WEIGHTS_KG.get(r.category, 1.0) * (r.estimated_quantity or 1)
+        for r in completed
+    )
+    return {
+        "total_pickups": total_pickups,
+        "total_users": total_users,
+        "total_ewaste_kg": round(total_ewaste_kg, 1),
+    }
 
 
 # ─── ADMIN ENDPOINTS (require X-Admin-Token header) ───────────────────────────

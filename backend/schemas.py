@@ -11,6 +11,16 @@ class PickupRequestCreate(BaseModel):
     estimated_quantity: int = Field(default=1, gt=0)
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
+    rescheduled_from_id: Optional[int] = None
+
+# Shape of data for updating a pending request
+class PickupRequestUpdate(BaseModel):
+    phone_number:       str = Field(..., min_length=10, max_length=15)
+    address:            str = Field(..., min_length=5)
+    category:           Literal['Mobile', 'Laptop', 'Accessories', 'Large Appliances']
+    estimated_quantity: int = Field(default=1, gt=0)
+    preferred_date:     Optional[str] = None
+    time_slot:          Optional[str] = None
 
 # Shape of data sent back after creation
 class PickupRequestResponse(BaseModel):
@@ -20,6 +30,7 @@ class PickupRequestResponse(BaseModel):
     estimated_quantity: int
     estimated_points:   int
     status:             str
+    is_rescheduled:     bool = False
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
     submitted_at:       Optional[datetime] = None
@@ -47,6 +58,11 @@ class AdminPickupRequestResponse(BaseModel):
 class StatusUpdate(BaseModel):
     status: Literal['Pending', 'Accepted', 'Pickup Scheduled', 'Completed', 'Cancelled']
 
+# Cancel payload for POST /api/requests/{id}/cancel
+class CancelRequestPayload(BaseModel):
+    phone_number: str = Field(..., min_length=10, max_length=15)
+    reason: Optional[str] = None
+
 
 # --- Tracking endpoint schemas ---
 
@@ -57,6 +73,7 @@ class TrackingRequest(BaseModel):
     estimated_quantity: int
     estimated_points:   int
     status:             str
+    is_rescheduled:     bool = False
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
     submitted_at:       Optional[datetime] = None

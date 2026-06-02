@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Boolean
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from database import Base
@@ -24,6 +24,8 @@ class PickupRequest(Base):
     estimated_quantity = Column(Integer, default=1)
     estimated_points = Column(Integer, default=0)
     status = Column(String, default="Pending", index=True)
+    is_rescheduled = Column(Boolean, default=False)
+    cancellation_reason = Column(String, nullable=True)
     preferred_date = Column(String, nullable=True)
     time_slot      = Column(String, nullable=True)
     submitted_at = Column(DateTime, server_default=func.now(), nullable=True)

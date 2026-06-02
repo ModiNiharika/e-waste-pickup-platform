@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eco-Collect | My Requests</title>
+    <title>Eco-Collect | My Pickups</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <style>
         /* --- Tracking page overrides --- */
         body {
@@ -18,21 +18,6 @@
             max-width: 620px;
         }
 
-        /* Back nav */
-        .nav-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            margin-bottom: 24px;
-            transition: color 0.2s ease;
-        }
-
-        .nav-back:hover {
-            color: var(--primary-color);
-        }
 
         /* Search row inside the glass card */
         .search-row {
@@ -62,10 +47,14 @@
             white-space: nowrap;
         }
 
-        .search-row .btn-search:hover {
+@media (hover: hover) {
+@media (hover: hover) {
+                .search-row .btn-search:hover {
             background: var(--primary-hover);
             transform: translateY(-2px);
         }
+}
+}
 
         .search-row .btn-search:disabled {
             opacity: 0.6;
@@ -138,7 +127,7 @@
         }
 
         .stat-label {
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -156,10 +145,14 @@
             animation: slideIn 0.35s ease-out both;
         }
 
-        .request-card:hover {
+@media (hover: hover) {
+@media (hover: hover) {
+                .request-card:hover {
             transform: translateY(-3px);
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
         }
+}
+}
 
         @keyframes slideIn {
             from { opacity: 0; transform: translateY(12px); }
@@ -190,7 +183,7 @@
         .status-badge {
             padding: 4px 13px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -210,7 +203,7 @@
 
         .badge-cancelled {
             background: rgba(100, 116, 139, 0.12);
-            color: #94a3b8;
+            color: var(--text-muted);
             border: 1px solid rgba(100, 116, 139, 0.3);
         }
 
@@ -232,7 +225,7 @@
             align-items: flex-start;
             gap: 9px;
             color: var(--text-muted);
-            font-size: 0.88rem;
+            font-size: 0.95rem;
             margin-bottom: 7px;
             line-height: 1.4;
         }
@@ -254,7 +247,7 @@
 
         .request-id {
             color: var(--text-muted);
-            font-size: 0.82rem;
+            font-size: 0.9rem;
         }
 
         .pts-display {
@@ -264,7 +257,7 @@
 
         .pts-earned   { color: #10b981; }
         .pts-estimate { color: var(--text-muted); }
-        .pts-none     { color: #64748b; }
+        .pts-none     { color: var(--text-muted); }
 
         /* --- Mode toggle --- */
         .mode-toggle {
@@ -281,7 +274,7 @@
             border-radius: 10px;
             color: var(--text-muted);
             font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -293,10 +286,14 @@
             color: white;
         }
 
-        .mode-btn:hover:not(.active) {
+@media (hover: hover) {
+@media (hover: hover) {
+                .mode-btn:hover:not(.active) {
             border-color: rgba(16, 185, 129, 0.4);
             color: var(--text-main);
         }
+}
+}
 
         /* --- Filter tabs --- */
         .filter-tabs {
@@ -314,7 +311,7 @@
             border-radius: 20px;
             color: var(--text-muted);
             font-family: 'Outfit', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -327,10 +324,14 @@
             color: white;
         }
 
-        .filter-btn:hover:not(.active) {
+@media (hover: hover) {
+@media (hover: hover) {
+                .filter-btn:hover:not(.active) {
             border-color: var(--primary-color);
             color: var(--primary-color);
         }
+}
+}
 
         /* --- Status timeline --- */
         .timeline {
@@ -367,7 +368,7 @@
         }
 
         .tl-label {
-            font-size: 0.6rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             margin-top: 5px;
             text-align: center;
@@ -397,8 +398,8 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            color: #94a3b8;
-            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
             margin-top: 12px;
             padding: 5px 12px;
             background: rgba(100, 116, 139, 0.08);
@@ -417,7 +418,7 @@
             border-radius: 10px;
             padding: 9px 14px;
             margin-bottom: 14px;
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
             flex-wrap: wrap;
         }
@@ -431,7 +432,7 @@
             background: none;
             border: none;
             color: var(--primary-color);
-            font-size: 0.82rem;
+            font-size: 0.9rem;
             font-weight: 600;
             font-family: 'Outfit', sans-serif;
             cursor: pointer;
@@ -443,14 +444,18 @@
             white-space: nowrap;
         }
 
-        .strip-switch-btn:hover { opacity: 0.75; }
+@media (hover: hover) {
+@media (hover: hover) {
+                .strip-switch-btn:hover { opacity: 0.75; }
+}
+}
 
         /* --- Cancel button --- */
         .cancel-req-btn {
             background: none;
             border: 1px solid rgba(239,68,68,0.45);
             color: #f87171;
-            font-size: 0.78rem;
+            font-size: 0.85rem;
             font-weight: 600;
             font-family: 'Outfit', sans-serif;
             padding: 5px 12px;
@@ -459,10 +464,14 @@
             transition: background 0.18s ease, color 0.18s ease;
             white-space: nowrap;
         }
-        .cancel-req-btn:hover {
+@media (hover: hover) {
+@media (hover: hover) {
+                .cancel-req-btn:hover {
             background: rgba(239,68,68,0.12);
             color: #fca5a5;
         }
+}
+}
 
         /* --- Status context message (what happened / what's next) --- */
         .status-context {
@@ -472,7 +481,7 @@
             border-radius: 12px;
             padding: 13px 14px;
             margin: 10px 0 2px;
-            font-size: 0.82rem;
+            font-size: 0.9rem;
             line-height: 1.55;
             border: 1px solid rgba(255,255,255,0.07);
             background: rgba(255,255,255,0.03);
@@ -481,7 +490,7 @@
         .sc-body  { flex: 1; }
         .sc-done  { color: var(--text-main); font-weight: 600; margin-bottom: 3px; }
         .sc-next  { color: var(--text-muted); }
-        .sc-eta   { color: var(--text-muted); opacity: 0.72; font-size: 0.76rem; margin-top: 4px; }
+        .sc-eta   { color: var(--text-muted); opacity: 0.72; font-size: 0.85rem; margin-top: 4px; }
 
         /* Per-status colour tint */
         .ctx-pending   { background: rgba(251,191,36,0.06);  border-color: rgba(251,191,36,0.18); }
@@ -526,29 +535,32 @@
             margin: 0 0 8px;
         }
         .cancel-modal p {
-            font-size: 0.88rem;
-            color: #94a3b8;
+            font-size: 0.95rem;
+            color: var(--text-muted);
             text-align: center;
             margin: 0 0 20px;
         }
-        .cancel-modal textarea {
+        .cancel-reason-select {
             width: 100%;
             background: rgba(255,255,255,0.05);
             border: 1px solid rgba(255,255,255,0.12);
             border-radius: 10px;
             color: #f1f5f9;
             font-family: 'Outfit', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.95rem;
             padding: 12px 14px;
-            resize: vertical;
-            min-height: 80px;
             box-sizing: border-box;
             margin-bottom: 20px;
             outline: none;
             transition: border-color 0.2s ease;
+            appearance: none;
+            -webkit-appearance: none;
         }
-        .cancel-modal textarea:focus { border-color: rgba(239,68,68,0.5); }
-        .cancel-modal textarea::placeholder { color: #64748b; }
+        .cancel-reason-select option {
+            background: var(--bg-color);
+            color: #f1f5f9;
+        }
+        .cancel-reason-select:focus { border-color: rgba(239,68,68,0.5); }
         .cancel-modal-actions {
             display: flex;
             gap: 10px;
@@ -564,7 +576,11 @@
             border: none;
             transition: opacity 0.18s ease;
         }
-        .cancel-modal-actions button:hover { opacity: 0.85; }
+@media (hover: hover) {
+@media (hover: hover) {
+                .cancel-modal-actions button:hover { opacity: 0.85; }
+}
+}
         .btn-cancel-keep {
             background: rgba(255,255,255,0.07);
             color: #cbd5e1;
@@ -583,16 +599,25 @@
 
             .stats-bar { gap: 8px; }
             .stat-number { font-size: 1.45rem; }
-            .stat-label  { font-size: 0.7rem; }
+            .stat-label  { font-size: 0.85rem; }
 
             .card-header { flex-wrap: wrap; gap: 8px; }
 
             .filter-tabs { gap: 6px; }
-            .filter-btn  { padding: 6px 12px; font-size: 0.75rem; }
-            .tl-label    { font-size: 0.55rem; max-width: 44px; }
+            .filter-btn  { padding: 6px 12px; font-size: 0.85rem; }
+            .tl-label    { font-size: 0.7rem; max-width: 44px; }
 
             .cancel-modal { padding: 24px 18px 20px; }
             .cancel-modal-actions { flex-direction: column; }
+        }
+
+        @media (max-width: 400px) {
+            .stats-bar { flex-direction: column; gap: 10px; }
+            .stat-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+            .stat-label { margin-top: 0; }
+            
+            .card-detail { flex-wrap: wrap; }
+            .status-badge { white-space: normal; text-align: center; line-height: 1.3; }
         }
     </style>
 </head>
@@ -600,46 +625,14 @@
 <body>
     <div class="container">
 
-        <!-- Back navigation -->
-        <a href="index.html" class="nav-back">&#8592; Home</a>
-
         <!-- Hero -->
         <header class="hero">
             <h1>My <span class="highlight">Pickups</span></h1>
-            <p id="hero-subtitle">Search by phone number or look up a specific request ID.</p>
+            <p id="hero-subtitle">Loading your pickups...</p>
         </header>
 
-        <!-- Search card -->
-        <div class="card glass">
-            <h2>Track Your Requests</h2>
-
-            <!-- Mode toggle -->
-            <div class="mode-toggle">
-                <button class="mode-btn active" data-mode="phone">&#128222; By Phone</button>
-                <button class="mode-btn" data-mode="id">&#128269; By Request ID</button>
-            </div>
-
-            <!-- Logged-in auto-load strip (hidden until JS checks session) -->
-            <div id="logged-in-strip" class="logged-in-strip hidden">
-                <span>&#128100; Viewing: <strong id="strip-phone"></strong></span>
-                <button class="strip-switch-btn" id="strip-switch-btn">Search a different number</button>
-            </div>
-
-            <div class="search-row">
-                <input
-                    type="tel"
-                    id="phone-input"
-                    placeholder="e.g. 9876543210"
-                    maxlength="15"
-                    autocomplete="tel"
-                >
-                <button class="btn-search" id="search-btn">Search</button>
-            </div>
-            <p id="search-error" class="error hidden"></p>
-        </div>
-
-        <!-- Results area — hidden until search is run -->
-        <div id="results-section" class="hidden">
+        <!-- Results area -->
+        <div id="results-section">
 
             <!-- State: Loading (skeleton cards injected by JS) -->
             <div id="state-loading" class="hidden"></div>
@@ -711,7 +704,13 @@
             <div class="cancel-modal-icon">&#9888;&#65039;</div>
             <h3>Cancel this request?</h3>
             <p>This action cannot be undone. Your request will be marked as cancelled.</p>
-            <textarea id="cancel-reason" placeholder="Reason (optional) — e.g. No longer needed" maxlength="200"></textarea>
+            <select id="cancel-reason" class="cancel-reason-select">
+                <option value="">Reason (optional)</option>
+                <option value="Wrong date/time">Wrong date/time</option>
+                <option value="Not available">Not available</option>
+                <option value="Created by mistake">Created by mistake</option>
+                <option value="Other">Other</option>
+            </select>
             <div class="cancel-modal-actions">
                 <button class="btn-cancel-keep" id="cancel-keep-btn">Keep Request</button>
                 <button class="btn-cancel-confirm" id="cancel-confirm-btn">Yes, Cancel</button>
@@ -722,41 +721,58 @@
     <!-- ── Recycling Certificate Modal ── -->
     <div id="cert-overlay" class="cert-overlay hidden">
         <div class="cert-modal">
-            <div class="cert-paper">
-                <div class="cert-badge-ring">&#9851;&#65039;</div>
-                <p class="cert-eyebrow">Certificate of Recycling</p>
-                <h2 class="cert-heading">Eco&#8209;Collect</h2>
-                <p class="cert-sub">Sustainable Disposal &bull; Verified Pickup</p>
-
-                <div class="cert-divider"></div>
-
-                <p class="cert-certifies">This certifies that</p>
-                <p class="cert-name" id="cert-name">—</p>
-                <p class="cert-desc" id="cert-desc">has responsibly recycled electronics through our verified pickup program.</p>
-
-                <div class="cert-stats-row">
-                    <div class="cert-stat">
-                        <div class="cert-stat-number" id="cert-devices">0</div>
-                        <div class="cert-stat-label">Devices</div>
+            <div class="cert-paper" id="cert-paper">
+                <div class="cert-border-inner">
+                    <div class="cert-header">
+                        <div class="cert-logo">&#9851;&#65039; Eco-Collect</div>
+                        <div class="cert-id-wrapper">ID: <span id="cert-req-id">—</span></div>
                     </div>
-                    <div class="cert-stat">
-                        <div class="cert-stat-number" id="cert-points">0</div>
-                        <div class="cert-stat-label">Points Earned</div>
+                    
+                    <h2 class="cert-title">Certificate of Responsible Recycling</h2>
+                    <div class="cert-divider-elegant"></div>
+                    
+                    <p class="cert-presented-to">PROUDLY PRESENTED TO</p>
+                    <h3 class="cert-name" id="cert-name">—</h3>
+                    
+                    <p class="cert-message">Thank you for protecting the environment through responsible recycling. Your contribution helps conserve natural resources and prevents harmful e-waste from entering landfills.</p>
+                    
+                    <div class="cert-details-grid">
+                        <div class="cert-detail-item">
+                            <span class="cd-label">Category</span>
+                            <span class="cd-value" id="cert-category">—</span>
+                        </div>
+                        <div class="cert-detail-item">
+                            <span class="cd-label">Quantity</span>
+                            <span class="cd-value" id="cert-devices">0</span>
+                        </div>
+                        <div class="cert-detail-item">
+                            <span class="cd-label">Completion Date</span>
+                            <span class="cd-value" id="cert-date">—</span>
+                        </div>
+                        <div class="cert-detail-item highlight">
+                            <span class="cd-label">Eco-Points</span>
+                            <span class="cd-value" id="cert-points">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-footer">
+                        Eco-Collect &mdash; Recycle. Reuse. Renew.
                     </div>
                 </div>
-
-                <p class="cert-footer-line">Request #<span id="cert-req-id">—</span> &nbsp;&bull;&nbsp; <span id="cert-date">—</span></p>
             </div>
 
             <div class="cert-actions">
-                <button class="cert-dl-btn"  id="cert-download-btn">&#11015;&#65039; Download PDF</button>
+                <button class="cert-dl-btn" id="cert-share-btn">&#10150; Share</button>
+                <button class="cert-dl-btn" id="cert-download-btn">&#11015;&#65039; Download</button>
                 <button class="cert-cls-btn" id="cert-close-btn">Close</button>
             </div>
         </div>
     </div>
 
-    <script src="auth.js"></script>
+    <script src="auth.js?v=3"></script>
     <script>injectNavbar('track');</script>
+    <!-- html2canvas for certificate generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="track.js"></script>
 </body>
 

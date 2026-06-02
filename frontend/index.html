@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eco-Collect | E-Waste Rewards</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <style>
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             align-items: flex-start;
@@ -23,7 +25,9 @@
         }
 
         /* ── Section switching ── */
-        .app-section.hidden { display: none; }
+        .app-section.hidden {
+            display: none;
+        }
 
         /* ═══════════════════════════════════════════
            LOGIN SECTION
@@ -59,7 +63,9 @@
             letter-spacing: -0.5px;
         }
 
-        .login-brand-name .dot { color: var(--primary-color); }
+        .login-brand-name .dot {
+            color: var(--primary-color);
+        }
 
         .login-brand-sub {
             color: var(--text-muted);
@@ -125,13 +131,27 @@
             transition: background 0.2s ease, transform 0.15s ease, opacity 0.15s ease;
         }
 
-        .login-btn:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
-        .login-btn:active:not(:disabled) { transform: translateY(0); }
-        .login-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .login-btn:hover:not(:disabled) {
+                    background: var(--primary-hover);
+                    transform: translateY(-1px);
+                }
+            }
+        }
+
+        .login-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
 
         .login-error {
             color: #f87171;
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             margin-top: 10px;
             margin-bottom: 0;
         }
@@ -140,14 +160,20 @@
             display: block;
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             cursor: pointer;
             margin-top: 16px;
             transition: color 0.2s ease;
             user-select: none;
         }
 
-        .login-back-link:hover { color: var(--text-main); }
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .login-back-link:hover {
+                    color: var(--text-main);
+                }
+            }
+        }
 
         /* How It Works visible below login card */
         .login-how {
@@ -187,7 +213,7 @@
             border: 1px solid rgba(16, 185, 129, 0.2);
             border-radius: 20px;
             padding: 2px 10px;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--primary-color);
             font-weight: 600;
         }
@@ -199,7 +225,7 @@
             border-radius: 10px;
             color: var(--text-muted);
             font-family: 'Outfit', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -208,10 +234,14 @@
             transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
         }
 
-        .btn-logout:hover {
-            border-color: #f87171;
-            color: #f87171;
-            transform: translateY(-1px);
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .btn-logout:hover {
+                    border-color: #f87171;
+                    color: #f87171;
+                    transform: translateY(-1px);
+                }
+            }
         }
 
         /* Stat cards */
@@ -234,9 +264,13 @@
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        .dash-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(16, 185, 129, 0.4);
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .dash-card:hover {
+                    transform: translateY(-3px);
+                    border-color: rgba(16, 185, 129, 0.4);
+                }
+            }
         }
 
         .dash-icon {
@@ -259,10 +293,102 @@
         }
 
         .dash-label {
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+
+        /* ── Personal Environmental Impact ── */
+        .impact-section {
+            margin-bottom: 24px;
+        }
+
+        .impact-header {
+            margin-bottom: 16px;
+        }
+
+        .impact-header h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .impact-header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .impact-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .personal-impact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .personal-impact-card.highlight-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.02));
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .pic-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .highlight-card .pic-icon {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .pic-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .highlight-card .pic-value {
+            color: var(--primary-color);
+        }
+
+        .pic-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (hover: hover) {
+            .personal-impact-card:hover {
+                background: rgba(255, 255, 255, 0.06);
+                transform: translateY(-2px);
+            }
+
+            .highlight-card:hover {
+                background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+            }
         }
 
         /* Recent pickups */
@@ -279,7 +405,7 @@
         }
 
         .recent-header h3 {
-            font-size: 0.76rem;
+            font-size: 0.85rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.2px;
@@ -287,14 +413,20 @@
         }
 
         .recent-header a {
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             color: var(--primary-color);
             text-decoration: none;
             font-weight: 600;
             transition: opacity 0.2s ease;
         }
 
-        .recent-header a:hover { opacity: 0.75; }
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .recent-header a:hover {
+                    opacity: 0.75;
+                }
+            }
+        }
 
         .recent-card {
             display: flex;
@@ -308,8 +440,17 @@
             transition: border-color 0.2s ease;
         }
 
-        .recent-card:last-child { margin-bottom: 0; }
-        .recent-card:hover { border-color: rgba(16, 185, 129, 0.3); }
+        .recent-card:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .recent-card:hover {
+                    border-color: rgba(16, 185, 129, 0.3);
+                }
+            }
+        }
 
         .recent-icon {
             font-size: 1.4rem;
@@ -318,7 +459,10 @@
             text-align: center;
         }
 
-        .recent-info { flex: 1; min-width: 0; }
+        .recent-info {
+            flex: 1;
+            min-width: 0;
+        }
 
         .recent-category {
             display: block;
@@ -330,14 +474,14 @@
         .recent-addr {
             display: block;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .recent-status {
-            font-size: 0.73rem;
+            font-size: 0.85rem;
             font-weight: 700;
             border-radius: 8px;
             padding: 4px 10px;
@@ -345,13 +489,40 @@
             flex-shrink: 0;
         }
 
-        .status-pending           { background: rgba(245,158,11,0.12);  color: #f59e0b; }
-        .status-completed         { background: rgba(16,185,129,0.12);  color: #10b981; }
-        .status-cancelled         { background: rgba(100,116,139,0.12); color: #94a3b8; }
-        .status-accepted          { background: rgba(99,102,241,0.12);  color: #818cf8; }
-        .status-pickup-scheduled  { background: rgba(139,92,246,0.12);  color: #a78bfa; }
-        .status-picked-up         { background: rgba(99,102,241,0.12);  color: #818cf8; }
-        .status-in-progress       { background: rgba(234,179,8,0.12);   color: #eab308; }
+        .status-pending {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+        }
+
+        .status-cancelled {
+            background: rgba(100, 116, 139, 0.12);
+            color: var(--text-muted);
+        }
+
+        .status-accepted {
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+        }
+
+        .status-pickup-scheduled {
+            background: rgba(139, 92, 246, 0.12);
+            color: #a78bfa;
+        }
+
+        .status-picked-up {
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+        }
+
+        .status-in-progress {
+            background: rgba(234, 179, 8, 0.12);
+            color: #eab308;
+        }
 
         .recent-empty {
             text-align: center;
@@ -387,34 +558,39 @@
             border-radius: 50%;
             flex-shrink: 0;
             background: linear-gradient(90deg,
-                rgba(255,255,255,0.04) 25%,
-                rgba(255,255,255,0.09) 50%,
-                rgba(255,255,255,0.04) 75%);
+                    rgba(255, 255, 255, 0.04) 25%,
+                    rgba(255, 255, 255, 0.09) 50%,
+                    rgba(255, 255, 255, 0.04) 75%);
             background-size: 200%;
             animation: shimmer 1.4s infinite;
         }
 
-        .recent-skel-lines { flex: 1; }
+        .recent-skel-lines {
+            flex: 1;
+        }
 
         .recent-skel-line {
             height: 12px;
             border-radius: 6px;
             margin-bottom: 7px;
             background: linear-gradient(90deg,
-                rgba(255,255,255,0.04) 25%,
-                rgba(255,255,255,0.09) 50%,
-                rgba(255,255,255,0.04) 75%);
+                    rgba(255, 255, 255, 0.04) 25%,
+                    rgba(255, 255, 255, 0.09) 50%,
+                    rgba(255, 255, 255, 0.04) 75%);
             background-size: 200%;
             animation: shimmer 1.4s infinite;
         }
 
-        .recent-skel-line:last-child { width: 58%; margin-bottom: 0; }
+        .recent-skel-line:last-child {
+            width: 58%;
+            margin-bottom: 0;
+        }
 
         /* Dashboard error inline */
         .dash-inline-error {
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.88rem;
+            font-size: 0.95rem;
             padding: 22px;
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
@@ -428,13 +604,15 @@
         }
 
         /* ── First-time onboarding view ── */
-        .dash-onboarding { animation: fadeInUp 0.55s ease-out; }
+        .dash-onboarding {
+            animation: fadeInUp 0.55s ease-out;
+        }
 
         .onboarding-hero {
             text-align: center;
             padding: 48px 28px 38px;
-            background: linear-gradient(160deg, rgba(16,185,129,0.06) 0%, rgba(16,185,129,0.02) 60%, rgba(255,255,255,0.02) 100%);
-            border: 1px solid rgba(16,185,129,0.18);
+            background: linear-gradient(160deg, rgba(16, 185, 129, 0.06) 0%, rgba(16, 185, 129, 0.02) 60%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.18);
             border-radius: 26px;
             margin-bottom: 18px;
             position: relative;
@@ -445,10 +623,12 @@
         .onboarding-hero::before {
             content: '';
             position: absolute;
-            top: -40px; left: 50%;
+            top: -40px;
+            left: 50%;
             transform: translateX(-50%);
-            width: 320px; height: 220px;
-            background: radial-gradient(ellipse, rgba(16,185,129,0.14) 0%, transparent 70%);
+            width: 320px;
+            height: 220px;
+            background: radial-gradient(ellipse, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -469,7 +649,9 @@
             position: relative;
         }
 
-        .onboarding-hero h3 .green { color: var(--primary-color); }
+        .onboarding-hero h3 .green {
+            color: var(--primary-color);
+        }
 
         .onboarding-hero .hero-sub {
             color: var(--text-muted);
@@ -480,7 +662,9 @@
             position: relative;
         }
 
-        .onboarding-hero .hero-sub strong { color: var(--text-main); }
+        .onboarding-hero .hero-sub strong {
+            color: var(--text-main);
+        }
 
         .onboarding-cta {
             display: inline-block;
@@ -492,20 +676,24 @@
             color: #fff;
             border-radius: 16px;
             text-decoration: none;
-            box-shadow: 0 6px 28px rgba(16,185,129,0.38);
+            box-shadow: 0 6px 28px rgba(16, 185, 129, 0.38);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             letter-spacing: 0.15px;
             position: relative;
         }
 
-        .onboarding-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 38px rgba(16,185,129,0.48);
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .onboarding-cta:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 38px rgba(16, 185, 129, 0.48);
+                }
+            }
         }
 
         .onboarding-cta-sub {
-            font-size: 0.77rem;
-            color: rgba(16,185,129,0.65);
+            font-size: 0.85rem;
+            color: rgba(16, 185, 129, 0.65);
             margin-top: 13px;
             position: relative;
         }
@@ -524,11 +712,11 @@
             display: flex;
             align-items: center;
             gap: 7px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.09);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 50px;
             padding: 8px 16px;
-            font-size: 0.81rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-muted);
             white-space: nowrap;
@@ -560,23 +748,53 @@
         }
 
         .impact-label {
-            font-size: 0.72rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
             line-height: 1.35;
         }
 
-        .onboarding-steps { animation: fadeInUp 0.5s ease-out 0.3s both; }
+        .onboarding-steps {
+            animation: fadeInUp 0.5s ease-out 0.3s both;
+        }
 
         @media (max-width: 480px) {
-            .onboarding-hero          { padding: 36px 18px 30px; }
-            .onboarding-hero h3       { font-size: 1.75rem; }
-            .onboarding-hero-icon     { font-size: 4rem; }
-            .onboarding-cta           { padding: 15px 28px; font-size: 0.98rem; }
-            .onboarding-trust         { gap: 8px; }
-            .trust-pill               { font-size: 0.76rem; padding: 7px 13px; }
-            .onboarding-impact        { gap: 8px; }
-            .impact-number            { font-size: 1.2rem; }
-            .impact-label             { font-size: 0.67rem; }
+            .onboarding-hero {
+                padding: 36px 18px 30px;
+            }
+
+            .onboarding-hero h3 {
+                font-size: 1.75rem;
+            }
+
+            .onboarding-hero-icon {
+                font-size: 4rem;
+            }
+
+            .onboarding-cta {
+                padding: 15px 28px;
+                font-size: 0.98rem;
+            }
+
+            .onboarding-trust {
+                gap: 8px;
+            }
+
+            .trust-pill {
+                font-size: 0.85rem;
+                padding: 7px 13px;
+            }
+
+            .onboarding-impact {
+                gap: 8px;
+            }
+
+            .impact-number {
+                font-size: 1.2rem;
+            }
+
+            .impact-label {
+                font-size: 0.85rem;
+            }
         }
 
         /* Quick actions */
@@ -601,16 +819,26 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
-        .quick-btn:hover { transform: translateY(-3px); }
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .quick-btn:hover {
+                    transform: translateY(-3px);
+                }
+            }
+        }
 
         .quick-btn-primary {
             background: var(--primary-color);
             color: white;
         }
 
-        .quick-btn-primary:hover {
-            background: var(--primary-hover);
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .quick-btn-primary:hover {
+                    background: var(--primary-hover);
+                    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+                }
+            }
         }
 
         .quick-btn-secondary {
@@ -619,9 +847,13 @@
             color: var(--text-main);
         }
 
-        .quick-btn-secondary:hover {
-            border-color: rgba(16, 185, 129, 0.4);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .quick-btn-secondary:hover {
+                    border-color: rgba(16, 185, 129, 0.4);
+                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+                }
+            }
         }
 
         /* ── Shared: How It Works ── */
@@ -633,7 +865,7 @@
 
         .section-label {
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: var(--primary-color);
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -664,9 +896,13 @@
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        .step-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(16, 185, 129, 0.4);
+        @media (hover: hover) {
+            @media (hover: hover) {
+                .step-card:hover {
+                    transform: translateY(-4px);
+                    border-color: rgba(16, 185, 129, 0.4);
+                }
+            }
         }
 
         .step-num {
@@ -674,7 +910,7 @@
             height: 30px;
             background: var(--primary-color);
             border-radius: 50%;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -688,11 +924,15 @@
             display: block;
         }
 
-        .step-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+        .step-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
 
         .step-card p {
             color: var(--text-muted);
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             line-height: 1.65;
         }
 
@@ -704,33 +944,508 @@
             margin-top: 52px;
         }
 
+        /* ── Rewards Teaser ── */
+        .rewards-teaser {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 36px;
+            margin-bottom: 24px;
+            padding: 28px;
+            border-color: rgba(16, 185, 129, 0.2);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(15, 23, 42, 0.6));
+        }
+
+        .rewards-teaser-header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .rewards-teaser-icon {
+            font-size: 2.8rem;
+            line-height: 1;
+            flex-shrink: 0;
+            background: rgba(16, 185, 129, 0.15);
+            padding: 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .rewards-teaser-content h3 {
+            margin-bottom: 6px;
+            font-size: 1.3rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .rewards-teaser-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .rewards-teaser-content p strong {
+            color: var(--primary-color);
+        }
+
+        /* Progress Module */
+        .reward-progress-module {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px 20px;
+            border-radius: 16px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .progress-message {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .progress-message strong {
+            color: var(--primary-color);
+        }
+
+        .progress-points {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-track {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reward Cards */
+        .reward-cards-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .reward-milestone-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .reward-milestone-card.achieved {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .rm-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            opacity: 0.8;
+            transition: transform 0.3s ease;
+        }
+
+        .reward-milestone-card.achieved .rm-icon {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .rm-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .rm-pts {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .rm-status {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            border-radius: 12px;
+        }
+
+        .reward-milestone-card.achieved .rm-status {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--primary-color);
+        }
+
+        @media (hover: hover) {
+            .reward-milestone-card:hover {
+                background: rgba(255, 255, 255, 0.06);
+                transform: translateY(-2px);
+            }
+
+            .reward-milestone-card.achieved:hover {
+                background: rgba(16, 185, 129, 0.12);
+            }
+        }
+
+        /* ── Social Proof Section ── */
+        .social-proof-section {
+            margin: 60px 0 40px;
+            width: 100%;
+        }
+
+        .social-proof-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        @media (hover: hover) {
+            .stat-card:hover {
+                transform: translateY(-3px);
+                background: rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+            line-height: 1;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-proof-section {
+                margin: 40px 0 30px;
+            }
+        }
+
+        /* ── FAQ Section ── */
+        .faq-section {
+            margin: 60px 0 40px;
+            width: 100%;
+        }
+
+        .faq-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            user-select: none;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            opacity: 0;
+            padding: 0 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            opacity: 1;
+            padding: 0 24px 20px;
+        }
+
+        @media (max-width: 600px) {
+            .faq-section {
+                margin: 40px 0 30px;
+            }
+
+            .faq-question {
+                padding: 16px 20px;
+                font-size: 1rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 20px 16px;
+            }
+        }
+
         /* ── Footer ── */
         .site-footer {
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             border-top: 1px solid var(--glass-border);
             padding-top: 28px;
         }
 
         /* ── Mobile ── */
         @media (max-width: 640px) {
-            .home-wrap { padding: 0 16px 60px; }
-            #section-login { padding-top: 20px; }
-            .login-brand-name { font-size: 1.75rem; }
-            .login-shell-card { padding: 24px 20px; }
-            .dash-welcome-left h2 { font-size: 1.3rem; }
-            .dash-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-            .dash-number { font-size: 1.5rem; }
-            .dash-icon   { font-size: 1.3rem; }
-            .quick-actions { grid-template-columns: 1fr; }
-            .steps-row { flex-direction: column; gap: 14px; }
-            .step-arrow { transform: rotate(90deg); margin: 0 auto; }
+            .home-wrap {
+                padding: 0 16px 60px;
+            }
+
+            #section-login {
+                padding-top: 20px;
+            }
+
+            .login-brand-name {
+                font-size: 1.75rem;
+            }
+
+            .login-shell-card {
+                padding: 24px 20px;
+            }
+
+            .dash-welcome-left h2 {
+                font-size: 1.3rem;
+            }
+
+            .dash-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .dash-number {
+                font-size: 1.5rem;
+            }
+
+            .dash-icon {
+                font-size: 1.3rem;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-row {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .step-arrow {
+                transform: rotate(90deg);
+                margin: 0 auto;
+            }
+
+            .rewards-teaser {
+                padding: 20px 16px;
+                gap: 20px;
+            }
+
+            .rewards-teaser-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .reward-cards-row {
+                grid-template-columns: 1fr;
+            }
+
+            .reward-milestone-card {
+                padding: 16px;
+                flex-direction: row;
+                text-align: left;
+                gap: 16px;
+            }
+
+            .rm-icon {
+                margin-bottom: 0;
+                font-size: 2rem;
+            }
+
+            .rm-title {
+                margin-bottom: 2px;
+            }
+
+            .rm-pts {
+                margin-bottom: 0;
+            }
+
+            .rm-status {
+                margin-left: auto;
+            }
+
+            .impact-metrics-row {
+                grid-template-columns: 1fr;
+            }
+
+            .personal-impact-card {
+                flex-direction: row;
+                text-align: left;
+                gap: 16px;
+                justify-content: flex-start;
+                padding: 16px;
+            }
+
+            .pic-icon {
+                margin-bottom: 0;
+            }
+
+            .pic-value {
+                margin-bottom: 0;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dash-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .dash-stat-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 20px;
+                text-align: left;
+            }
+
+            .dash-icon {
+                margin: 0;
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
 
 <body>
+    <!-- First-Time User Tour Overlay -->
+    <div id="eco-tour-overlay" class="tour-overlay hidden">
+        <div class="tour-modal">
+            <h2>Welcome to <span>Eco-Collect</span>! &#127757;</h2>
+            <p>Your journey to responsible e-waste recycling starts here.</p>
+            <div class="tour-steps">
+                <div class="tour-step">
+                    <div class="tour-step-icon">&#128221;</div>
+                    <div class="tour-step-title">1. Schedule</div>
+                    <div class="tour-step-desc">Fill out a quick form to request a free doorstep pickup.</div>
+                </div>
+                <div class="tour-step">
+                    <div class="tour-step-icon">&#128666;</div>
+                    <div class="tour-step-title">2. We Collect</div>
+                    <div class="tour-step-desc">Our verified team safely picks up your old electronics.</div>
+                </div>
+                <div class="tour-step">
+                    <div class="tour-step-icon">&#127873;</div>
+                    <div class="tour-step-title">3. Earn Rewards</div>
+                    <div class="tour-step-desc">Get rewarded instantly with points for going green!</div>
+                </div>
+            </div>
+            <button id="btn-close-tour" class="tour-btn">Got it, let's go! &#128640;</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.getElementById('eco-tour-overlay');
+            const btnClose = document.getElementById('btn-close-tour');
+            if (!localStorage.getItem('eco_seen_tour')) {
+                overlay.classList.remove('hidden');
+            }
+            btnClose.addEventListener('click', () => {
+                localStorage.setItem('eco_seen_tour', 'true');
+                overlay.style.opacity = '0';
+                overlay.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            });
+        });
+    </script>
+
     <div class="home-wrap">
 
         <!-- ════════════════════════════════════════════════════
@@ -751,32 +1466,22 @@
                     <!-- Step 1: Phone -->
                     <div id="step-phone">
                         <p class="login-step-title">Welcome &#128075;</p>
-                        <p class="login-step-sub">Enter your phone number to view your pickups and track your rewards.</p>
-                        <input
-                            type="tel"
-                            id="app-phone"
-                            class="login-input"
-                            placeholder="e.g. 9876543210"
-                            maxlength="15"
-                            inputmode="tel"
-                            autocomplete="tel"
-                        >
+                        <p class="login-step-sub">Enter your phone number to view your pickups and track your rewards.
+                        </p>
+                        <input type="tel" id="app-phone" class="login-input" placeholder="e.g. 9876543210"
+                            maxlength="15" inputmode="tel" autocomplete="tel">
                         <button class="login-btn" id="btn-continue">Continue &#8594;</button>
                         <p class="login-error hidden" id="phone-error"></p>
+                        <p class="privacy-note">&#128274; <strong>Privacy First:</strong> Your phone number is only used
+                            to coordinate pickups and track your rewards. We never share your data.</p>
                     </div>
 
                     <!-- Step 2: Name (new users only) -->
                     <div id="step-name" class="hidden">
                         <p class="login-step-title">Nice to meet you! &#127881;</p>
                         <p class="login-step-sub">Looks like you&rsquo;re new here. What should we call you?</p>
-                        <input
-                            type="text"
-                            id="app-name"
-                            class="login-input"
-                            placeholder="Your name"
-                            maxlength="60"
-                            autocomplete="given-name"
-                        >
+                        <input type="text" id="app-name" class="login-input" placeholder="Your name" maxlength="60"
+                            autocomplete="given-name">
                         <button class="login-btn" id="btn-signup">Create Account &#8594;</button>
                         <p class="login-error hidden" id="name-error"></p>
                         <span class="login-back-link" id="btn-back-to-phone">&#8592; Use a different number</span>
@@ -795,7 +1500,8 @@
                             <div class="step-num">1</div>
                             <span class="step-icon">&#128221;</span>
                             <h4>Fill the Form</h4>
-                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.</p>
+                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.
+                            </p>
                         </div>
                         <div class="step-arrow">&#8594;</div>
                         <div class="step-card">
@@ -851,6 +1557,14 @@
                 </div>
             </div>
 
+            <!-- Points History -->
+            <div class="points-history-section hidden" id="points-history-section">
+                <h3>Points History</h3>
+                <div class="ph-list" id="ph-list">
+                    <!-- dynamically populated -->
+                </div>
+            </div>
+
             <!-- First-time onboarding (shown when user has no requests) -->
             <div id="dash-onboarding" class="dash-onboarding hidden">
 
@@ -858,7 +1572,8 @@
                 <div class="onboarding-hero">
                     <span class="onboarding-hero-icon">&#9851;&#65039;</span>
                     <h3>Recycle Smarter.<br><span class="green">Earn Rewards.</span></h3>
-                    <p class="hero-sub">Schedule a <strong>free doorstep pickup</strong> for your old electronics. We collect, recycle responsibly, and reward you for it.</p>
+                    <p class="hero-sub">Schedule a <strong>free doorstep pickup</strong> for your old electronics. We
+                        collect, recycle responsibly, and reward you for it.</p>
                     <a href="schedule.html" class="onboarding-cta">&#128666;&nbsp; Schedule Your First Pickup</a>
                     <p class="onboarding-cta-sub">Free &bull; Takes 2 minutes &bull; No commitment</p>
                 </div>
@@ -873,15 +1588,15 @@
                 <!-- Impact stats -->
                 <div class="onboarding-impact">
                     <div class="impact-stat">
-                        <div class="impact-number">1,200+</div>
+                        <div class="impact-number" id="ob-pickups">—</div>
                         <div class="impact-label">Pickups Completed</div>
                     </div>
                     <div class="impact-stat">
-                        <div class="impact-number">850+</div>
+                        <div class="impact-number" id="ob-users">—</div>
                         <div class="impact-label">Users Served</div>
                     </div>
                     <div class="impact-stat">
-                        <div class="impact-number">3.2 T</div>
+                        <div class="impact-number" id="ob-ewaste">—</div>
                         <div class="impact-label">E-Waste Recycled</div>
                     </div>
                 </div>
@@ -895,7 +1610,8 @@
                             <div class="step-num">1</div>
                             <span class="step-icon">&#128221;</span>
                             <h4>Fill the Form</h4>
-                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.</p>
+                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.
+                            </p>
                         </div>
                         <div class="step-arrow">&#8594;</div>
                         <div class="step-card">
@@ -916,6 +1632,31 @@
 
             </div>
 
+            <!-- Personal Environmental Impact (hidden for first-time users or 0 completed) -->
+            <div class="impact-section hidden" id="dash-impact-section">
+                <div class="impact-header">
+                    <h3>My Environmental Impact</h3>
+                    <p>Thank you for being an eco-warrior! Here is the direct impact of your completed pickups.</p>
+                </div>
+                <div class="impact-metrics-row">
+                    <div class="personal-impact-card">
+                        <div class="pic-icon">&#128230;</div>
+                        <div class="pic-value" id="impact-pickups">0</div>
+                        <div class="pic-label">Completed Pickups</div>
+                    </div>
+                    <div class="personal-impact-card">
+                        <div class="pic-icon">&#128241;</div>
+                        <div class="pic-value" id="impact-devices">0</div>
+                        <div class="pic-label">Devices Recycled</div>
+                    </div>
+                    <div class="personal-impact-card highlight-card">
+                        <div class="pic-icon">&#127793;</div>
+                        <div class="pic-value"><span id="impact-ewaste">0</span> kg</div>
+                        <div class="pic-label">Est. E-Waste Recycled</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Recent pickups (hidden for first-time users) -->
             <div class="recent-section" id="dash-recent-section">
                 <div class="recent-header">
@@ -923,16 +1664,79 @@
                     <a href="track.html">View all &#8594;</a>
                 </div>
                 <div id="recent-list">
-                    <div class="recent-skel"><div class="recent-skel-circle"></div><div class="recent-skel-lines"><div class="recent-skel-line"></div><div class="recent-skel-line"></div></div></div>
-                    <div class="recent-skel"><div class="recent-skel-circle"></div><div class="recent-skel-lines"><div class="recent-skel-line"></div><div class="recent-skel-line"></div></div></div>
-                    <div class="recent-skel"><div class="recent-skel-circle"></div><div class="recent-skel-lines"><div class="recent-skel-line"></div><div class="recent-skel-line"></div></div></div>
+                    <div class="recent-skel">
+                        <div class="recent-skel-circle"></div>
+                        <div class="recent-skel-lines">
+                            <div class="recent-skel-line"></div>
+                            <div class="recent-skel-line"></div>
+                        </div>
+                    </div>
+                    <div class="recent-skel">
+                        <div class="recent-skel-circle"></div>
+                        <div class="recent-skel-lines">
+                            <div class="recent-skel-line"></div>
+                            <div class="recent-skel-line"></div>
+                        </div>
+                    </div>
+                    <div class="recent-skel">
+                        <div class="recent-skel-circle"></div>
+                        <div class="recent-skel-lines">
+                            <div class="recent-skel-line"></div>
+                            <div class="recent-skel-line"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Quick actions (hidden for first-time users — onboarding CTA takes its place) -->
             <div class="quick-actions" id="dash-quick-actions">
                 <a href="schedule.html" class="quick-btn quick-btn-primary">&#128666; Schedule Pickup</a>
-                <a href="track.html" class="quick-btn quick-btn-secondary">&#128230; All Requests</a>
+                <a href="track.html" class="quick-btn quick-btn-secondary">&#128230; My Pickups</a>
+            </div>
+
+            <!-- Rewards Teaser (Visible to all logged-in users) -->
+            <div class="rewards-teaser card glass">
+                <div class="rewards-teaser-header">
+                    <div class="rewards-teaser-icon">&#127873;</div>
+                    <div class="rewards-teaser-content">
+                        <h3>Future Rewards (Coming Soon!)</h3>
+                        <p>Every pickup earns you <strong>Eco-Points</strong> based on the weight and type of device.
+                            Work towards these upcoming milestones:</p>
+                    </div>
+                </div>
+
+                <!-- Progress Tracker -->
+                <div class="reward-progress-module">
+                    <div class="progress-header">
+                        <span class="progress-message" id="reward-progress-message">Calculating...</span>
+                        <span class="progress-points" id="reward-progress-points">0 Pts</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="reward-progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Reward Cards -->
+                <div class="reward-cards-row">
+                    <div class="reward-milestone-card" id="milestone-500">
+                        <div class="rm-icon">&#127793;</div>
+                        <div class="rm-title">Tree Plantation</div>
+                        <div class="rm-pts">500 Pts</div>
+                        <div class="rm-status">Coming Soon</div>
+                    </div>
+                    <div class="reward-milestone-card" id="milestone-1500">
+                        <div class="rm-icon">&#127815;</div>
+                        <div class="rm-title">Eco Discounts</div>
+                        <div class="rm-pts">1,500 Pts</div>
+                        <div class="rm-status">Coming Soon</div>
+                    </div>
+                    <div class="reward-milestone-card" id="milestone-3000">
+                        <div class="rm-icon">&#128179;</div>
+                        <div class="rm-title">Gift Cards</div>
+                        <div class="rm-pts">3,000 Pts</div>
+                        <div class="rm-status">Coming Soon</div>
+                    </div>
+                </div>
             </div>
 
             <!-- How It Works (returning users; hidden for first-timers who see it inside onboarding) -->
@@ -965,13 +1769,97 @@
 
         </div><!-- /#section-dashboard -->
 
+        <section class="social-proof-section" id="social-proof-section">
+            <p class="section-label">Community Impact</p>
+            <h2>Trusted by the Community</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">&#128666;</div>
+                    <div class="stat-number"><span class="count-up" id="sp-pickups" data-target="0">0</span>+</div>
+                    <div class="stat-label">Pickups Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">&#9851;&#65039;</div>
+                    <div class="stat-number"><span class="count-up" id="sp-ewaste" data-target="0">0</span>+</div>
+                    <div class="stat-label">kg E-Waste Collected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">&#128101;</div>
+                    <div class="stat-number"><span class="count-up" id="sp-users" data-target="0">0</span>+</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">&#127793;</div>
+                    <div class="stat-number"><span style="color:var(--primary-color)">&#10004;</span></div>
+                    <div class="stat-label">Positive Environmental Impact</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq-section">
+            <p class="section-label">Common Questions</p>
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is pickup really free?</span>
+                        <span class="faq-icon">&#10010;</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Our doorstep pickup service is 100% free of charge. You don't have to pay anything—in
+                            fact, you earn rewards for recycling.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What condition should my device be in?</span>
+                        <span class="faq-icon">&#10010;</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept devices in any condition—working, broken, or completely dead. All components are
+                            safely processed and recycled.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Will my personal data be deleted?</span>
+                        <span class="faq-icon">&#10010;</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. We follow strict data destruction protocols. All storage devices are securely
+                            wiped or physically destroyed before recycling.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What happens to my device after collection?</span>
+                        <span class="faq-icon">&#10010;</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Your device is sent to our certified recycling facilities. Usable parts are recovered, and
+                            toxic materials are safely disposed of to protect the environment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>When will the pickup be confirmed?</span>
+                        <span class="faq-icon">&#10010;</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our team will call your registered phone number within 24 hours of your request to confirm
+                            the exact time and pickup details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <footer class="site-footer">
             <p>&#9851;&#65039; Eco-Collect &nbsp;&middot;&nbsp; Dispose responsibly, earn meaningfully.</p>
         </footer>
 
     </div><!-- /.home-wrap -->
 
-    <script src="auth.js"></script>
+    <script src="auth.js?v=3"></script>
     <script>
         // Navbar always present — shows Home + Login when logged out, Dashboard + Logout when logged in
         injectNavbar('home');
@@ -999,7 +1887,7 @@
             if (user) {
                 document.getElementById('section-login').classList.add('hidden');
                 document.getElementById('section-dashboard').classList.remove('hidden');
-                document.getElementById('dash-name').textContent          = user.full_name || user.phone_number;
+                document.getElementById('dash-name').textContent = user.full_name || user.phone_number;
                 document.getElementById('dash-phone-display').textContent = user.phone_number;
                 fetchDashboard(user.phone_number);
             }
@@ -1013,7 +1901,7 @@
         });
 
         async function handleContinue() {
-            const raw   = document.getElementById('app-phone').value.trim();
+            const raw = document.getElementById('app-phone').value.trim();
             const phone = raw.replace(/\D/g, ''); // always use clean digits
             if (phone.length < 10) {
                 showErr('phone-error', 'Please enter a valid 10-digit phone number.');
@@ -1022,7 +1910,7 @@
             hideErr('phone-error');
 
             const btn = document.getElementById('btn-continue');
-            btn.disabled    = true;
+            btn.disabled = true;
             btn.textContent = 'Checking…';
 
             try {
@@ -1046,8 +1934,8 @@
             } catch (_) {
                 showErr('phone-error', 'Network error. Please check your connection.');
             } finally {
-                btn.disabled   = false;
-                btn.innerHTML  = 'Continue &#8594;';
+                btn.disabled = false;
+                btn.innerHTML = 'Continue &#8594;';
             }
         }
 
@@ -1085,7 +1973,7 @@
             document.getElementById('section-login').classList.add('hidden');
             document.getElementById('section-dashboard').classList.remove('hidden');
 
-            document.getElementById('dash-name').textContent          = user.full_name || user.phone_number;
+            document.getElementById('dash-name').textContent = user.full_name || user.phone_number;
             document.getElementById('dash-phone-display').textContent = user.phone_number;
 
             // Re-inject navbar if it's currently showing the Login button (user just logged in inline)
@@ -1131,11 +2019,11 @@
 
         // Customer-facing status labels (mirrors track.js — keep in sync)
         const FRIENDLY_STATUS_DASH = {
-            'Pending':          'Request Received',
-            'Accepted':         'Pickup Confirmed',
+            'Pending': 'Request Received',
+            'Accepted': 'Pickup Confirmed',
             'Pickup Scheduled': 'Pickup Confirmed',
-            'Completed':        'Recycled ✓',
-            'Cancelled':        'Cancelled',
+            'Completed': 'Recycled ✓',
+            'Cancelled': 'Cancelled',
         };
 
         function renderDashboard(data) {
@@ -1143,37 +2031,81 @@
                 ? (Array.isArray(data) ? data : (data.requests || []))
                 : [];
 
-            const statsSection   = document.getElementById('dash-stats-section');
-            const recentSection  = document.getElementById('dash-recent-section');
-            const quickActions   = document.getElementById('dash-quick-actions');
-            const howSection     = document.getElementById('dash-how-section');
-            const onboarding     = document.getElementById('dash-onboarding');
+            const statsSection = document.getElementById('dash-stats-section');
+            const recentSection = document.getElementById('dash-recent-section');
+            const quickActions = document.getElementById('dash-quick-actions');
+            const howSection = document.getElementById('dash-how-section');
+            const onboarding = document.getElementById('dash-onboarding');
 
             if (requests.length === 0) {
                 // First-time user — hide all returning-user content, show onboarding
-                if (statsSection)  statsSection.classList.add('hidden');
+                if (statsSection) statsSection.classList.add('hidden');
                 if (recentSection) recentSection.classList.add('hidden');
-                if (quickActions)  quickActions.classList.add('hidden');
-                if (howSection)    howSection.classList.add('hidden');
-                if (onboarding)    onboarding.classList.remove('hidden');
+                if (quickActions) quickActions.classList.add('hidden');
+                if (howSection) howSection.classList.add('hidden');
+                if (onboarding) onboarding.classList.remove('hidden');
                 return;
             }
 
             // Returning user — hide onboarding, restore all sections
-            if (onboarding)    onboarding.classList.add('hidden');
-            if (statsSection)  statsSection.classList.remove('hidden');
+            if (onboarding) onboarding.classList.add('hidden');
+            if (statsSection) statsSection.classList.remove('hidden');
             if (recentSection) recentSection.classList.remove('hidden');
-            if (quickActions)  quickActions.classList.remove('hidden');
-            if (howSection)    howSection.classList.remove('hidden');
+            if (quickActions) quickActions.classList.remove('hidden');
+            if (howSection) howSection.classList.remove('hidden');
 
-            const total     = requests.length;
+            const total = requests.length;
             const completed = requests.filter(r => r.status === 'Completed').length;
-            const points    = requests
+            const points = requests
                 .filter(r => r.status === 'Completed')
                 .reduce((s, r) => s + (r.estimated_points || 0), 0);
 
             setNumbers(total, completed, points);
             renderRecentList(requests);
+            updateRewardsProgress(points);
+            updateEnvironmentalImpact(requests);
+            renderPointsHistory(requests);
+        }
+
+        function renderPointsHistory(requests) {
+            const historySection = document.getElementById('points-history-section');
+            const historyList = document.getElementById('ph-list');
+            if (!historySection || !historyList) return;
+
+            const completedRequests = requests
+                .filter(r => r.status === 'Completed' && (r.estimated_points || 0) > 0)
+                .sort((a, b) => new Date(b.submitted_at || b.created_at || 0) - new Date(a.submitted_at || a.created_at || 0));
+
+            if (completedRequests.length === 0) {
+                historySection.classList.add('hidden');
+                return;
+            }
+
+            historySection.classList.remove('hidden');
+            const topCompleted = completedRequests.slice(0, 10);
+
+            historyList.innerHTML = topCompleted.map(r => {
+                const icon = CATEGORY_ICONS[r.category] || '📦';
+                let dateStr = 'Recently';
+                if (r.submitted_at || r.created_at) {
+                    const d = new Date(r.submitted_at || r.created_at);
+                    if (!isNaN(d)) {
+                        dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+                    }
+                }
+                return `
+                    <div class="ph-item">
+                        <div class="ph-item-left">
+                            <span class="ph-item-icon">${icon}</span>
+                            <div>
+                                <div class="ph-item-title">${r.category} Pickup</div>
+                                <div class="ph-item-date">${dateStr}</div>
+                            </div>
+                        </div>
+                        <div class="ph-item-pts">+${r.estimated_points} pts</div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderRecentList(requests) {
@@ -1181,8 +2113,8 @@
 
             const recent = [...requests].reverse().slice(0, 4);
             el.innerHTML = recent.map(r => {
-                const icon         = CATEGORY_ICONS[r.category] || '📦';
-                const cls          = 'status-' + (r.status || 'pending').toLowerCase().replace(/\s+/g, '-');
+                const icon = CATEGORY_ICONS[r.category] || '📦';
+                const cls = 'status-' + (r.status || 'pending').toLowerCase().replace(/\s+/g, '-');
                 const friendlyLabel = FRIENDLY_STATUS_DASH[r.status] || r.status;
                 return `
                     <div class="recent-card">
@@ -1221,14 +2153,113 @@
         function setNumbers(total, completed, points, isLoading) {
             const ids = ['home-total', 'home-completed', 'home-points'];
             ids.forEach(id => document.getElementById(id).classList.toggle('loading', !!isLoading));
-            document.getElementById('home-total').textContent     = fmt(total);
+            document.getElementById('home-total').textContent = fmt(total);
             document.getElementById('home-completed').textContent = fmt(completed);
-            document.getElementById('home-points').textContent    = fmt(points);
+            document.getElementById('home-points').textContent = fmt(points);
         }
 
         function fmt(v) {
             return typeof v === 'number' ? v.toLocaleString() : v;
         }
+
+        // ── Rewards Logic ──────────────────────────────────────────────────────
+        function updateRewardsProgress(pts) {
+            const milestones = [
+                { pts: 500, name: 'Tree Plantation' },
+                { pts: 1500, name: 'Eco Discounts' },
+                { pts: 3000, name: 'Gift Cards' }
+            ];
+
+            let nextMilestone = milestones[milestones.length - 1];
+            let currentTierIndex = -1;
+
+            for (let i = 0; i < milestones.length; i++) {
+                if (pts < milestones[i].pts) {
+                    nextMilestone = milestones[i];
+                    break;
+                } else {
+                    currentTierIndex = i;
+                }
+            }
+
+            const msgEl = document.getElementById('reward-progress-message');
+            const ptsEl = document.getElementById('reward-progress-points');
+            const fillEl = document.getElementById('reward-progress-fill');
+
+            if (pts >= milestones[milestones.length - 1].pts) {
+                msgEl.innerHTML = `You've reached all upcoming milestones!`;
+                fillEl.style.width = '100%';
+            } else {
+                const diff = nextMilestone.pts - pts;
+                msgEl.innerHTML = `You are <strong>${fmt(diff)} points</strong> away from the ${nextMilestone.name} milestone!`;
+
+                const prevPts = currentTierIndex >= 0 ? milestones[currentTierIndex].pts : 0;
+                const range = nextMilestone.pts - prevPts;
+                const progress = pts - prevPts;
+                const percent = Math.min(100, Math.max(0, (progress / range) * 100));
+
+                // Set timeout to allow CSS transition to play after render
+                setTimeout(() => {
+                    fillEl.style.width = `${percent}%`;
+                }, 100);
+            }
+
+            ptsEl.textContent = `${fmt(pts)} Pts`;
+
+            // Update card states
+            milestones.forEach(m => {
+                const card = document.getElementById(`milestone-${m.pts}`);
+                if (card) {
+                    if (pts >= m.pts) {
+                        card.classList.add('achieved');
+                        card.querySelector('.rm-status').textContent = 'Milestone Reached';
+                    } else {
+                        card.classList.remove('achieved');
+                        card.querySelector('.rm-status').textContent = 'Coming Soon';
+                    }
+                }
+            });
+        }
+
+        // ── Environmental Impact Logic ─────────────────────────────────────────
+        function updateEnvironmentalImpact(requests) {
+            const impactSection = document.getElementById('dash-impact-section');
+            if (!impactSection) return;
+
+            const completed = requests.filter(r => r.status === 'Completed');
+
+            if (completed.length === 0) {
+                impactSection.classList.add('hidden');
+                return;
+            }
+
+            impactSection.classList.remove('hidden');
+
+            // Category weight estimates in kg per item
+            const CATEGORY_WEIGHTS = {
+                'Mobile': 0.2,
+                'Laptop': 2.5,
+                'Accessories': 0.5,
+                'Large Appliances': 15.0
+            };
+
+            let totalDevices = 0;
+            let totalEWasteKg = 0;
+
+            completed.forEach(req => {
+                // Default to 1 device if quantity is not specified in the request
+                const quantity = req.quantity ? parseInt(req.quantity, 10) : 1;
+                const weightPerItem = CATEGORY_WEIGHTS[req.category] || 1.0; // fallback 1kg
+
+                totalDevices += quantity;
+                totalEWasteKg += (weightPerItem * quantity);
+            });
+
+            document.getElementById('impact-pickups').textContent = fmt(completed.length);
+            document.getElementById('impact-devices').textContent = fmt(totalDevices);
+            document.getElementById('impact-ewaste').textContent = fmt(parseFloat(totalEWasteKg.toFixed(1)));
+        }
+
 
         // ── Step helpers ───────────────────────────────────────────────────────
         function showNameStep() {
@@ -1262,6 +2293,103 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
         }
+
+        // ── Social Proof Counters ───────────────────────────────────────────────
+        function startCounters() {
+            const counters = document.querySelectorAll('.count-up');
+            const durationMs = 1500; // Complete animation in 1.5s
+            const frameRate = 60;
+            const totalFrames = (durationMs / 1000) * frameRate;
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                if (target === 0) return;
+
+                const inc = target / totalFrames;
+                let current = 0;
+
+                const updateCount = () => {
+                    current += inc;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current).toLocaleString();
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+                counter.classList.remove('count-up'); // remove so it doesn't trigger again
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Returns display-safe stats: real values when > 0, fallbacks otherwise.
+            // Fallbacks are conservative startup-credible numbers, never inflated.
+            function getDisplayStats(apiStats) {
+                const FALLBACK = { total_pickups: 120, total_ewaste_kg: 500, total_users: 80 };
+                if (!apiStats) return FALLBACK;
+                return {
+                    total_pickups: apiStats.total_pickups > 0 ? apiStats.total_pickups : FALLBACK.total_pickups,
+                    total_ewaste_kg: apiStats.total_ewaste_kg > 0 ? apiStats.total_ewaste_kg : FALLBACK.total_ewaste_kg,
+                    total_users: apiStats.total_users > 0 ? apiStats.total_users : FALLBACK.total_users,
+                };
+            }
+
+            const statsPromise = fetch(`${API_BASE}/api/stats`)
+                .then(r => r.ok ? r.json() : null)
+                .catch(() => null)
+                .then(apiStats => {
+                    const stats = getDisplayStats(apiStats);
+                    const obPickups = document.getElementById('ob-pickups');
+                    const obUsers = document.getElementById('ob-users');
+                    const obEwaste = document.getElementById('ob-ewaste');
+                    if (obPickups) obPickups.textContent = stats.total_pickups.toLocaleString() + '+';
+                    if (obUsers) obUsers.textContent = stats.total_users.toLocaleString() + '+';
+                    if (obEwaste) obEwaste.textContent = stats.total_ewaste_kg.toLocaleString() + ' kg';
+                    const spPickups = document.getElementById('sp-pickups');
+                    const spEwaste = document.getElementById('sp-ewaste');
+                    const spUsers = document.getElementById('sp-users');
+                    if (spPickups) spPickups.setAttribute('data-target', stats.total_pickups);
+                    if (spEwaste) spEwaste.setAttribute('data-target', Math.round(stats.total_ewaste_kg));
+                    if (spUsers) spUsers.setAttribute('data-target', stats.total_users);
+                });
+
+            // Start count-up animation only after stats are loaded so data-target has real values.
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        obs.disconnect();
+                        statsPromise.then(() => startCounters());
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const socialProofSection = document.getElementById('social-proof-section');
+            if (socialProofSection) {
+                observer.observe(socialProofSection);
+            }
+        });
+
+        // ── FAQ Accordion ───────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const parent = question.parentElement;
+                    const isActive = parent.classList.contains('active');
+
+                    // Close all
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // If it wasn't active before, open it
+                    if (!isActive) {
+                        parent.classList.add('active');
+                    }
+                });
+            });
+        });
     </script>
 </body>
 

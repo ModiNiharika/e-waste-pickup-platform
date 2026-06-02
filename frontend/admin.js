@@ -507,23 +507,7 @@ function closeConfirm() {
     }, 220);
 }
 
-// ─── Toast ────────────────────────────────────────────────────────────────────
-function showToast(msg, type = 'success') {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = `toast toast-${type}`;
-    toast.textContent = msg;
-    container.appendChild(toast);
 
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => toast.classList.add('toast-in'));
-    });
-
-    setTimeout(() => {
-        toast.classList.remove('toast-in');
-        setTimeout(() => toast.remove(), 320);
-    }, 3200);
-}
 
 // ─── State rendering ──────────────────────────────────────────────────────────
 function renderState(type, msg) {

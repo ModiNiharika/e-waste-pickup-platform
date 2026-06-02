@@ -7,7 +7,9 @@ const AUTH_STORAGE_KEY = 'eco_user';
 
 // ─── Single source of truth for the API base URL ──────────────────────────────
 // All pages load auth.js first, so API_BASE is available everywhere.
-const API_BASE = 'https://e-waste-pickup-platform-j428.onrender.com';
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://127.0.0.1:8000'
+    : 'https://YOUR-BACKEND-NAME.onrender.com'; // ← replace with your actual Render backend URL before deploying
 
 // ─── Storage helpers ──────────────────────────────────────────────────────────
 
@@ -52,11 +54,14 @@ function injectNavbar(activePage) {
         </a>
         <div class="nav-links">
             <a href="index.html" class="nav-link${activePage === 'home' ? ' active' : ''}">
-                ${user ? '&#128202; Dashboard' : '&#127968; Home'}
+                ${user ? '<span class="nav-icon">&#128202;</span> <span class="nav-text">Dashboard</span>' : '<span class="nav-icon">&#127968;</span> <span class="nav-text">Home</span>'}
             </a>
-            <a href="schedule.html" class="nav-link${activePage === 'schedule' ? ' active' : ''}">&#128666; Schedule Pickup</a>
-            <a href="track.html"  class="nav-link${activePage === 'track'    ? ' active' : ''}">&#128230; Track Requests</a>
-            <!-- Admin link intentionally removed from user navbar — access via admin-login.html -->
+            <a href="schedule.html" class="nav-link${activePage === 'schedule' ? ' active' : ''}">
+                <span class="nav-icon">&#128666;</span> <span class="nav-text">Schedule Pickup</span>
+            </a>
+            <a href="track.html" class="nav-link${activePage === 'track' ? ' active' : ''}">
+                <span class="nav-icon">&#128230;</span> <span class="nav-text">My Pickups</span>
+            </a>
         </div>
         <div class="nav-right">
             ${user
@@ -143,8 +148,8 @@ function showColdStartHint(delayMs) {
         msg.style.cssText = [
             'position:fixed', 'bottom:24px', 'left:50%', 'transform:translateX(-50%)',
             'background:rgba(15,23,42,0.96)', 'border:1px solid rgba(255,255,255,0.12)',
-            'color:#94a3b8', 'padding:14px 22px', 'border-radius:12px',
-            'font-size:0.82rem', 'z-index:9999', 'text-align:center',
+            'color:#e2e8f0', 'padding:14px 22px', 'border-radius:12px',
+            'font-size:0.9rem', 'z-index:9999', 'text-align:center',
             'max-width:360px', 'line-height:1.6', "font-family:'Outfit',sans-serif",
             'box-shadow:0 8px 32px rgba(0,0,0,0.4)',
         ].join(';');
@@ -194,4 +199,32 @@ function injectAdminNavbar() {
         clearAdminUser();
         location.replace('admin-login.html');
     });
+}
+
+// ─── Global Toast Notifications ───────────────────────────────────────────────
+
+function showToast(msg, type = 'success') {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.textContent = msg;
+    container.appendChild(toast);
+
+    // Trigger animation
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => toast.classList.add('toast-in'));
+    });
+
+    // Auto remove
+    setTimeout(() => {
+        toast.classList.remove('toast-in');
+        setTimeout(() => toast.remove(), 350);
+    }, 4000);
 }
