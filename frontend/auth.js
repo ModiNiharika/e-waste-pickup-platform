@@ -9,7 +9,7 @@ const AUTH_STORAGE_KEY = 'eco_user';
 // All pages load auth.js first, so API_BASE is available everywhere.
 const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://127.0.0.1:8000'
-    : 'https://YOUR-BACKEND-NAME.onrender.com'; // ← replace with your actual Render backend URL before deploying
+    : 'https://e-waste-pickup-platform-j428.onrender.com'; // ← replace with your actual Render backend URL before deploying
 
 // ─── Storage helpers ──────────────────────────────────────────────────────────
 
