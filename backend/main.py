@@ -26,8 +26,10 @@ with engine.connect() as _conn:
         try:
             _conn.execute(text(_stmt))
             _conn.commit()
-        except Exception:
-            pass
+            print(f"Startup migration SUCCESS: {_stmt}")
+        except Exception as e:
+            _conn.rollback()
+            print(f"Startup migration FAILED (likely already exists): {_stmt} - {e}")
 
 app = FastAPI(title="E-Waste Platform API")
 
