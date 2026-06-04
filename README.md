@@ -4,7 +4,7 @@
 
 **A full-stack web application for scheduling free doorstep e-waste pickups, tracking requests in real time, and earning reward points for responsible recycling.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://your-site.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://e-waste-pickup-platform.vercel.app)
 [![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
 [![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://e-waste-pickup-platform-j428.onrender.com)
 
@@ -24,7 +24,7 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 | Surface | URL |
 |---|---|
-| **User App** | `https://e-waste-pickup-platform.vercel.app` *(update after deploy)* |
+| **User App** | `https://e-waste-pickup-platform.vercel.app`  |
 | **API Swagger Docs** | [e-waste-pickup-platform-j428.onrender.com/docs](https://e-waste-pickup-platform-j428.onrender.com/docs) |
 | **Admin Dashboard** | `https://e-waste-pickup-platform.vercel.app/admin-login.html` |
 
@@ -321,7 +321,6 @@ After deploying the backend, update `API_BASE` in `frontend/auth.js` to your Ren
 - **Pagination** — cursor-based pagination on the admin endpoint to handle high request volumes
 - **Analytics dashboard** — charts for request volume over time, category breakdown, and points distributed
 - **Rate limiting** — per-IP throttling on the POST endpoint using `slowapi` to prevent abuse (placeholder moved; PostgreSQL migration already complete)
-- **Rate limiting** — per-IP throttling on the POST endpoint using `slowapi` to prevent abuse
 - **Mobile app** — React Native or Flutter client on top of the same FastAPI backend
 - **Webhook / push notifications** — real-time status updates without manual page refresh
 
