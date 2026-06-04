@@ -3,13 +3,10 @@
 # ♻️ Eco-Collect — E-Waste Pickup Platform
 
 **A full-stack web application for scheduling free doorstep e-waste pickups, tracking requests in real time, and earning reward points for responsible recycling.**
-### Live Demo
-| Surface | URL |
-|----------|----------|
-| User App | [Live Demo](https://e-waste-pickup-platform.vercel.app) |
-| API Swagger Docs | [API Docs](https://e-waste-pickup-platform-j428.onrender.com/docs) |
-| Admin Dashboard | [Admin Panel](https://e-waste-pickup-platform.vercel.app/admin-login.html) |
-</div>
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://e-waste-pickup-platform.vercel.app) 
+[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs) 
+[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://e-waste-pickup-platform-j428.onrender.com)
 
 ---
 
@@ -25,9 +22,9 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 | Surface | URL |
 |---|---|
-| **User App** | `https://e-waste-pickup-platform.vercel.app`  |
+| **User App** | https://e-waste-pickup-platform.vercel.app  |
 | **API Swagger Docs** | [e-waste-pickup-platform-j428.onrender.com/docs](https://e-waste-pickup-platform-j428.onrender.com/docs) |
-| **Admin Dashboard** | `https://e-waste-pickup-platform.vercel.app/admin-login.html` |
+| **Admin Dashboard** | https://e-waste-pickup-platform.vercel.app/admin-login.html |
 
 > **Demo credentials**
 > - **User:** Enter any 10-digit phone number — new users are registered automatically.
