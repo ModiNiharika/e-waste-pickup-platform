@@ -6,8 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://e-waste-pickup-platform.vercel.app)
 [![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
-[![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://e-waste-pickup-platform-j428.onrender.com)
-
+[![Backend API](https://img.shields.io/badge/Backend-FastAPI-46E3B7?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
 </div>
 
 ---
