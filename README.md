@@ -3,10 +3,12 @@
 # ♻️ Eco-Collect — E-Waste Pickup Platform
 
 **A full-stack web application for scheduling free doorstep e-waste pickups, tracking requests in real time, and earning reward points for responsible recycling.**
-
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://e-waste-pickup-platform.vercel.app)
-[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
-[![Backend API](https://img.shields.io/badge/Backend-FastAPI-46E3B7?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
+### Live Demo
+| Surface | URL |
+|----------|----------|
+| User App | [Live Demo](https://e-waste-pickup-platform.vercel.app) |
+| API Swagger Docs | [API Docs](https://e-waste-pickup-platform-j428.onrender.com/docs) |
+| Admin Dashboard | [Admin Panel](https://e-waste-pickup-platform.vercel.app/admin-login.html) |
 </div>
 
 ---
