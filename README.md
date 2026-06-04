@@ -4,9 +4,11 @@
 
 **A full-stack web application for scheduling free doorstep e-waste pickups, tracking requests in real time, and earning reward points for responsible recycling.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://e-waste-pickup-platform.vercel.app) 
-[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs) 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://your-site.vercel.app)
+[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
 [![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://e-waste-pickup-platform-j428.onrender.com)
+
+</div>
 
 ---
 
@@ -22,14 +24,16 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 | Surface | URL |
 |---|---|
-| **User App** | https://e-waste-pickup-platform.vercel.app  |
+| **User App** | `https://e-waste-pickup-platform.vercel.app` *(update after deploy)* |
 | **API Swagger Docs** | [e-waste-pickup-platform-j428.onrender.com/docs](https://e-waste-pickup-platform-j428.onrender.com/docs) |
-| **Admin Dashboard** | https://e-waste-pickup-platform.vercel.app/admin-login.html |
+| **Admin Dashboard** | `https://e-waste-pickup-platform.vercel.app/admin-login.html` |
 
+> [!NOTE]
 > **Demo credentials**
 > - **User:** Enter any 10-digit phone number — new users are registered automatically.
 > - **Admin:** Access code `ECO-ADMIN-2024`
 
+> [!WARNING]
 > **Note on Render free tier:** The backend may take 30–60 seconds to respond on the first request after a period of inactivity. This is expected behavior on the free plan.
 
 ---
@@ -58,17 +62,17 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 ### User
 - **Phone-based login** — no passwords; instant access via 10-digit phone number with automatic sign-up
-- **Schedule a pickup** — select category, quantity, address, preferred date, and time slot; all fields persisted to the database
+- **Schedule a pickup** — select category, quantity, preferred date, and time slot. Includes **structured address entry** (Flat, Area, Landmark, City, Pincode) and **service area validation**.
 - **Live status timeline** — visual step-by-step progress tracker: Pending → Accepted → Pickup Scheduled → Completed
 - **Cancel a request** — Swiggy/Amazon-style confirmation modal with an optional cancellation reason
 - **Track by phone or Request ID** — search all your requests or jump directly to a specific one
 - **Recycling certificate** — downloadable PDF certificate generated for every completed pickup
-- **Personal dashboard** — total requests, completed pickups, and cumulative reward points at a glance
+- **Personal dashboard & Rewards** — total requests, completed pickups, cumulative reward points, and a detailed **Points History** transaction log
 
 ### Admin
 - **5-stage status workflow** — Accept → Schedule Pickup → Complete; Cancel at any stage; Reset Cancelled back to Pending
 - **Status persisted to database** — changes via `PATCH /api/requests/{id}/status` are immediately visible to all users on all devices
-- **Full request detail modal** — customer name, phone, address, category, quantity, pickup date, time slot, and reward points in one view
+- **Full request detail modal** — customer name, phone, structured address, category, quantity, pickup date, time slot, and reward points in one view
 - **Search and filter** — search by Request ID, category, or address; filter by phone number; status tabs (All / Pending / Accepted / Pickup Scheduled / Completed / Cancelled)
 - **Live stats bar** — real-time counts for Total, Active, Completed, and Cancelled requests
 - **Export CSV** — one-click RFC 4180-compliant CSV download with UTF-8 BOM for correct Excel/Google Sheets rendering
@@ -90,7 +94,7 @@ No frontend build step — the entire UI is plain static files, which eliminates
 
 ## Architecture
 
-```
+```text
 ┌─────────────────────────────┐        ┌─────────────────────────────────┐
 │       Vercel (Frontend)     │        │        Render (Backend)         │
 │  ─────────────────────────  │        │  ─────────────────────────────  │
@@ -114,7 +118,7 @@ No frontend build step — the entire UI is plain static files, which eliminates
 
 ## Project Structure
 
-```
+```text
 e-waste-pickup-platform/
 │
 ├── backend/
@@ -149,7 +153,7 @@ Create a new pickup request.
 {
   "full_name": "Niharika Modi",
   "phone_number": "9876543210",
-  "address": "123 Green Street, Hyderabad",
+  "address": "Flat: 1, Area: XYZ, City: Hyderabad, Pincode: 500001",
   "category": "Mobile",
   "estimated_quantity": 2,
   "preferred_date": "2026-06-01",
@@ -163,7 +167,7 @@ Valid categories: `Mobile` · `Laptop` · `Accessories` · `Large Appliances`
 ```json
 {
   "id": 42,
-  "address": "123 Green Street, Hyderabad",
+  "address": "Flat: 1, Area: XYZ, City: Hyderabad, Pincode: 500001",
   "category": "Mobile",
   "estimated_quantity": 2,
   "estimated_points": 400,
@@ -265,7 +269,7 @@ Interactive API docs: `http://127.0.0.1:8000/docs`
 
 Update `API_BASE` in `frontend/auth.js` to point to your local backend:
 
-```js
+```javascript
 const API_BASE = 'http://127.0.0.1:8000';
 ```
 
@@ -286,7 +290,7 @@ Open `http://localhost:5500` in your browser.
 
 Navigate to `http://localhost:5500/admin-login.html` and enter:
 
-```
+```text
 ECO-ADMIN-2024
 ```
 
@@ -308,6 +312,7 @@ After deploying the backend, update `API_BASE` in `frontend/auth.js` to your Ren
 | `DATABASE_URL` | Internal connection string from your Render PostgreSQL instance (e.g. `postgresql://user:pass@host/dbname`) |
 | `PYTHON_VERSION` | `3.12.9` |
 
+> [!TIP]
 > **PostgreSQL on Render:** Create a Render PostgreSQL database (free tier available) and copy its **Internal Database URL** into `DATABASE_URL` on the Web Service. `database.py` reads this variable automatically — no code changes needed for different environments. Tables are created on first startup via `create_all()`.
 
 ---
@@ -318,7 +323,7 @@ After deploying the backend, update `API_BASE` in `frontend/auth.js` to your Ren
 - **SMS / email notifications** — alert users when their request status changes using Twilio or SendGrid
 - **Pagination** — cursor-based pagination on the admin endpoint to handle high request volumes
 - **Analytics dashboard** — charts for request volume over time, category breakdown, and points distributed
-- **Rate limiting** — per-IP throttling on the POST endpoint using `slowapi` to prevent abuse (placeholder moved; PostgreSQL migration already complete)
+- **Rate limiting** — per-IP throttling on the POST endpoint using `slowapi` to prevent abuse
 - **Mobile app** — React Native or Flutter client on top of the same FastAPI backend
 - **Webhook / push notifications** — real-time status updates without manual page refresh
 
