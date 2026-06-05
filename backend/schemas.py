@@ -63,6 +63,12 @@ class CancelRequestPayload(BaseModel):
     phone_number: str = Field(..., min_length=10, max_length=15)
     reason: Optional[str] = None
 
+# Reschedule payload for PATCH /api/requests/{id}/reschedule
+class RescheduleRequestPayload(BaseModel):
+    phone_number:   str = Field(..., min_length=10, max_length=15)
+    preferred_date: str = Field(..., min_length=1)
+    time_slot:      str = Field(..., min_length=1)
+
 
 # --- Tracking endpoint schemas ---
 

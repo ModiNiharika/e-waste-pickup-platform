@@ -303,6 +303,44 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         })();
     }
+
+    // ─── Re-book Mode Initialization ───
+    const rebookId = urlParams.get('rebook');
+    if (rebookId) {
+        (async () => {
+            try {
+                const res = await fetch(`${API_BASE}/api/requests/${rebookId}`);
+                if (!res.ok) throw new Error('Failed to fetch request');
+                const req = await res.json();
+                
+                // Change UI to explain re-book
+                const formHeading = document.getElementById('form-heading');
+                if (formHeading) formHeading.innerHTML = 'Re-book Pickup<div style="font-size:0.9rem;font-weight:400;color:var(--text-muted);margin-top:6px;">We\'ve pre-filled the details from your past pickup. Select a new date and time.</div>';
+                
+                // Prefill form
+                const parsed = parseAddressString(req.address);
+                document.getElementById('addr-flat').value = parsed.flat;
+                document.getElementById('addr-area').value = parsed.area;
+                document.getElementById('addr-landmark').value = parsed.landmark;
+                document.getElementById('addr-city').value = parsed.city;
+                document.getElementById('addr-pincode').value = parsed.pincode;
+                
+                const qtyEl = document.getElementById('quantity');
+                if (qtyEl) qtyEl.value = req.estimated_quantity;
+                
+                const catCards = document.querySelectorAll('.category-card');
+                catCards.forEach(c => {
+                    if (c.dataset.category === req.category) {
+                        c.click(); // simulate click to set active and update hidden input/points
+                    }
+                });
+                
+            } catch(e) {
+                console.error('Re-book fetch error:', e);
+                showToast('Could not load previous request details.', 'error');
+            }
+        })();
+    }
 });
 
 // 1. Get references to our HTML elements so we can control them

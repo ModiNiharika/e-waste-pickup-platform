@@ -258,6 +258,38 @@ def update_request(
     db.refresh(req)
     return req
 
+@app.patch("/api/requests/{req_id}/reschedule", response_model=schemas.PickupRequestResponse)
+def reschedule_request(
+    req_id: int,
+    payload: schemas.RescheduleRequestPayload,
+    db: Session = Depends(get_db),
+):
+    """Reschedule an active request exactly once."""
+    clean_phone = normalize_phone(payload.phone_number)
+    user = db.query(models.User).filter(models.User.phone_number == clean_phone).first()
+    if not user:
+        raise HTTPException(status_code=403, detail="Phone number does not match any account.")
+
+    req = db.query(models.PickupRequest).filter(models.PickupRequest.id == req_id).first()
+    if not req:
+        raise HTTPException(status_code=404, detail=f"Request #{req_id} not found.")
+    if req.user_id != user.id:
+        raise HTTPException(status_code=403, detail="You do not have permission to edit this request.")
+    
+    if req.status in ["Completed", "Cancelled"]:
+        raise HTTPException(status_code=400, detail="Cannot reschedule a Completed or Cancelled request.")
+        
+    if req.is_rescheduled:
+        raise HTTPException(status_code=400, detail="This request has already been rescheduled once. Please cancel and create a new request if needed.")
+
+    req.preferred_date = payload.preferred_date
+    req.time_slot = payload.time_slot
+    req.is_rescheduled = True
+
+    db.commit()
+    db.refresh(req)
+    return req
+
 
 @app.get("/api/stats")
 def get_platform_stats(db: Session = Depends(get_db)):

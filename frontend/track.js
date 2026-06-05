@@ -144,13 +144,15 @@ document.getElementById('cert-close-btn').addEventListener('click', closeCertifi
 document.getElementById('cert-download-btn').addEventListener('click', downloadCertificate);
 document.getElementById('cert-share-btn').addEventListener('click', shareCertificate);
 
-cardsList.addEventListener('click', e => {
+document.getElementById('results-section').addEventListener('click', e => {
     const certBtn   = e.target.closest('.cert-open-btn');
     const dlBtn     = e.target.closest('.cert-card-download-btn');
     const shareBtn  = e.target.closest('.cert-share-btn');
     const cancelBtn = e.target.closest('.cancel-req-btn');
     const editBtn   = e.target.closest('.edit-req-btn');
     const reschedBtn = e.target.closest('.reschedule-req-btn');
+    const reschedActiveBtn = e.target.closest('.reschedule-active-req-btn');
+    const rebookBtn  = e.target.closest('.rebook-req-btn');
 
     if (certBtn) {
         const req = allRequests.find(r => r.id === parseInt(certBtn.dataset.reqId));
@@ -171,8 +173,12 @@ cardsList.addEventListener('click', e => {
         openCancelModal(parseInt(cancelBtn.dataset.reqId));
     } else if (editBtn) {
         window.location.href = 'schedule.html?edit=' + editBtn.dataset.reqId;
+    } else if (reschedActiveBtn) {
+        openRescheduleModal(parseInt(reschedActiveBtn.dataset.reqId));
     } else if (reschedBtn) {
         window.location.href = 'schedule.html?reschedule=' + reschedBtn.dataset.reqId;
+    } else if (rebookBtn) {
+        window.location.href = 'schedule.html?rebook=' + rebookBtn.dataset.reqId;
     }
 });
 
@@ -385,14 +391,38 @@ function renderResults(requests, totalPoints) {
     statTotal.textContent = requests.length;
 
     // "Active" = any in-progress status (not yet completed or cancelled)
-    const activeCount = requests.filter(r =>
+    const activeRequests = requests.filter(r =>
         r.status === 'Pending' || r.status === 'Accepted' || r.status === 'Pickup Scheduled'
-    ).length;
-    if (statActive) statActive.textContent = activeCount;
-
+    );
+    const pastRequests = requests.filter(r =>
+        r.status === 'Completed' || r.status === 'Cancelled'
+    );
+    
+    if (statActive) statActive.textContent = activeRequests.length;
     statPoints.textContent = totalPoints.toLocaleString();
-    cardsList.innerHTML    = '';
-    requests.forEach((req, i) => cardsList.appendChild(buildCard(req, i)));
+
+    const activeList = document.getElementById('active-list');
+    const pastContainer = document.getElementById('past-list-container');
+    const pastList = document.getElementById('past-list');
+
+    if (!activeList) {
+        // Fallback if DOM isn't updated
+        cardsList.innerHTML = '';
+        requests.forEach((req, i) => cardsList.appendChild(buildCard(req, i)));
+        return;
+    }
+
+    activeList.innerHTML = '';
+    pastList.innerHTML = '';
+
+    activeRequests.forEach((req, i) => activeList.appendChild(buildCard(req, i)));
+
+    if (pastRequests.length > 0) {
+        pastContainer.classList.remove('hidden');
+        pastRequests.forEach((req, i) => pastList.appendChild(buildCard(req, i)));
+    } else {
+        pastContainer.classList.add('hidden');
+    }
 }
 
 function buildCard(req, index) {
@@ -419,9 +449,17 @@ function buildCard(req, index) {
         ? `<button class="cert-open-btn" data-req-id="${req.id}">&#127881; Certificate</button>`
         : '';
 
-    const actionBtns = req.status === 'Pending'
-        ? `<button class="edit-req-btn" data-req-id="${req.id}" style="margin-right:8px;">Edit</button><button class="cancel-req-btn" data-req-id="${req.id}">Cancel</button>`
-        : '';
+    let actionBtns = '';
+    if (req.status === 'Pending') {
+        actionBtns += `<button class="edit-req-btn" data-req-id="${req.id}" style="margin-right:8px;">Edit</button>`;
+        actionBtns += `<button class="cancel-req-btn" data-req-id="${req.id}" style="margin-right:8px;">Cancel</button>`;
+    }
+    
+    if (['Pending', 'Accepted', 'Pickup Scheduled'].includes(req.status) && !req.is_rescheduled) {
+        actionBtns += `<button class="reschedule-active-req-btn" data-req-id="${req.id}" style="border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--text-main); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">Reschedule</button>`;
+    }
+
+    const rescheduledBadge = req.is_rescheduled && req.status !== 'Cancelled' ? `<div style="display:inline-flex; align-items:center; margin-left: 8px; font-size: 0.75rem; padding: 2px 8px; background: rgba(16,185,129,0.1); color: var(--primary-color); border-radius: 12px; border: 1px solid rgba(16,185,129,0.2);">&#128260; Rescheduled</div>` : '';
 
     if (req.status === 'Completed') {
         card.classList.add('completed-celebration-card');
@@ -432,10 +470,10 @@ function buildCard(req, index) {
                 <div class="celebration-impact-badge">+${escHtml(ptsText)} Earned</div>
             </div>
             
-            <div class="certificate-focus-area">
                 <div class="cert-focus-actions">
                     <button class="cert-open-btn btn-primary" data-req-id="${req.id}">&#128065; View Certificate</button>
                     <button class="cert-card-download-btn btn-secondary" data-req-id="${req.id}">&#11015;&#65039; Download PDF</button>
+                    <button class="rebook-req-btn btn-outline" data-req-id="${req.id}">&#128260; Re-book</button>
                     <button class="cert-share-btn btn-outline" data-req-id="${req.id}">&#10150; Share Achievement</button>
                 </div>
             </div>
@@ -454,7 +492,10 @@ function buildCard(req, index) {
                 <span class="category-icon">${icon}</span>
                 <span>${escHtml(req.category)} ${quantity}</span>
             </div>
-            <span class="status-badge ${badgeClass}">${escHtml(FRIENDLY_STATUS[req.status] || req.status)}</span>
+            <div style="display:flex; align-items:center;">
+                <span class="status-badge ${badgeClass}">${escHtml(FRIENDLY_STATUS[req.status] || req.status)}</span>
+                ${rescheduledBadge}
+            </div>
         </div>
 
         <div class="card-detail">
@@ -743,4 +784,99 @@ function escHtml(str) {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+}
+
+function showToast(msg, type = 'success') {
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => {
+        t.classList.remove('show');
+        setTimeout(() => t.remove(), 300);
+    }, 3000);
+}
+
+// ─── Reschedule Active Modal ──────────────────────────────────────────────────
+
+const rescheduleOverlay   = document.getElementById('reschedule-overlay');
+const rescheduleDate      = document.getElementById('reschedule-date');
+const rescheduleTime      = document.getElementById('reschedule-time');
+const rescheduleKeepBtn   = document.getElementById('reschedule-cancel-btn');
+const rescheduleConfirmBtn = document.getElementById('reschedule-confirm-btn');
+const rescheduleError     = document.getElementById('reschedule-error');
+let   pendingRescheduleId  = null;
+
+function openRescheduleModal(reqId) {
+    pendingRescheduleId       = reqId;
+    rescheduleDate.value      = '';
+    rescheduleTime.value      = '';
+    if (rescheduleError) rescheduleError.style.display = 'none';
+    if (rescheduleOverlay) rescheduleOverlay.classList.remove('hidden');
+}
+
+function closeRescheduleModal() {
+    if (rescheduleOverlay) rescheduleOverlay.classList.add('hidden');
+    pendingRescheduleId = null;
+}
+
+if (rescheduleKeepBtn) {
+    rescheduleKeepBtn.addEventListener('click', closeRescheduleModal);
+}
+if (rescheduleOverlay) {
+    rescheduleOverlay.addEventListener('click', e => {
+        if (e.target === rescheduleOverlay) closeRescheduleModal();
+    });
+}
+
+if (rescheduleConfirmBtn) {
+    rescheduleConfirmBtn.addEventListener('click', async () => {
+        if (pendingRescheduleId === null) return;
+
+        const id       = pendingRescheduleId;
+        const prefDate = rescheduleDate.value;
+        const timeSlot = rescheduleTime.value;
+
+        if (!prefDate || !timeSlot) {
+            rescheduleError.textContent = 'Please select both date and time.';
+            rescheduleError.style.display = 'block';
+            return;
+        }
+
+        rescheduleConfirmBtn.disabled     = true;
+        rescheduleConfirmBtn.textContent  = 'Updating…';
+        rescheduleError.style.display     = 'none';
+
+        try {
+            const callingUser = typeof getUser === 'function' ? getUser() : null;
+            const res = await fetch(`${API_BASE}/api/requests/${id}/reschedule`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    phone_number: (callingUser?.phone_number || '').replace(/\D/g, ''),
+                    preferred_date: prefDate,
+                    time_slot: timeSlot
+                })
+            });
+            
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(errData.detail || 'Failed to reschedule request.');
+            }
+
+            allRequests = allRequests.map(r => r.id === id ? { ...r, preferred_date: prefDate, time_slot: timeSlot, is_rescheduled: true } : r);
+            closeRescheduleModal();
+            updateFilterCounts(allRequests);
+            renderResults(allRequests, sumCompletedPoints(allRequests));
+            
+            showToast('Request Rescheduled Successfully', 'success');
+        } catch (err) {
+            rescheduleError.textContent = err.message || 'Something went wrong. Please try again.';
+            rescheduleError.style.display = 'block';
+        } finally {
+            rescheduleConfirmBtn.disabled     = false;
+            rescheduleConfirmBtn.textContent  = 'Confirm';
+        }
+    });
 }

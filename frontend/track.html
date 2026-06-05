@@ -691,7 +691,12 @@
                 </div>
 
                 <!-- Request cards injected here by track.js -->
-                <div id="cards-list"></div>
+                <div id="active-list"></div>
+                
+                <div id="past-list-container" class="hidden" style="margin-top: 40px;">
+                    <h3 style="margin-bottom: 16px; color: var(--text-muted); font-size: 1.1rem; padding-bottom: 8px; border-bottom: 1px solid var(--glass-border);">Past Pickups</h3>
+                    <div id="past-list"></div>
+                </div>
 
             </div>
         </div>
@@ -715,6 +720,35 @@
                 <button class="btn-cancel-keep" id="cancel-keep-btn">Keep Request</button>
                 <button class="btn-cancel-confirm" id="cancel-confirm-btn">Yes, Cancel</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ── Reschedule Modal ── -->
+    <div id="reschedule-overlay" class="cancel-overlay hidden">
+        <div class="cancel-modal" style="text-align: left; max-width: 400px;">
+            <h3 style="margin-top:0; margin-bottom:16px;">Reschedule Pickup</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">You can reschedule this pickup exactly once.</p>
+            
+            <div style="margin-bottom: 16px;">
+                <label style="display:block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">New Date</label>
+                <input type="date" id="reschedule-date" style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); font-family: 'Outfit', sans-serif;">
+            </div>
+            
+            <div style="margin-bottom: 24px;">
+                <label style="display:block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">New Time Slot</label>
+                <select id="reschedule-time" style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); font-family: 'Outfit', sans-serif;">
+                    <option value="" disabled selected>Select a time slot</option>
+                    <option value="Morning (9 AM - 12 PM)" style="color: #000;">Morning (9 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)" style="color: #000;">Afternoon (12 PM - 4 PM)</option>
+                    <option value="Evening (4 PM - 7 PM)" style="color: #000;">Evening (4 PM - 7 PM)</option>
+                </select>
+            </div>
+
+            <div class="cancel-modal-actions" style="margin-top: 0;">
+                <button class="btn-cancel-keep" id="reschedule-cancel-btn">Cancel</button>
+                <button class="btn-cancel-confirm" id="reschedule-confirm-btn" style="background: var(--primary-color); color: #000;">Confirm</button>
+            </div>
+            <p id="reschedule-error" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; text-align: center; display: none;"></p>
         </div>
     </div>
 
