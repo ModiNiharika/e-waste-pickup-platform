@@ -311,6 +311,9 @@ function buildCard(req, index) {
     const badgeClass = getBadgeClass(req.status);
     const pts        = (req.estimated_points || 0).toLocaleString();
     const booking    = getLocalBooking(req.id);
+    const recurringBadge = (req.recurring_plan && req.recurring_plan !== 'One Time')
+        ? `<span style="font-size: 0.75rem; background: rgba(16,185,129,0.15); color: #34d399; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(16,185,129,0.3); margin-left: 6px;">&#128257; ${escHtml(req.recurring_plan)}</span>`
+        : '';
 
     // API data first, localStorage fallback for pre-migration requests
     const prefDate = req.preferred_date || booking.preferred_date || null;
@@ -327,7 +330,7 @@ function buildCard(req, index) {
             <span class="admin-card-id">#${req.id}</span>
             <div class="admin-card-cat">
                 <span class="admin-cat-icon">${icon}</span>
-                <span>${escHtml(req.category)}</span>
+                <span>${escHtml(req.category)}${recurringBadge}</span>
             </div>
             <span class="admin-card-address">&#128205; ${escHtml(req.address)}</span>
             <span class="admin-card-pts">${pts}&nbsp;pts</span>
@@ -375,6 +378,8 @@ function openModal(req) {
     const timeSlot = req.time_slot      || booking.time_slot      || null;
     setModalField('modal-date', prefDate ? formatDate(prefDate) : null);
     setModalField('modal-time', timeSlot || null);
+    
+    setModalField('modal-plan', req.recurring_plan || 'One Time');
 
     // Customer info: API first (joined from users table), localStorage fallback
     setModalField('modal-name',  req.full_name    || booking.full_name    || null);
@@ -584,7 +589,7 @@ function exportCSV() {
         const headers = [
             'Request ID', 'Customer Name', 'Phone Number', 'Address',
             'Category', 'Quantity', 'Reward Points',
-            'Pickup Date', 'Time Slot', 'Status', 'Submitted At',
+            'Pickup Date', 'Time Slot', 'Recurring Plan', 'Status', 'Submitted At',
         ];
 
         const rows = allRequests.map(req => {
@@ -599,6 +604,7 @@ function exportCSV() {
                 req.estimated_points   != null ? req.estimated_points   : '',
                 req.preferred_date     || b.preferred_date     || '',
                 req.time_slot          || b.time_slot          || '',
+                req.recurring_plan     || 'One Time',
                 req.status             || '',
                 req.submitted_at       || '',
             ].map(csvCell);

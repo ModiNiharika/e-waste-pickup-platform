@@ -11,6 +11,7 @@ class PickupRequestCreate(BaseModel):
     estimated_quantity: int = Field(default=1, gt=0)
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
+    recurring_plan:     Optional[str] = "One Time"
     rescheduled_from_id: Optional[int] = None
 
 # Shape of data for updating a pending request
@@ -21,6 +22,7 @@ class PickupRequestUpdate(BaseModel):
     estimated_quantity: int = Field(default=1, gt=0)
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
+    recurring_plan:     Optional[str] = "One Time"
 
 # Shape of data sent back after creation
 class PickupRequestResponse(BaseModel):
@@ -33,6 +35,7 @@ class PickupRequestResponse(BaseModel):
     is_rescheduled:     bool = False
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
+    recurring_plan:     Optional[str] = "One Time"
     submitted_at:       Optional[datetime] = None
 
     class Config:
@@ -49,6 +52,7 @@ class AdminPickupRequestResponse(BaseModel):
     status:             str
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
+    recurring_plan:     Optional[str] = "One Time"
     submitted_at:       Optional[datetime] = None
     full_name:          Optional[str] = None
     phone_number:       Optional[str] = None
@@ -82,6 +86,7 @@ class TrackingRequest(BaseModel):
     is_rescheduled:     bool = False
     preferred_date:     Optional[str] = None
     time_slot:          Optional[str] = None
+    recurring_plan:     Optional[str] = "One Time"
     submitted_at:       Optional[datetime] = None
 
     class Config:

@@ -328,6 +328,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const qtyEl = document.getElementById('quantity');
                 if (qtyEl) qtyEl.value = req.estimated_quantity;
                 
+                const rpEl = document.getElementById('recurring-plan');
+                if (rpEl && req.recurring_plan) rpEl.value = req.recurring_plan;
+                
                 const catCards = document.querySelectorAll('.category-card');
                 catCards.forEach(c => {
                     if (c.dataset.category === req.category) {
@@ -421,6 +424,7 @@ form.addEventListener('submit', async function (event) {
         estimated_quantity: parseInt(document.getElementById('quantity').value),
         preferred_date: prefDateVal,
         time_slot: document.getElementById('time-slot')?.value || 'Morning',
+        recurring_plan: document.getElementById('recurring-plan')?.value || 'One Time',
     };
 
     // Populate Review Modal

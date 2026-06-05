@@ -648,6 +648,16 @@
                             <input type="hidden" id="time-slot" value="Morning">
                         </div>
                     </div>
+
+                    <div class="input-group">
+                        <label for="recurring-plan">Pickup Frequency</label>
+                        <select id="recurring-plan" required>
+                            <option value="One Time" selected>One Time</option>
+                            <option value="Every 3 Months">Every 3 Months</option>
+                            <option value="Every 6 Months">Every 6 Months</option>
+                            <option value="Every 12 Months">Every 12 Months</option>
+                        </select>
+                    </div>
                     <p id="date-error" class="error hidden"></p>
                     <button type="submit" id="submit-btn" class="btn-primary">Review Request</button>
                     <p id="error-message" class="error hidden">Something went wrong. Please try again.</p>

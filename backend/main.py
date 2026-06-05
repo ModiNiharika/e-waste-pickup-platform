@@ -17,6 +17,7 @@ with engine.connect() as _conn:
     for _stmt in [
         "ALTER TABLE pickup_requests ADD COLUMN preferred_date TEXT",
         "ALTER TABLE pickup_requests ADD COLUMN time_slot TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN recurring_plan TEXT DEFAULT 'One Time'",
         "ALTER TABLE pickup_requests ADD COLUMN is_rescheduled BOOLEAN DEFAULT FALSE",
         "ALTER TABLE pickup_requests ADD COLUMN cancellation_reason TEXT",
         "ALTER TABLE pickup_requests ADD COLUMN submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
@@ -125,6 +126,7 @@ def create_pickup_request(
         estimated_points=total_estimated,
         preferred_date=request_data.preferred_date,
         time_slot=request_data.time_slot,
+        recurring_plan=request_data.recurring_plan,
         status="Pending",
     )
     db.add(new_request)
@@ -252,6 +254,7 @@ def update_request(
     req.estimated_quantity = update_data.estimated_quantity
     req.preferred_date = update_data.preferred_date
     req.time_slot = update_data.time_slot
+    req.recurring_plan = update_data.recurring_plan
     req.estimated_points = total_estimated
 
     db.commit()

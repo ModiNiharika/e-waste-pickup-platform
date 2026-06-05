@@ -106,7 +106,6 @@ const errorDetail     = document.getElementById('error-detail');
 const statTotal      = document.getElementById('stat-total');
 const statActive     = document.getElementById('stat-active');
 const statPoints     = document.getElementById('stat-points');
-const cardsList      = document.getElementById('cards-list');
 
 // Certificate modal elements
 const certOverlay    = document.getElementById('cert-overlay');
@@ -347,18 +346,37 @@ function applyFilter(filter) {
         ? allRequests
         : allRequests.filter(r => r.status === filter);
 
+    const activeList = document.getElementById('active-list');
+    const pastContainer = document.getElementById('past-list-container');
+    const pastList = document.getElementById('past-list');
+
+    if (!activeList) return;
+
+    activeList.innerHTML = '';
+    pastList.innerHTML = '';
+
     if (filtered.length === 0) {
-        cardsList.innerHTML = `
+        activeList.innerHTML = `
             <div class="state-box" style="padding:30px 20px">
                 <div class="empty-illustration" style="margin:0 auto 16px">&#128237;</div>
                 <p class="state-title">No ${escHtml(filter)} Requests</p>
                 <p>Switch to another filter to see more.</p>
             </div>`;
+        pastContainer.classList.add('hidden');
         return;
     }
 
-    cardsList.innerHTML = '';
-    filtered.forEach((req, i) => cardsList.appendChild(buildCard(req, i)));
+    const activeFiltered = filtered.filter(r => r.status === 'Pending' || r.status === 'Accepted' || r.status === 'Pickup Scheduled');
+    const pastFiltered = filtered.filter(r => r.status === 'Completed' || r.status === 'Cancelled');
+
+    activeFiltered.forEach((req, i) => activeList.appendChild(buildCard(req, i)));
+    
+    if (pastFiltered.length > 0) {
+        pastContainer.classList.remove('hidden');
+        pastFiltered.forEach((req, i) => pastList.appendChild(buildCard(req, i)));
+    } else {
+        pastContainer.classList.add('hidden');
+    }
 }
 
 function updateFilterCounts(requests) {
@@ -405,12 +423,7 @@ function renderResults(requests, totalPoints) {
     const pastContainer = document.getElementById('past-list-container');
     const pastList = document.getElementById('past-list');
 
-    if (!activeList) {
-        // Fallback if DOM isn't updated
-        cardsList.innerHTML = '';
-        requests.forEach((req, i) => cardsList.appendChild(buildCard(req, i)));
-        return;
-    }
+    if (!activeList) return;
 
     activeList.innerHTML = '';
     pastList.innerHTML = '';
@@ -432,6 +445,9 @@ function buildCard(req, index) {
 
     const icon       = CATEGORY_ICONS[req.category] || '♻️';
     const quantity   = req.estimated_quantity ? `× ${req.estimated_quantity}` : '';
+    const recurringBadge = (req.recurring_plan && req.recurring_plan !== 'One Time') 
+        ? `<span style="font-size: 0.75rem; background: rgba(16,185,129,0.15); color: #34d399; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(16,185,129,0.3); margin-left: 6px;">&#128257; ${escHtml(req.recurring_plan)}</span>` 
+        : '';
     const badgeClass = getBadgeClass(req.status);
     const { ptsText, ptsCls } = buildPointsDisplay(req);
 
@@ -480,7 +496,7 @@ function buildCard(req, index) {
             
             <div class="card-footer" style="border-top: 1px solid rgba(255,255,255,0.05);">
                 <span class="request-id">Request #${req.id}</span>
-                <span class="card-category"><span class="category-icon">${icon}</span> ${escHtml(req.category)} ${quantity}</span>
+                <span class="card-category"><span class="category-icon">${icon}</span> ${escHtml(req.category)} ${quantity}${recurringBadge}</span>
             </div>
         `;
         return card;
@@ -490,7 +506,7 @@ function buildCard(req, index) {
         <div class="card-header">
             <div class="card-category">
                 <span class="category-icon">${icon}</span>
-                <span>${escHtml(req.category)} ${quantity}</span>
+                <span>${escHtml(req.category)} ${quantity}${recurringBadge}</span>
             </div>
             <div style="display:flex; align-items:center;">
                 <span class="status-badge ${badgeClass}">${escHtml(FRIENDLY_STATUS[req.status] || req.status)}</span>
