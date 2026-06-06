@@ -474,6 +474,10 @@ function buildCard(req, index) {
     if (['Pending', 'Accepted', 'Pickup Scheduled'].includes(req.status) && !req.is_rescheduled) {
         actionBtns += `<button class="reschedule-active-req-btn" data-req-id="${req.id}" style="border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--text-main); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">Reschedule</button>`;
     }
+    
+    if (req.status === 'Cancelled') {
+        actionBtns += `<button class="rebook-req-btn" data-req-id="${req.id}" style="border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--text-main); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">&#128260; Re-book</button>`;
+    }
 
     const rescheduledBadge = req.is_rescheduled && req.status !== 'Cancelled' ? `<div style="display:inline-flex; align-items:center; margin-left: 8px; font-size: 0.75rem; padding: 2px 8px; background: rgba(16,185,129,0.1); color: var(--primary-color); border-radius: 12px; border: 1px solid rgba(16,185,129,0.2);">&#128260; Rescheduled</div>` : '';
 
@@ -523,23 +527,7 @@ function buildCard(req, index) {
 
         ${buildTimeline(req.status)}
         ${buildStatusContext(req.status)}
-        
-        ${req.status === 'Cancelled' ? (
-            req.is_rescheduled ? `
-            <div style="margin: 16px 0 0; padding: 12px; border-radius: 8px; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--primary-color); font-size: 1.2rem;">&#10004;&#65039;</span>
-                <div>
-                    <div style="font-weight: 600; color: #e2e8f0; font-size: 0.95rem;">Rescheduled</div>
-                    <div style="font-size: 0.85rem; color: var(--text-muted);">A replacement request was created.</div>
-                </div>
-            </div>` : `
-            <div style="background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2); border-radius: 8px; padding: 16px; margin: 16px 0 0; text-align: center;">
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 12px; line-height: 1.4; font-weight: 500;">Changed your mind or selected the wrong date?<br>You can easily reschedule your pickup.</p>
-                <button class="reschedule-req-btn" data-req-id="${req.id}" style="background: var(--primary-color); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; width: 100%;">
-                    &#128260; Reschedule Pickup
-                </button>
-            </div>`
-        ) : ''}
+
 
         <div class="card-footer">
             <span class="request-id">Request #${req.id}</span>
