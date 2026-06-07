@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chakra | How We Recycle Responsibly</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🔄</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20">
+    <style>
+        body {
+            background: var(--color-bg-secondary);
+        }
+
+        .disposal-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--gutter-md);
+        }
+
+        .disposal-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .disposal-header h1 {
+            font-size: var(--font-size-4xl);
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .disposal-header p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Process Timeline */
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--space-8) var(--space-6);
+            margin-top: var(--space-10);
+            margin-bottom: var(--space-12);
+            position: relative;
+        }
+
+        @media (min-width: 1025px) {
+            .process-timeline {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .process-timeline::before {
+                content: '';
+                position: absolute;
+                top: 0px;
+                left: 10%;
+                right: 10%;
+                height: 2px;
+                border-top: 2px dashed var(--color-border-default);
+                z-index: 1;
+            }
+        }
+
+        .timeline-step {
+            background: var(--color-bg-primary);
+            border: 2px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8) var(--space-6) var(--space-6);
+            text-align: center;
+            transition: all var(--transition-base);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timeline-step:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .timeline-step.completed {
+            border-color: var(--color-primary);
+            background: var(--color-primary-lighter);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-4);
+        }
+
+        .step-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .step-description {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 3px solid var(--color-bg-secondary);
+            box-shadow: var(--shadow-sm);
+            z-index: 3;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            margin-bottom: var(--space-12);
+        }
+
+        .partners-section h2 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-6);
+            color: var(--color-text-primary);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .partner-card {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            transition: all var(--transition-base);
+        }
+
+        .partner-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary);
+        }
+
+        .partner-badge {
+            display: inline-block;
+            background: var(--color-primary-lighter);
+            color: var(--color-primary);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-3);
+        }
+
+        .partner-name {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .partner-description {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-3);
+            line-height: 1.6;
+        }
+
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+
+        .cert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            title: certification;
+        }
+
+        /* Impact Stats */
+        .impact-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            margin-bottom: var(--space-12);
+            text-align: center;
+        }
+
+        .impact-section h2 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-6);
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .stat-item {
+            padding: var(--space-4);
+        }
+
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-base);
+            opacity: 0.95;
+        }
+
+        /* Benefits */
+        .benefits-section {
+            margin-bottom: var(--space-12);
+        }
+
+        .benefits-section h2 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-6);
+            color: var(--color-text-primary);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .benefit-card {
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-3);
+        }
+
+        .benefit-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .benefit-text {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .disposal-cta {
+            text-align: center;
+            padding: var(--space-8);
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-xl);
+        }
+
+        .disposal-cta h3 {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-4);
+            color: var(--color-text-primary);
+        }
+
+        .btn-schedule {
+            padding: var(--space-4) var(--space-8);
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            min-height: 44px;
+        }
+
+        .btn-schedule:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--color-bg-primary);
+            border-bottom: 1px solid var(--color-border-light);
+            padding: var(--space-3) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--gutter-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: var(--space-6);
+            list-style: none;
+        }
+
+        .navbar-nav a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .navbar-nav a:hover {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .disposal-container {
+                padding: var(--space-6) var(--gutter-sm);
+            }
+
+            .disposal-header h1 {
+                font-size: var(--font-size-3xl);
+            }
+
+            .impact-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+    <script src="core.js?v=30"></script>
+    <script>requireAuth();</script>
+</head>
+
+<body>
+
+    <!-- Main Content -->
+    <div class="disposal-container">
+        <!-- Header -->
+        <div class="disposal-header">
+            <h1>♻️ How We Recycle Responsibly</h1>
+            <p>Every device you send us is handled with care and processed to recover maximum value while protecting the
+                environment and your data.</p>
+        </div>
+
+        <!-- 5-Step Process Timeline -->
+        <h2 style="text-align: center; margin-bottom: var(--space-8); color: var(--color-text-primary);">Our Recycling
+            Process</h2>
+        <div class="process-timeline">
+            <div class="timeline-step completed">
+                <div class="step-number">1</div>
+                <div class="step-icon">📱</div>
+                <div class="step-title">You Schedule Pickup</div>
+                <div class="step-description">Request a free pickup at your doorstep. We collect at your convenience
+                    with zero hassle.</div>
+            </div>
+
+            <div class="timeline-step completed">
+                <div class="step-number">2</div>
+                <div class="step-icon">🚗</div>
+                <div class="step-title">We Collect</div>
+                <div class="step-description">Our trained agents collect your e-waste. Real-time tracking shows you
+                    exactly where your items are.</div>
+            </div>
+
+            <div class="timeline-step completed">
+                <div class="step-number">3</div>
+                <div class="step-icon">🔐</div>
+                <div class="step-title">Data Security</div>
+                <div class="step-description">All devices are securely wiped to international standards (NIST). You
+                    receive a digital certificate.</div>
+            </div>
+
+            <div class="timeline-step completed">
+                <div class="step-number">4</div>
+                <div class="step-icon">⚙️</div>
+                <div class="step-title">Safe Processing</div>
+                <div class="step-description">Expert technicians extract valuable materials (metals, glass, plastic).
+                    Hazardous components handled separately.</div>
+            </div>
+
+            <div class="timeline-step completed">
+                <div class="step-number">5</div>
+                <div class="step-icon">🌍</div>
+                <div class="step-title">Responsible Recycling</div>
+                <div class="step-description">Materials sent to certified facilities worldwide. You're notified when
+                    your item is safely recycled.</div>
+            </div>
+        </div>
+
+        <!-- Impact Stats -->
+        <div class="impact-section">
+            <h2>🌱 Your Personal Impact</h2>
+            <div class="impact-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="disp-weight">—</div>
+                    <div class="stat-label">kg E-waste Processed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="disp-trees">—</div>
+                    <div class="stat-label">Trees Equivalent Saved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="disp-water">—</div>
+                    <div class="stat-label">Litres Water Saved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="disp-energy">—</div>
+                    <div class="stat-label">kWh Energy Recovered</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Partners -->
+        <div class="partners-section">
+            <h2>🤝 Certified Recycling Partners</h2>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-badge">🏭 Recycling Facility</div>
+                    <div class="partner-name">EcoTech Recyclers</div>
+                    <div class="partner-description">India's largest certified e-waste processor. Specializes in
+                        precious metal recovery with zero liquid discharge.</div>
+                    <div class="certifications">
+                        <div class="cert-icon" title="ISO 9001">📋</div>
+                        <div class="cert-icon" title="E2V Certified">✓</div>
+                        <div class="cert-icon" title="Carbon Neutral">🌱</div>
+                    </div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-badge">🔐 Data Security</div>
+                    <div class="partner-name">SecureWipe Solutions</div>
+                    <div class="partner-description">Military-grade data destruction following NIST guidelines. Every
+                        device certified for complete data erasure.</div>
+                    <div class="certifications">
+                        <div class="cert-icon" title="NIST Certified">🛡️</div>
+                        <div class="cert-icon" title="DOD Approved">✓</div>
+                        <div class="cert-icon" title="ISO 27001">🔒</div>
+                    </div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-badge">🌍 Global Network</div>
+                    <div class="partner-name">International Recyclers Consortium</div>
+                    <div class="partner-description">Global network ensuring responsible handling. Materials refurbished
+                        or recycled ethically worldwide.</div>
+                    <div class="certifications">
+                        <div class="cert-icon" title="R2 Certified">♻️</div>
+                        <div class="cert-icon" title="Basel Convention">✓</div>
+                        <div class="cert-icon" title="Fair Trade">🤝</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Competitive Comparison -->
+        <div class="comparison-section" style="margin-top: var(--space-12); margin-bottom: var(--space-12);">
+            <h2 style="text-align: center; margin-bottom: var(--space-8); color: var(--color-text-primary);">Why Chakra?
+                vs General Logistics</h2>
+            <div style="overflow-x: auto;">
+                <table
+                    style="width: 100%; border-collapse: collapse; background: var(--color-bg-primary); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <thead>
+                        <tr style="background: var(--color-primary); color: white; text-align: left;">
+                            <th style="padding: var(--space-4);">Feature</th>
+                            <th style="padding: var(--space-4);">🔄 Chakra</th>
+                            <th style="padding: var(--space-4);">General Logistics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--color-border-light);">
+                            <td style="padding: var(--space-4); font-weight: 600;">Secure Data Wipe (NIST standard)</td>
+                            <td style="padding: var(--space-4); color: var(--color-success);">✅ Included + Certificate
+                            </td>
+                            <td style="padding: var(--space-4); color: var(--color-error);">❌ Not Available</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--color-border-light);">
+                            <td style="padding: var(--space-4); font-weight: 600;">Environmental Certification</td>
+                            <td style="padding: var(--space-4); color: var(--color-success);">✅ Yes</td>
+                            <td style="padding: var(--space-4); color: var(--color-error);">❌ No</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--color-border-light);">
+                            <td style="padding: var(--space-4); font-weight: 600;">Instant Rewards & Points</td>
+                            <td style="padding: var(--space-4); color: var(--color-success);">✅ High Value Returns</td>
+                            <td style="padding: var(--space-4); color: var(--color-error);">❌ You Pay Them</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--color-border-light);">
+                            <td style="padding: var(--space-4); font-weight: 600;">Specialized Handling</td>
+                            <td style="padding: var(--space-4); color: var(--color-success);">✅ Certified E-waste
+                                Handlers</td>
+                            <td style="padding: var(--space-4); color: var(--color-warning);">⚠️ Standard Delivery
+                                Drivers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Why Chakra -->
+        <div class="benefits-section">
+            <h2>✨ Why Choose Chakra</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">📍</div>
+                    <div class="benefit-title">Complete Transparency</div>
+                    <div class="benefit-text">Track your device from pickup to recycling. Real-time journey updates and
+                        completion certificates.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔐</div>
+                    <div class="benefit-title">100% Data Security</div>
+                    <div class="benefit-text">Military-grade data destruction. Receive digital certificate proving your
+                        data was securely wiped.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <div class="benefit-title">Earn Rewards</div>
+                    <div class="benefit-text">Get points for every device recycled. Redeem for cashback or eco-friendly
+                        products.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <div class="benefit-title">Environmental Impact</div>
+                    <div class="benefit-text">Know exactly how much CO₂ you saved. See the materials that were recovered
+                        and reused.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚗</div>
+                    <div class="benefit-title">Free Home Pickup</div>
+                    <div class="benefit-text">No need to go anywhere. We come to your doorstep. Schedule at your
+                        convenience.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-title">Certified Partners</div>
+                    <div class="benefit-text">All our partners are internationally certified. Your e-waste is handled
+                        responsibly.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="disposal-cta">
+            <h3>Ready to Start Recycling?</h3>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">Schedule your first free
+                pickup today and earn rewards while saving the environment.</p>
+            <a href="schedule.html" style="text-decoration: none;">
+                <button class="btn-schedule">Schedule Free Pickup</button>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof injectNavbar === 'function') injectNavbar('disposal');
+
+            const user = (typeof getUser === 'function') ? getUser() : null;
+            if (!user || !user.phone_number) return;
+
+            try {
+                const data = await fetchJSON(`/api/user/stats?phone=${user.phone_number}`);
+                if (!data) return;
+                const weight = data.weight ?? 0;
+                const wEl = document.getElementById('disp-weight');
+                const tEl = document.getElementById('disp-trees');
+                const waEl = document.getElementById('disp-water');
+                const eEl = document.getElementById('disp-energy');
+                if (wEl) wEl.textContent = weight.toFixed(1) + ' kg';
+                if (tEl) tEl.textContent = (weight * 0.2).toFixed(1);
+                if (waEl) waEl.textContent = (weight * 50).toFixed(0) + ' L';
+                if (eEl) eEl.textContent = (weight * 2.5).toFixed(1) + ' kWh';
+            } catch (e) {
+                console.error('Impact stats error:', e);
+            }
+        });
+    </script>
+</body>
+
+</html>

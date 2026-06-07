@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chakra | Device Journey</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🔄</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20">
+    <style>
+        body { background: var(--color-bg-secondary); }
+
+        .journey-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--gutter-md);
+        }
+
+        .journey-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-8);
+            margin-top: var(--space-6);
+        }
+
+        @media (min-width: 1025px) {
+            .journey-layout {
+                grid-template-columns: 1fr 1.3fr;
+                align-items: start;
+            }
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: var(--space-8);
+            padding: var(--space-2) var(--space-4);
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+
+        .back-button:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .journey-header {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin-bottom: var(--space-8);
+        }
+
+        .device-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-4);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .info-value {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: var(--space-8) 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+        }
+
+        .milestone {
+            position: relative;
+            margin-bottom: var(--space-6);
+            padding-left: 100px;
+        }
+
+        .milestone-dot {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--color-bg-primary);
+            border: 4px solid var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            z-index: 10;
+        }
+
+        .milestone-dot.completed {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .milestone-dot.pending {
+            border-color: var(--color-border-light);
+            border-width: 2px;
+        }
+
+        .milestone-content {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+        }
+
+        .milestone-content.completed {
+            border-color: var(--color-primary);
+            background: var(--color-primary-lighter);
+        }
+
+        .milestone-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .milestone-time {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-3);
+        }
+
+        .milestone-description {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: var(--space-1) var(--space-3);
+            background: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-top: var(--space-3);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--color-bg-primary);
+            border-bottom: 1px solid var(--color-border-light);
+            padding: var(--space-3) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--gutter-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .milestone-dot {
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
+
+            .milestone {
+                padding-left: 80px;
+            }
+
+            .device-info {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+    <script src="core.js?v=30"></script>
+    <script>requireAuth();</script>
+    </head>
+<body>
+    <script>injectNavbar('track');</script>
+
+    <!-- Main Content -->
+    <div class="journey-container">
+        <a href="#" onclick="goBack(); return false;" class="back-button">← Back to Pickups</a>
+
+        <div class="journey-layout">
+            <!-- Left Column: Device Info & FAQs -->
+            <div class="sticky-sidebar">
+                <!-- Header with Device Info -->
+                <div class="journey-header" style="margin-bottom: var(--space-6);">
+                    <h1 style="margin-top: 0; margin-bottom: var(--space-6); color: var(--color-text-primary); font-size: var(--font-size-2xl);">📍 Device Journey</h1>
+                    
+                    <div style="background: var(--color-bg-secondary); padding: var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--color-border-light); margin-bottom: var(--space-4);">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+                            <div class="info-item">
+                                <div class="info-label">Item Category</div>
+                                <div class="info-value" id="item-category">Laptop</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Quantity</div>
+                                <div class="info-value" id="item-quantity">1</div>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-2);">
+                            <div class="info-item">
+                                <div class="info-label">Request ID</div>
+                                <div class="info-value" id="item-id">3892</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Points Earned</div>
+                                <div class="info-value" id="item-points" style="color: var(--color-primary);">500</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="padding-top: var(--space-4); border-top: 1px solid var(--color-border-light); display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-weight: 600; color: var(--color-text-secondary); font-size: var(--font-size-sm);">Current Status:</span>
+                        <span class="status-badge" id="current-status" style="margin-top: 0; padding: var(--space-1) var(--space-4); font-size: 11px;">In Transit</span>
+                    </div>
+                </div>
+
+                <!-- Bottom CTA -->
+                <div style="text-align: center; padding: var(--space-6); background: var(--color-bg-primary); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg);">
+                    <h3 style="margin-top: 0; color: var(--color-text-primary); font-size: var(--font-size-base); margin-bottom: var(--space-2);">Questions about your device?</h3>
+                    <p style="color: var(--color-text-secondary); margin-bottom: 0; font-size: var(--font-size-sm); line-height: 1.5;">
+                        View our detailed <a href="disposal.html" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">recycling process</a> or reach out to support.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Vertical Timeline Tracker -->
+            <div class="timeline" id="timeline-container">
+                <!-- Milestones will be loaded here -->
+                <div style="text-align: center; padding: var(--space-8); color: var(--color-text-secondary);">
+                    Loading journey...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock journey data for fallback
+        const mockJourneys = {
+            1: {
+                category: "Laptop",
+                quantity: 1,
+                points: 500,
+                status: "In Transit",
+                milestones: [
+                    { status: "Picked Up", timestamp: "2026-06-05T10:30:00Z", description: "Your device was picked up from your location", icon: "🚗" },
+                    { status: "In Transit", timestamp: "2026-06-05T15:45:00Z", description: "On the way to processing facility", icon: "📦" },
+                    { status: "At Facility", timestamp: null, description: "Waiting to arrive at facility", icon: "🏭" },
+                    { status: "Processing", timestamp: null, description: "Materials being separated and processed", icon: "⚙️" },
+                    { status: "Recycled", timestamp: null, description: "Successfully recycled! Certificate available", icon: "♻️" }
+                ]
+            }
+        };
+
+        async function loadJourney() {
+            const container = document.getElementById('timeline-container');
+            const pickupId = localStorage.getItem('selectedPickupId') || '1';
+
+            try {
+                // Try API first
+                const journeyData = await fetchJSON(`/api/requests/${pickupId}/journey`);
+                renderJourney(journeyData, container, pickupId);
+            } catch (error) {
+                // Fall back to mock data
+                const journeyData = mockJourneys[pickupId] || mockJourneys['1'];
+                journeyData.id = pickupId;
+                renderJourney(journeyData, container, pickupId);
+            }
+        }
+
+        function renderJourney(journeyData, container, pickupId) {
+            // Update device info
+            document.getElementById('item-category').textContent = journeyData.category || 'Unknown';
+            document.getElementById('item-quantity').textContent = journeyData.quantity || '1';
+            document.getElementById('item-id').textContent = pickupId;
+            document.getElementById('item-points').textContent = journeyData.points || '0';
+            document.getElementById('current-status').textContent = journeyData.status || 'Pending';
+
+            const statusLabels = {
+                "picked_up": "✓ Picked Up",
+                "in_transit": "📦 In Transit",
+                "at_facility": "🏭 At Facility",
+                "processing": "⚙️ Processing",
+                "recycled": "♻️ Recycled"
+            };
+
+            const html = journeyData.milestones.map((milestone) => {
+                const isCompleted = milestone.timestamp !== null;
+                const time = milestone.timestamp ? formatDateTime(milestone.timestamp) : 'Pending';
+
+                return `
+                    <div class="milestone">
+                        <div class="milestone-dot ${isCompleted ? 'completed' : 'pending'}">
+                            ${milestone.icon}
+                        </div>
+                        <div class="milestone-content ${isCompleted ? 'completed' : ''}">
+                            <div class="milestone-title">${statusLabels[milestone.status.toLowerCase()] || milestone.status}</div>
+                            <div class="milestone-time">${time}</div>
+                            <div class="milestone-description">${milestone.description}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function goBack() {
+            window.history.length > 1 ? window.history.back() : (window.location.href = 'track.html');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadJourney();
+        });
+    </script>
+</body>
+</html>

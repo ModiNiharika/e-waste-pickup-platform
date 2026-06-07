@@ -1,4 +1,4 @@
-// ─── Eco-Collect Auth & Navbar ────────────────────────────────────────────────
+// ─── Chakra Auth & Navbar ────────────────────────────────────────────────
 // Provides: getUser, setUser, clearUser, requireAuth, injectNavbar
 //           getAdminUser, setAdminUser, clearAdminUser, requireAdminAuth, injectAdminNavbar
 // Must be loaded before page-specific scripts.
@@ -7,7 +7,7 @@ const AUTH_STORAGE_KEY = 'eco_user';
 
 // ─── Single source of truth for the API base URL ──────────────────────────────
 // All pages load auth.js first, so API_BASE is available everywhere.
-const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
     ? 'http://127.0.0.1:8000'
     : 'https://e-waste-pickup-platform-j428.onrender.com'; // ← replace with your actual Render backend URL before deploying
 
@@ -49,8 +49,7 @@ function injectNavbar(activePage) {
     nav.className = 'eco-navbar';
     nav.innerHTML = `
         <a href="index.html" class="nav-brand">
-            <span>&#9851;&#65039;</span>
-            <span>Eco&#8209;Collect</span>
+            <img src="chakra.svg" alt="Chakra" style="height:34px;border-radius:6px;display:block;">
         </a>
         <div class="nav-links">
             <a href="index.html" class="nav-link${activePage === 'home' ? ' active' : ''}">
@@ -62,15 +61,26 @@ function injectNavbar(activePage) {
             <a href="track.html" class="nav-link${activePage === 'track' ? ' active' : ''}">
                 <span class="nav-icon">&#128230;</span> <span class="nav-text">My Pickups</span>
             </a>
+            <a href="disposal.html" class="nav-link${activePage === 'disposal' ? ' active' : ''}">
+                <span class="nav-icon">🔄</span> <span class="nav-text">How We Recycle</span>
+            </a>
         </div>
-        <div class="nav-right">
+        <div class="nav-right" style="display: flex; align-items: center; gap: var(--space-4);">
             ${user
-                ? `<div class="nav-user-chip">
-                       <span>&#128100;</span>
-                       <span class="nav-user-name">${navEsc(user.full_name)}</span>
-                   </div>
-                   <button class="nav-btn nav-logout" id="eco-nav-logout">Logout</button>`
-                : `<a href="${loginHref}" class="nav-btn nav-login">Login</a>`
+                ? `<button id="eco-nav-points" class="nav-points-btn" style="background: var(--color-primary-lighter); border: 1px solid var(--color-primary); padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); cursor: pointer; font-weight: 600; color: var(--color-primary); display: flex; align-items: center; gap: 4px; min-height: 36px;">
+                       🏆 <span id="points-display">${user.total_points || 0}</span>
+                   </button>
+                   <div style="position: relative;" class="eco-profile-dropdown-wrap">
+                       <button id="eco-nav-profile-btn" style="background: none; border: 1px solid var(--color-border-default); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; color: var(--color-text-secondary); min-height: 36px; display: flex; align-items: center; gap: 4px;">
+                           👤 <span class="nav-user-name">${navEsc(user.full_name || 'User')}</span>
+                       </button>
+                       <div id="eco-profile-dropdown" class="hidden" style="position: absolute; top: 100%; right: 0; background: var(--color-bg-primary); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); min-width: 200px; z-index: 1000; margin-top: var(--space-2);">
+                           <a href="index.html#profile" style="display: block; padding: var(--space-3) var(--space-4); color: var(--color-text-primary); text-decoration: none; border-bottom: 1px solid var(--color-border-light); transition: all var(--transition-fast);">👤 My Profile</a>
+                           <a href="index.html#settings" style="display: block; padding: var(--space-3) var(--space-4); color: var(--color-text-primary); text-decoration: none; border-bottom: 1px solid var(--color-border-light); transition: all var(--transition-fast);">⚙️ Settings</a>
+                           <button id="eco-nav-logout" style="width: 100%; padding: var(--space-3) var(--space-4); background: none; border: none; color: var(--color-error); text-align: left; cursor: pointer; font-weight: 600; transition: all var(--transition-fast); display: block; border-top: none;">🚪 Logout</button>
+                       </div>
+                   </div>`
+                : `<a href="${loginHref}" class="nav-btn nav-login" style="padding: var(--space-2) var(--space-4); background: var(--color-primary); color: white; border-radius: var(--radius-md); font-weight: 600; text-decoration: none;">Login</a>`
             }
         </div>
     `;
@@ -88,9 +98,54 @@ function injectNavbar(activePage) {
     }
 
     if (user) {
-        document.getElementById('eco-nav-logout').addEventListener('click', () => {
-            clearUser();
-            window.location.href = 'index.html';
+        // Points button click -> open modal
+        const pointsBtn = document.getElementById('eco-nav-points');
+        if (pointsBtn) {
+            pointsBtn.addEventListener('click', () => {
+                if (typeof openModal === 'function') openModal('rewards-modal');
+            });
+        }
+
+        // Profile button dropdown toggle
+        const profileBtn = document.getElementById('eco-nav-profile-btn');
+        const dropdown = document.getElementById('eco-profile-dropdown');
+        if (profileBtn && dropdown) {
+            profileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('hidden');
+            });
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (dropdown && !dropdown.contains(e.target) && e.target !== profileBtn) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Profile and Settings links in dropdown
+        const profileLink = dropdown.querySelector('a[href="index.html#profile"]');
+        const settingsLink = dropdown.querySelector('a[href="index.html#settings"]');
+        
+        if (profileLink && currentFile === 'index.html') {
+            profileLink.addEventListener('click', (e) => {
+                dropdown.classList.add('hidden');
+                if (typeof openModal === 'function') openModal('profile-modal');
+            });
+        }
+        if (settingsLink && currentFile === 'index.html') {
+            settingsLink.addEventListener('click', (e) => {
+                dropdown.classList.add('hidden');
+                if (typeof openModal === 'function') openModal('settings-modal');
+            });
+        }
+
+        // Logout button handler
+        document.getElementById('eco-nav-logout').addEventListener('click', async () => {
+            if (await showUIConfirm('Logout', 'Are you sure you want to logout?', 'Logout')) {
+                clearUser();
+                window.location.href = 'index.html';
+            }
         });
     }
 }
@@ -132,7 +187,7 @@ function clearAdminUser() {
 
 function requireAdminAuth() {
     if (getAdminUser()) return true;
-    location.replace('admin-login.html');
+    location.replace('login.html?mode=admin');
     return false;
 }
 
@@ -172,8 +227,7 @@ function injectAdminNavbar() {
     nav.className = 'eco-navbar eco-navbar-admin';
     nav.innerHTML = `
         <a href="admin.html" class="nav-brand">
-            <span>&#9851;&#65039;</span>
-            <span>Eco&#8209;Collect</span>
+            <img src="chakra.svg" alt="Chakra" style="height:34px;border-radius:6px;display:block;">
         </a>
         <div class="nav-links">
             <span class="admin-nav-badge">&#128737;&#65039; Admin Dashboard</span>
@@ -197,11 +251,41 @@ function injectAdminNavbar() {
 
     document.getElementById('eco-admin-logout').addEventListener('click', () => {
         clearAdminUser();
-        location.replace('admin-login.html');
+        location.replace('login.html?mode=admin');
     });
 }
 
 // ─── Global Toast Notifications ───────────────────────────────────────────────
+
+// ─── Live Points Refresh ──────────────────────────────────────────────────────
+// Fetches fresh points from the API, updates localStorage, and updates the
+// navbar badge. Call after any action that awards points.
+
+async function refreshUserPoints() {
+    const user = getUser();
+    if (!user || !user.token) return;
+    try {
+        const resp = await fetch(`${API_BASE}/api/auth/me`, {
+            headers: { 'Authorization': `Bearer ${user.token}` }
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const newPoints = data.total_points ?? user.total_points ?? 0;
+        user.total_points = newPoints;
+        setUser(user);
+        const el = document.getElementById('points-display');
+        if (el) el.textContent = newPoints;
+    } catch (_) { /* silent — stale display is acceptable */ }
+}
+
+// Auto-refresh points on every page load (non-blocking)
+(function autoRefreshPoints() {
+    const user = getUser();
+    if (user && user.token) {
+        // Small delay so injectNavbar() runs first and creates #points-display
+        setTimeout(refreshUserPoints, 500);
+    }
+})();
 
 function showToast(msg, type = 'success') {
     let container = document.getElementById('toast-container');

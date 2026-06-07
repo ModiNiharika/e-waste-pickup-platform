@@ -1,789 +1,1145 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Eco-Collect | E-Waste Rewards</title>
-    <!-- Importing a beautiful modern font from Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!--Connecting our CSS file-->
-    <link rel="stylesheet" href="style.css?v=4">
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chakra | Schedule Pickup</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>♻️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=22">
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+           SCHEDULE PAGE — 3-STEP PROGRESSIVE FORM
+           ═══════════════════════════════════════════════════════════ */
 
-<style>
-    /* Logged-in scheduling context strip */
-    .schedule-as-strip {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        background: rgba(16, 185, 129, 0.06);
-        border: 1px solid rgba(16, 185, 129, 0.18);
-        border-radius: 12px;
-        padding: 10px 16px;
-        margin-bottom: 16px;
-        font-size: 0.9rem;
-        color: var(--text-muted);
-    }
-
-
-    /* ── Visual Category Cards ── */
-    .category-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin-top: 8px;
-    }
-    .category-card {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        padding: 16px 12px;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        user-select: none;
-        -webkit-tap-highlight-color: transparent;
-    }
-    .category-card.active {
-        background: rgba(16, 185, 129, 0.1);
-        border-color: var(--primary-color);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
-    }
-    .cc-icon {
-        font-size: 1.8rem;
-        margin-bottom: 8px;
-        line-height: 1;
-    }
-    .category-card.active .cc-icon {
-        transform: scale(1.1);
-        transition: transform 0.2s;
-    }
-    .cc-name {
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--text-main);
-        margin-bottom: 4px;
-        line-height: 1.2;
-    }
-    .category-card.active .cc-name {
-        color: var(--primary-color);
-    }
-    .cc-pts {
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        font-weight: 500;
-    }
-    @media (hover: hover) {
-        .category-card:hover:not(.active) {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
+        body {
+            background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
         }
-    }
 
-    /* ── Quantity Selector ── */
-    .qty-selector {
-        display: flex;
-        align-items: center;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        overflow: hidden;
-        width: 140px;
-    }
-    .qty-btn {
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-main);
-        border: none;
-        width: 44px;
-        height: 44px;
-        font-size: 1.2rem;
-        cursor: pointer;
-        transition: background 0.2s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .qty-btn:active {
-        background: rgba(255, 255, 255, 0.1);
-    }
-    @media (hover: hover) {
-        .qty-btn:hover { background: rgba(255, 255, 255, 0.1); }
-    }
-    .qty-input {
-        flex: 1;
-        width: 100%;
-        height: 44px;
-        background: transparent;
-        border: none !important;
-        color: var(--text-main);
-        font-size: 1rem;
-        font-weight: 600;
-        text-align: center;
-        -moz-appearance: textfield;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-    .qty-input::-webkit-outer-spin-button,
-    .qty-input::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
+        .navbar {
+            background-color: var(--color-bg-primary);
+            border-bottom: 1px solid var(--color-border-light);
+            padding: var(--space-4) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
 
-    .schedule-as-strip strong { color: var(--primary-color); }
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--gutter-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-    .schedule-as-strip a {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: color 0.2s;
-    }
+        .navbar-brand {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
 
-@media (hover: hover) {
-            .schedule-as-strip a:hover { color: var(--primary-color); } }
+        /* ─────────────────────────────────────────────────────────
+           FORM CONTAINER & LAYOUT
+           ───────────────────────────────────────────────────────── */
 
-    .field-hint {
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        margin-top: 5px;
-        opacity: 0.8;
-    }
+        .schedule-container {
+            max-width: 1300px;
+            margin: var(--space-10) auto;
+            padding: 0 var(--gutter-md);
+        }
 
-    /* ── Live reward preview ── */
-    .reward-preview {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        background: linear-gradient(135deg, rgba(16,185,129,0.09), rgba(16,185,129,0.04));
-        border: 1px solid rgba(16,185,129,0.22);
-        border-radius: 14px;
-        padding: 13px 18px;
-        margin: 10px 0 6px;
-    }
+        @media (max-width: 768px) {
+            .schedule-container {
+                margin: var(--space-6) auto;
+                padding: 0 var(--gutter-sm);
+            }
+        }
 
-    .reward-preview-icon { font-size: 1.25rem; flex-shrink: 0; }
+        /* ─────────────────────────────────────────────────────────
+           PROGRESS BAR
+           ───────────────────────────────────────────────────────── */
 
-    .reward-preview-body { flex: 1; }
+        .progress-container {
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4) var(--space-6);
+            margin-bottom: var(--space-4);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border-light);
+        }
 
-    .reward-preview-label {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-weight: 600;
-        margin-bottom: 2px;
-    }
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            gap: var(--space-4);
+        }
 
-    .reward-preview-pts {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--primary-color);
-        line-height: 1;
-        transition: transform 0.15s ease;
-    }
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-border-light);
+            z-index: -1;
+        }
 
-    .reward-preview-pts.pts-bump {
-        animation: ptsBump 0.22s ease-out;
-    }
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
 
-    .reward-preview-sub {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        margin-top: 2px;
-    }
+        .progress-step-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            margin: 0 auto var(--space-3);
+            background-color: var(--color-bg-tertiary);
+            border: 2px solid var(--color-border-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            transition: all var(--transition-base);
+        }
 
-    @keyframes ptsBump {
-        0%   { transform: scale(1.14); }
-        100% { transform: scale(1); }
-    }
+        .progress-step.active .progress-step-circle {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(18, 160, 78, 0.1);
+        }
 
-    /* ── Readonly field state ── */
-    input[readonly] {
-        opacity: 0.65;
-        cursor: not-allowed;
-        background: rgba(255,255,255,0.03) !important;
-    }
+        .progress-step.completed .progress-step-circle {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
 
-    /* ── Time slot chips ── */
-    .time-chips {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-top: 4px;
-    }
+        .progress-step-label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            transition: color var(--transition-base);
+        }
 
-    .time-chip {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 3px;
-        padding: 12px 6px 10px;
-        background: rgba(255,255,255,0.04);
-        border: 1.5px solid rgba(255,255,255,0.1);
-        border-radius: 12px;
-        cursor: pointer;
-        color: var(--text-muted);
-        font-family: 'Outfit', sans-serif;
-        transition: all 0.18s ease;
-        -webkit-tap-highlight-color: transparent;
-    }
+        .progress-step.active .progress-step-label,
+        .progress-step.completed .progress-step-label {
+            color: var(--color-primary);
+        }
 
-@media (hover: hover) {
-            .time-chip:hover { border-color: rgba(16,185,129,0.3); color: var(--text-main); } }
+        /* ─────────────────────────────────────────────────────────
+           FORM WRAPPER
+           ───────────────────────────────────────────────────────── */
 
-    .time-chip.active {
-        background: rgba(16,185,129,0.1);
-        border-color: rgba(16,185,129,0.5);
-        color: var(--primary-color);
-    }
+        .form-wrapper {
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5) var(--space-6);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--color-border-light);
+        }
 
-    .tc-icon  { font-size: 1.2rem; line-height: 1; }
-    .tc-label { font-size: 0.9rem; font-weight: 700; }
-    .tc-sub   { font-size: 0.85rem; opacity: 0.7; text-align: center; }
+        .form-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-1);
+        }
 
-    /* ── Review overlay ── */
-    .review-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.65);
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 900;
-        padding: 16px;
-    }
-    .review-overlay.hidden { display: none; }
+        .form-description {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-4);
+        }
 
-    .review-modal {
-        background: #161f30;
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 22px;
-        padding: 28px 24px 24px;
-        width: 100%;
-        max-width: 440px;
-        max-height: 88vh;
-        overflow-y: auto;
-        box-shadow: 0 28px 70px rgba(0,0,0,0.55);
-        animation: rmSlideUp 0.28s ease-out;
-    }
+        /* ─────────────────────────────────────────────────────────
+           FORM STEPS
+           ───────────────────────────────────────────────────────── */
 
-    @keyframes rmSlideUp {
-        from { transform: translateY(28px); opacity: 0.6; }
-        to   { transform: translateY(0);    opacity: 1; }
-    }
+        .form-step {
+            display: none;
+            animation: slideUp 300ms ease-out;
+        }
 
-    .review-modal-header { text-align: center; margin-bottom: 20px; }
-    .review-modal-header h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 5px; }
-    .review-modal-header p  { font-size: 0.9rem; color: var(--text-muted); }
+        .form-step.active {
+            display: block;
+        }
 
-    .review-pts-banner {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.04));
-        border: 1px solid rgba(16,185,129,0.22);
-        border-radius: 14px;
-        padding: 14px 16px;
-        margin-bottom: 18px;
-    }
+        /* ─────────────────────────────────────────────────────────
+           STEP 1: CATEGORY SELECTION
+           ───────────────────────────────────────────────────────── */
 
-    .review-pts-icon  { font-size: 1.8rem; }
-    .review-pts-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .review-pts-val   { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); line-height: 1; }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
 
-    .review-fields { margin-bottom: 20px; }
-    .review-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 10px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-        font-size: 0.95rem;
-    }
-    .review-row:last-child { border-bottom: none; }
-    .rv-label { color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
-    .rv-val   { color: var(--text-main); font-weight: 600; text-align: right; }
+        @media (max-width: 600px) {
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+        }
 
-    .review-actions { display: flex; gap: 10px; }
-    .review-edit-btn {
-        flex: 1;
-        padding: 13px;
-        border-radius: 12px;
-        border: none;
-        background: rgba(255,255,255,0.07);
-        color: #cbd5e1;
-        font-family: 'Outfit', sans-serif;
-        font-size: 0.92rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: opacity 0.18s;
-    }
-@media (hover: hover) {
-            .review-edit-btn:hover { opacity: 0.8; } }
-    .review-confirm-btn {
-        flex: 2;
-        padding: 13px;
-        border-radius: 12px;
-        border: none;
-        background: linear-gradient(135deg, #10b981, #059669);
-        color: #fff;
-        font-family: 'Outfit', sans-serif;
-        font-size: 0.92rem;
-        font-weight: 700;
-        cursor: pointer;
-        box-shadow: 0 4px 16px rgba(16,185,129,0.3);
-        transition: opacity 0.18s, transform 0.15s;
-    }
-@media (hover: hover) {
-            .review-confirm-btn:hover  { opacity: 0.9; transform: translateY(-1px); } }
-    .review-confirm-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        .category-card {
+            background: var(--color-bg-tertiary);
+            border: 2px solid var(--color-border-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-3) var(--space-2);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-weight: 500;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
 
-    /* ── Fullscreen Success Overlay ── */
-    .success-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.95);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-        padding: 20px;
-        animation: fadeIn 0.3s ease-out;
-    }
-    .success-overlay.hidden { display: none; }
+        .category-card:hover {
+            border-color: var(--color-primary);
+            background: var(--color-primary-lighter);
+        }
 
-    .success-modal {
-        background: rgba(30, 41, 59, 0.95);
-        border: 1px solid rgba(16,185,129,0.3);
-        border-radius: 24px;
-        padding: 32px 28px;
-        width: 100%;
-        max-width: 480px;
-        max-height: 90vh;
-        overflow-y: auto;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(16,185,129,0.15);
-        animation: elegantScaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-    }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-    
-    @keyframes elegantScaleIn {
-        from { transform: scale(0.95) translateY(20px); opacity: 0; }
-        to { transform: scale(1) translateY(0); opacity: 1; }
-    }
+        .category-card.selected {
+            background-color: var(--color-primary-lighter);
+            border-color: var(--color-primary);
+            color: var(--color-primary-dark);
+            box-shadow: 0 0 0 3px rgba(18,160,78,0.12);
+        }
 
-    /* ── Improved success section ── */
-    .success-hero { text-align: center; padding: 5px 0 15px; }
-    .success-headline { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; color: #f8fafc; line-height: 1.2; }
-    .success-tagline  { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 16px; line-height: 1.4; }
-    .success-impact-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(16, 185, 129, 0.12);
-        color: #34d399;
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        border: 1px solid rgba(16, 185, 129, 0.25);
-    }
+        .category-icon { font-size: 1.6rem; margin-bottom: 4px; }
 
-    .success-pts-card {
-        background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)), linear-gradient(to right, rgba(255, 215, 0, 0.05), transparent);
-        border: 1px solid rgba(16,185,129,0.4);
-        border-radius: 16px;
-        padding: 22px 20px;
-        text-align: center;
-        margin-bottom: 20px;
-        box-shadow: inset 0 2px 10px rgba(255,255,255,0.05), 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .spc-label { font-size: 0.85rem; color: #a7f3d0; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; font-weight: 600; }
-    .spc-pts   { font-size: 2.8rem; font-weight: 700; color: #10b981; line-height: 1; text-shadow: 0 2px 10px rgba(16,185,129,0.3); margin-bottom: 4px; }
-    .spc-note  { font-size: 0.85rem; color: var(--text-muted); }
+        /* ── Add-item row (compact inline controls) ── */
+        .add-item-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-3) var(--space-4);
+            margin-bottom: var(--space-4);
+            flex-wrap: wrap;
+        }
+        .add-item-label {
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            color: var(--color-primary);
+            white-space: nowrap;
+            min-width: 80px;
+        }
+        .qty-stepper {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .qty-stepper button {
+            background: var(--color-bg-tertiary);
+            border: none;
+            width: 32px;
+            height: 36px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--color-text-primary);
+            transition: background var(--transition-fast);
+        }
+        .qty-stepper button:hover { background: var(--color-border-light); }
+        .qty-stepper input {
+            width: 44px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--color-border-light);
+            border-right: 1px solid var(--color-border-light);
+            border-radius: 0;
+            padding: 0;
+            height: 36px;
+            font-weight: 700;
+            font-size: var(--font-size-base);
+            font-family: inherit;
+        }
+        .qty-stepper input:focus { outline: none; }
+        .add-pts-preview {
+            font-weight: 800;
+            color: var(--color-primary);
+            font-size: var(--font-size-base);
+            white-space: nowrap;
+            flex: 1;
+        }
+        .add-item-sub {
+            flex: 2;
+            min-width: 160px;
+        }
+        .add-item-sub select {
+            padding: var(--space-2) var(--space-3);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: var(--font-size-sm);
+            height: 36px;
+        }
 
-    .success-summary {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 16px;
-        padding: 6px 18px;
-        margin-bottom: 24px;
-    }
-    .ss-row {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 12px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-        font-size: 0.9rem;
-    }
-    .ss-row:last-child  { border-bottom: none; }
-    .ss-icon   { font-size: 1.1rem; width: 22px; flex-shrink: 0; text-align: center; }
-    .ss-text   { color: var(--text-muted); flex: 1; line-height: 1.45; }
-    .ss-text b { color: var(--text-main); font-weight: 600; display: block; }
-    
-@media (hover: hover) {
-            #success-reset-btn:hover { color: var(--text-main); } }
+        /* ── Cart ── */
+        .cart-empty {
+            text-align: center;
+            padding: var(--space-6) var(--space-4);
+            color: var(--color-text-tertiary);
+            font-size: var(--font-size-sm);
+            border: 2px dashed var(--color-border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-2);
+            font-size: var(--font-size-sm);
+        }
+        .cart-item-icon { font-size: 1.3rem; }
+        .cart-item-name { font-weight: 600; flex: 1; color: var(--color-text-primary); }
+        .cart-item-qty  { color: var(--color-text-secondary); }
+        .cart-item-pts  { font-weight: 700; color: var(--color-primary); min-width: 64px; text-align: right; }
+        .cart-item-del  {
+            background: none; border: none; cursor: pointer;
+            color: var(--color-text-tertiary); font-size: 1rem; padding: 2px 6px;
+            border-radius: var(--radius-sm); transition: color var(--transition-fast);
+        }
+        .cart-item-del:hover { color: var(--color-error); }
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) var(--space-4);
+            background: var(--color-primary-lighter);
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+            font-weight: 700;
+        }
+        .cart-total-label { color: var(--color-primary-dark); font-size: var(--font-size-sm); }
+        .cart-total-pts   { font-size: var(--font-size-xl); color: var(--color-primary); }
 
-    .success-promise {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: rgba(99,102,241,0.07);
-        border: 1px solid rgba(99,102,241,0.18);
-        border-radius: 12px;
-        padding: 12px 14px;
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        margin-bottom: 20px;
-    }
-    .success-promise strong { color: #a5b4fc; }
+        /* ── Data wipe (compact) ── */
+        .data-wipe-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+        }
+        .data-wipe-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--color-primary); flex-shrink: 0; cursor: pointer; }
+        .data-wipe-row span { color: var(--color-text-secondary); }
 
-    /* ── What Happens Next ── */
-    .success-next-steps {
-        background: rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 16px;
-        padding: 18px 12px;
-        margin-bottom: 24px;
-        text-align: center;
-    }
-    .sns-title {
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: var(--text-main);
-        margin-bottom: 16px;
-    }
-    .sns-flow {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 4px;
-    }
-    .sns-step {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        flex: 1;
-    }
-    .sns-icon {
-        font-size: 1.3rem;
-        background: rgba(255,255,255,0.06);
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid rgba(255,255,255,0.05);
-    }
-    .sns-text {
-        font-size: 0.72rem;
-        color: var(--text-muted);
-        line-height: 1.3;
-        font-weight: 600;
-    }
-    .sns-arrow {
-        color: var(--primary-color);
-        opacity: 0.4;
-        font-size: 1.1rem;
-        margin-top: 10px;
-    }
-    .success-track-btn { display: block; width: 100%; text-align: center; margin-bottom: 10px; }
+        /* ─────────────────────────────────────────────────────────
+           STEP 2: ADDRESS FORM
+           ───────────────────────────────────────────────────────── */
 
-    @media (max-width: 480px) {
-        .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .review-overlay { align-items: flex-end; padding: 0; }
-        .review-modal   { border-radius: 20px 20px 0 0; max-height: 85vh; }
-        .time-chips     { gap: 6px; }
-        .tc-label       { font-size: 0.9rem; }
-        .tc-sub         { font-size: 0.85rem; }
-        
-        .success-overlay { padding: 15px; }
-        .success-modal { padding: 24px 20px; max-height: 95vh; }
-        .success-headline { font-size: 1.4rem; }
-        .spc-pts { font-size: 2.4rem; }
-        .ss-text { font-size: 0.9rem; }
-        .success-impact-badge { font-size: 0.85rem; padding: 5px 12px; }
-        .sns-text { font-size: 0.65rem; }
-        .sns-icon { width: 32px; height: 32px; font-size: 1.1rem; }
-    }
-</style>
+        .form-group {
+            margin-bottom: var(--space-6);
+        }
 
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-2);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            transition: all var(--transition-base);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(18, 160, 78, 0.1);
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+        }
+
+        @media (max-width: 480px) {
+            .address-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           STEP 3: DATE & TIME
+           ───────────────────────────────────────────────────────── */
+
+        .datetime-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+
+        @media (max-width: 480px) {
+            .datetime-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           FORM ACTIONS
+           ───────────────────────────────────────────────────────── */
+
+        .form-actions {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: space-between;
+            margin-top: var(--space-5);
+            padding-top: var(--space-5);
+            border-top: 1px solid var(--color-border-light);
+        }
+
+        .btn {
+            padding: var(--space-3) var(--space-6);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            flex: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(18, 160, 78, 0.15);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border-light);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--color-gray-200);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           SUCCESS STATE
+           ───────────────────────────────────────────────────────── */
+
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: var(--space-10);
+        }
+
+        .success-state.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-6);
+            animation: slideUp 500ms ease-out;
+        }
+
+        .success-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .success-message {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           CONFETTI ANIMATION
+           ───────────────────────────────────────────────────────── */
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            animation: confetti-fall 2.5s ease-in-out forwards;
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           RESPONSIVE
+           ───────────────────────────────────────────────────────── */
+
+        @media (max-width: 480px) {
+            .form-wrapper {
+                padding: var(--space-6);
+            }
+
+            .form-title {
+                font-size: var(--font-size-xl);
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="core.js?v=30"></script>
+    <script>requireAuth();</script>
+    </head>
 <body>
-    <div class="container">
-        <!--Hero Section -->
-        <header class="hero">
-            <h1>Recycle E-waste. <span class="highlight"> <br>Earn Rewards.</span></h1>
-            <p> Schedule a free doorstep pickup for your old electronics and get rewarded instantly. </p>
-        </header>
+    <!-- Dynamic Navbar injected on page load -->
 
-        <!-- Main Form Section -->
-        <main class="card glass">
-            <!-- Shows when user is logged in -->
-            <div id="schedule-as-strip" class="schedule-as-strip hidden">
-                &#128100; Scheduling as <strong id="schedule-as-name"></strong>
-                <a href="index.html">&#128202; Dashboard</a>
-            </div>
-
-            <!-- Service Area Banner -->
-            <div class="service-area-banner">
-                <strong>&#128205; Currently serving:</strong>
-                <div class="sa-cities">
-                    Visakhapatnam &bull; Vijayawada &bull; Guntur &bull; Tirupati &bull; Kakinada &bull; Rajahmundry &bull; Hyderabad &bull; Secunderabad &bull; Warangal &bull; Khammam &bull; Vizianagaram &bull; Srikakulam &bull; Kadapa &bull; Bangalore &bull; Chennai
+    <!-- Main Form Container -->
+    <div class="schedule-container">
+        <div class="grid-sidebar">
+            <!-- Left Column: Progressive Form -->
+            <div class="schedule-main-content">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-step active">
+                            <div class="progress-step-circle">1</div>
+                            <div class="progress-step-label">What?</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="progress-step-circle">2</div>
+                            <div class="progress-step-label">Where?</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="progress-step-circle">3</div>
+                            <div class="progress-step-label">When?</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="sa-coming-soon">&#128640; <i>More cities coming soon.</i></div>
+
+                <!-- Form Wrapper -->
+                <div class="form-wrapper">
+                    <div id="error-message" class="hidden" style="color: var(--color-error); font-size: var(--font-size-base); font-weight: 600; margin-bottom: var(--space-6); background: #fee2e2; padding: var(--space-4); border-radius: var(--radius-md); text-align: center;"></div>
+                    <form id="pickup-form">
+                        <input type="hidden" id="category" value="Mobile">
+                        <!-- STEP 1: Multi-item cart -->
+                        <div class="form-step active" id="step-1">
+                            <h2 class="form-title" id="form-heading">What are you recycling?</h2>
+                            <p class="form-description">Add one or more item types to your pickup</p>
+
+                            <!-- Category cards -->
+                            <div class="category-grid" id="category-grid">
+                                <div class="category-card" data-category="Mobile" onclick="selectCategory(this,'Mobile')">
+                                    <div class="category-icon">📱</div>
+                                    <div>Mobile</div>
+                                </div>
+                                <div class="category-card" data-category="Laptop" onclick="selectCategory(this,'Laptop')">
+                                    <div class="category-icon">💻</div>
+                                    <div>Laptop</div>
+                                </div>
+                                <div class="category-card" data-category="Accessories" onclick="selectCategory(this,'Accessories')">
+                                    <div class="category-icon">🎧</div>
+                                    <div>Accessories</div>
+                                </div>
+                                <div class="category-card" data-category="Large Appliances" onclick="selectCategory(this,'Large Appliances')">
+                                    <div class="category-icon">📺</div>
+                                    <div>Appliances</div>
+                                </div>
+                            </div>
+
+                            <!-- Inline add-item controls (shown after selecting a category) -->
+                            <div class="add-item-row" id="add-item-row" style="display:none;">
+                                <span class="add-item-label" id="add-item-label">Mobile</span>
+                                <div class="add-item-sub hidden" id="subcategory-group">
+                                    <select id="subcategory" onchange="updateAddPreview()" style="width:100%; height:36px; padding:0 var(--space-3); border:1px solid var(--color-border-default); border-radius:var(--radius-md); font-family:inherit; font-size:var(--font-size-sm);">
+                                        <option value="General">General (1000 pts)</option>
+                                        <option value="Refrigerator">Refrigerator (1200 pts)</option>
+                                        <option value="AC">Air Conditioner (1100 pts)</option>
+                                        <option value="Washing Machine">Washing Machine (1050 pts)</option>
+                                        <option value="TV">TV / Monitor (900 pts)</option>
+                                        <option value="Microwave">Microwave (800 pts)</option>
+                                        <option value="Dishwasher">Dishwasher (950 pts)</option>
+                                    </select>
+                                </div>
+                                <div class="qty-stepper">
+                                    <button type="button" onclick="changeQty(-1)">−</button>
+                                    <input type="number" id="quantity" value="1" min="1" oninput="updateAddPreview()">
+                                    <button type="button" onclick="changeQty(1)">+</button>
+                                </div>
+                                <span class="add-pts-preview" id="add-pts-preview">200 pts</span>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="addToCart()" style="white-space:nowrap; flex-shrink:0;">+ Add Item</button>
+                            </div>
+
+                            <!-- Cart -->
+                            <div id="cart-empty" class="cart-empty">Select a category above to add items to your pickup</div>
+                            <div id="cart-items"></div>
+                            <div id="cart-total" class="cart-total-row" style="display:none;">
+                                <span class="cart-total-label">🏆 Total Estimated Points</span>
+                                <span class="cart-total-pts" id="cart-total-pts">0</span>
+                            </div>
+
+                            <!-- Data wipe -->
+                            <label class="data-wipe-row">
+                                <input type="checkbox" id="data-wipe">
+                                <span>🛡️ Request Secure Data Wipe &amp; NIST Certificate (free)</span>
+                            </label>
+
+                            <!-- Hidden inputs app.js still reads for fallback -->
+                            <input type="hidden" id="category" value="Mobile">
+                        </div>
+
+                        <!-- STEP 2: Address Form -->
+                        <div class="form-step" id="step-2">
+                            <h2 class="form-title">Where should we pick it up?</h2>
+                            <p class="form-description">Enter your delivery address</p>
+
+                            <div class="form-group">
+                                <label>Flat / House No.</label>
+                                <input type="text" id="addr-flat" placeholder="e.g., 123-A" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Area / Street</label>
+                                <input type="text" id="addr-area" placeholder="e.g., Banjara Hills" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Landmark (Optional)</label>
+                                <input type="text" id="addr-landmark" placeholder="e.g., Opp. Metro Station">
+                            </div>
+
+                            <div class="address-grid">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="addr-city" placeholder="e.g., Hyderabad" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Pincode</label>
+                                    <input type="text" id="addr-pincode" placeholder="e.g., 500034" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Date & Time -->
+                        <div class="form-step" id="step-3">
+                            <h2 class="form-title">When is convenient for you?</h2>
+                            <p class="form-description">Choose your preferred pickup date and time</p>
+
+                            <div class="datetime-grid">
+                                <div class="form-group">
+                                    <label>Preferred Date</label>
+                                    <input type="date" id="preferred-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Time Slot</label>
+                                    <input type="hidden" id="time-slot" value="Morning">
+                                    <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-2);">
+                                        <div class="time-chip active" data-val="Morning" style="flex: 1; text-align: center; padding: var(--space-3); border: 2px solid var(--color-primary); background: var(--color-primary-lighter); color: var(--color-primary); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all var(--transition-base);">Morning<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">9 AM - 12 PM</div></div>
+                                        <div class="time-chip" data-val="Afternoon" style="flex: 1; text-align: center; padding: var(--space-3); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); cursor: pointer; font-weight: 500; transition: all var(--transition-base); color: var(--color-text-secondary);">Afternoon<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">12 PM - 4 PM</div></div>
+                                        <div class="time-chip" data-val="Evening" style="flex: 1; text-align: center; padding: var(--space-3); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); cursor: pointer; font-weight: 500; transition: all var(--transition-base); color: var(--color-text-secondary);">Evening<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">4 PM - 7 PM</div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" id="fullName" placeholder="Full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phone" placeholder="e.g., 9999999999" required>
+                                <div id="phone-error" class="hidden" style="color: var(--color-error); font-size: var(--font-size-sm); margin-top: var(--space-1);"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pickup Frequency</label>
+                                <select id="recurring-plan" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); font-size: var(--font-size-base); font-family: inherit;">
+                                    <option value="One Time">One-Time Pickup</option>
+                                    <option value="Monthly">Monthly Cycle</option>
+                                    <option value="Quarterly">Quarterly Cycle</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="background: var(--color-bg-secondary); padding: var(--space-4); border-radius: var(--radius-md); border: 1px dashed var(--color-primary);">
+                                <label>Promo Code (Optional)</label>
+                                <div style="display: flex; gap: var(--space-2);">
+                                    <input type="text" id="promo-code" placeholder="Enter code (e.g. CHAKRA50)" style="flex: 1; text-transform: uppercase;">
+                                    <button type="button" onclick="applyPromoCode()" class="btn-secondary" style="padding: 0 var(--space-4);">Apply</button>
+                                </div>
+                                <div id="promo-message" style="font-size: var(--font-size-sm); margin-top: var(--space-2);"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Special Instructions (Optional)</label>
+                                <textarea id="notes" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); resize: vertical; min-height: 80px;"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions" id="form-actions">
+                            <button type="button" class="btn btn-secondary" id="back-btn" onclick="prevStep()" style="display: none;">← Back</button>
+                            <button type="button" class="btn btn-primary" id="next-btn" onclick="nextStep()">Continue →</button>
+                            <button type="submit" class="btn btn-primary" id="submit-btn" style="display: none;">Schedule Pickup</button>
+                        </div>
+                    </form>
+                </div>
             </div>
 
-            <div id="form-section">
-                <h2 id="form-heading">Schedule a Pickup</h2>
-                <form id="pickup-form" novalidate>
-                    <div class="input-group">
-                        <label for="fullName">Full Name</label>
-                        <input type="text" id="fullName" required placeholder="John Doe">
-                    </div>
-                    <div class="input-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" required placeholder="10-digit number"
-                               inputmode="numeric" maxlength="10" autocomplete="tel">
-                        <p id="phone-error" class="error hidden"></p>
-                    </div>
-                    <div class="input-group address-group">
-                        <label>Pickup Location</label>
-                        <div class="address-fields">
-                            <input type="text" id="addr-flat" class="addr-part" required placeholder="Flat / House No. / Building">
-                            <input type="text" id="addr-area" class="addr-part" required placeholder="Area / Street / Sector">
-                            <input type="text" id="addr-landmark" class="addr-part" placeholder="Landmark (Optional)">
-                            <input type="text" id="addr-city" class="addr-part" required placeholder="City">
-                            <input type="text" id="addr-pincode" class="addr-part" required placeholder="Pincode" inputmode="numeric" maxlength="6">
-                        </div>
-                        <input type="hidden" id="address">
-                        <div id="address-hint" class="field-hint hidden" style="color: #fcd34d; font-size: 0.85rem; margin-top: 8px;"></div>
-                    </div>
-                    <div class="input-group">
-                        <label>E-Waste Category</label>
-                        <input type="hidden" id="category" name="category" required value="Mobile">
-                        <div class="category-grid" id="category-grid">
-                            <div class="category-card active" data-category="Mobile">
-                                <div class="cc-icon">&#128241;</div>
-                                <div class="cc-name">Mobile</div>
-                                <div class="cc-pts">200 Pts</div>
-                            </div>
-                            <div class="category-card" data-category="Laptop">
-                                <div class="cc-icon">&#128187;</div>
-                                <div class="cc-name">Laptop</div>
-                                <div class="cc-pts">500 Pts</div>
-                            </div>
-                            <div class="category-card" data-category="Accessories">
-                                <div class="cc-icon">&#128268;</div>
-                                <div class="cc-name">Accessories</div>
-                                <div class="cc-pts">50 Pts</div>
-                            </div>
-                            <div class="category-card" data-category="Large Appliances">
-                                <div class="cc-icon">&#127968;</div>
-                                <div class="cc-name">Large Appliances</div>
-                                <div class="cc-pts">1000 Pts</div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Right Column: Sticky Sidebar -->
+            <div class="sticky-sidebar">
+                <!-- Why Recycle With Chakra Card -->
+                <div class="card" style="margin-bottom: var(--space-6);">
+                    <h3 style="margin-top: 0; margin-bottom: var(--space-3); color: var(--color-primary); font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">🌱 Why Chakra?</h3>
+                    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+                        <li style="display: flex; gap: 10px; font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            <span style="font-size: 1.1rem;">🚗</span>
+                            <span><strong>Doorstep Pickup:</strong> Schedule at your convenience, completely free.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            <span style="font-size: 1.1rem;">🛡️</span>
+                            <span><strong>Secure Wipe:</strong> Military-grade data sanitization with digital certificates.</span>
+                        </li>
+                        <li style="display: flex; gap: 10px; font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            <span style="font-size: 1.1rem;">🏆</span>
+                            <span><strong>Earn Points:</strong> Trade items for points to redeem gift cards & cashback.</span>
+                        </li>
+                    </ul>
+                </div>
 
-                    <div class="input-group">
-                        <label>Quantity</label>
-                        <div class="qty-selector">
-                            <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">&#8722;</button>
-                            <input type="number" id="quantity" name="quantity" required min="1" value="1" readonly class="qty-input">
-                            <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">&#43;</button>
+                <!-- Point Reference Card -->
+                <div class="card" style="margin-bottom: var(--space-6);">
+                    <h3 style="margin-top: 0; margin-bottom: var(--space-3); color: var(--color-text-primary); font-size: 1.15rem;">🏆 Points Breakdown</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); border-bottom: 1px solid var(--color-border-light); padding-bottom: 6px;">
+                            <span>💻 Laptops</span> <strong style="color: var(--color-primary);">500 pts</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); border-bottom: 1px solid var(--color-border-light); padding-bottom: 6px;">
+                            <span>📺 Large Appliances</span> <strong style="color: var(--color-primary);">1000+ pts</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); border-bottom: 1px solid var(--color-border-light); padding-bottom: 6px;">
+                            <span>📱 Mobile Phones</span> <strong style="color: var(--color-primary);">200 pts</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: var(--font-size-sm); padding-bottom: 2px;">
+                            <span>🎧 Accessories</span> <strong style="color: var(--color-primary);">50 pts</strong>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Live reward estimate — updates as category/quantity change -->
-                    <div class="reward-preview" id="reward-preview">
-                        <span class="reward-preview-icon">&#127873;</span>
-                        <div class="reward-preview-body">
-                            <div class="reward-preview-label">Estimated Reward</div>
-                            <div class="reward-preview-pts" id="preview-pts">200</div>
-                            <div class="reward-preview-sub">pts &bull; multiplied by quantity</div>
-                        </div>
+                <!-- Service Area Card -->
+                <div class="card">
+                    <h3 style="margin-top: 0; margin-bottom: var(--space-2); color: var(--color-text-primary); font-size: 1.15rem;">📍 Supported Cities</h3>
+                    <p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-bottom: var(--space-3);">Serving major metro areas & hubs:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <span class="badge badge-gray" style="font-size: 11px;">Hyderabad</span>
+                        <span class="badge badge-gray" style="font-size: 11px;">Bangalore</span>
+                        <span class="badge badge-gray" style="font-size: 11px;">Chennai</span>
+                        <span class="badge badge-gray" style="font-size: 11px;">Vizag</span>
+                        <span class="badge badge-gray" style="font-size: 11px;">Vijayawada</span>
                     </div>
-
-                    <div class="row">
-                        <div class="input-group">
-                            <label for="preferred-date">Preferred Pickup Date</label>
-                            <input type="date" id="preferred-date">
-                            <span class="field-hint">&#128337; Most pickups are confirmed within 24–48 hours.</span>
-                        </div>
-                        <div class="input-group">
-                            <label>Time Slot</label>
-                            <div class="time-chips" id="time-slot-chips">
-                                <div class="time-chip active" data-val="Morning">
-                                    <span class="tc-icon">&#9728;&#65039;</span>
-                                    <span class="tc-label">Morning</span>
-                                    <span class="tc-sub">9 AM &ndash; 12 PM</span>
-                                </div>
-                                <div class="time-chip" data-val="Afternoon">
-                                    <span class="tc-icon">&#127774;</span>
-                                    <span class="tc-label">Afternoon</span>
-                                    <span class="tc-sub">12 PM &ndash; 4 PM</span>
-                                </div>
-                                <div class="time-chip" data-val="Evening">
-                                    <span class="tc-icon">&#127766;</span>
-                                    <span class="tc-label">Evening</span>
-                                    <span class="tc-sub">4 PM &ndash; 7 PM</span>
-                                </div>
-                            </div>
-                            <input type="hidden" id="time-slot" value="Morning">
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="recurring-plan">Pickup Frequency</label>
-                        <select id="recurring-plan" required>
-                            <option value="One Time" selected>One Time</option>
-                            <option value="Every 3 Months">Every 3 Months</option>
-                            <option value="Every 6 Months">Every 6 Months</option>
-                            <option value="Every 12 Months">Every 12 Months</option>
-                        </select>
-                    </div>
-                    <p id="date-error" class="error hidden"></p>
-                    <button type="submit" id="submit-btn" class="btn-primary">Review Request</button>
-                    <p id="error-message" class="error hidden">Something went wrong. Please try again.</p>
-                </form>
+                </div>
             </div>
-        </main>
+        </div>
     </div>
-    
+
     <!-- Review Modal Overlay -->
-    <div id="review-overlay" class="review-overlay hidden">
-        <div class="review-modal">
-            <div class="review-modal-header">
-                <h3>Review Your Request</h3>
-                <p>Please confirm your details before submitting</p>
+    <div class="modal-overlay hidden" id="review-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Details</h2>
+                <button type="button" class="modal-close" id="review-edit-btn">✕</button>
             </div>
-            
-            <div class="review-pts-banner">
-                <span class="review-pts-icon">&#127873;</span>
-                <div>
-                    <div class="review-pts-label">Estimated Reward</div>
-                    <div class="review-pts-val" id="review-pts">0</div>
+            <div class="modal-body" style="padding: var(--space-6);">
+                <div style="background: var(--color-bg-secondary); padding: var(--space-5); border-radius: var(--radius-md); margin-bottom: var(--space-5); border: 1px solid var(--color-border-light);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+                        <div>
+                            <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase;">Name</div>
+                            <div id="rv-name" style="font-weight: 600; color: var(--color-text-primary); margin-top: 2px;">-</div>
+                        </div>
+                        <div>
+                            <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase;">Phone</div>
+                            <div id="rv-phone" style="font-weight: 600; color: var(--color-text-primary); margin-top: 2px;">-</div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: var(--space-4);">
+                        <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Items</div>
+                        <div id="rv-items-list" style="display:flex; flex-direction:column; gap:4px;"></div>
+                        <input type="hidden" id="rv-category">
+                        <input type="hidden" id="rv-quantity">
+                    </div>
+                    <div style="margin-bottom: var(--space-4);">
+                        <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase;">Address</div>
+                        <div id="rv-address" style="font-weight: 600; color: var(--color-text-primary); margin-top: 2px; line-height: 1.4;">-</div>
+                    </div>
+                    <div>
+                        <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase;">Date & Time Slot</div>
+                        <div id="rv-datetime" style="font-weight: 600; color: var(--color-text-primary); margin-top: 2px;">-</div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="review-fields">
-                <div class="review-row">
-                    <span class="rv-label">Name</span>
-                    <span class="rv-val" id="rv-name"></span>
+                <div style="background: var(--color-primary-lighter); padding: var(--space-5); border-radius: var(--radius-md); text-align: center; border: 1px solid var(--color-primary); margin-bottom: var(--space-6);">
+                    <div style="font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-primary);">🏆 <span id="review-pts">0</span></div>
+                    <div style="font-size: var(--font-size-xs); color: var(--color-primary-dark); font-weight: 600; text-transform: uppercase; margin-top: 2px;">Estimated Reward Points</div>
                 </div>
-                <div class="review-row">
-                    <span class="rv-label">Phone</span>
-                    <span class="rv-val" id="rv-phone"></span>
-                </div>
-                <div class="review-row">
-                    <span class="rv-label">Category</span>
-                    <span class="rv-val" id="rv-category"></span>
-                </div>
-                <div class="review-row">
-                    <span class="rv-label">Quantity</span>
-                    <span class="rv-val" id="rv-quantity"></span>
-                </div>
-                <div class="review-row">
-                    <span class="rv-label">Address</span>
-                    <span class="rv-val" id="rv-address" style="text-align: right; word-break: break-word;"></span>
-                </div>
-                <div class="review-row">
-                    <span class="rv-label">Date & Time</span>
-                    <span class="rv-val" id="rv-datetime"></span>
-                </div>
-            </div>
 
-            <div class="review-actions">
-                <button type="button" class="review-edit-btn" id="review-edit-btn">Edit Details</button>
-                <button type="button" class="review-confirm-btn" id="review-confirm-btn">Confirm Request</button>
+                <div style="display: flex; gap: var(--space-4);">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('review-overlay')" style="flex: 1;">Edit Info</button>
+                    <button type="button" class="btn btn-primary" id="review-confirm-btn" style="flex: 1;">Confirm & Schedule</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Full-Screen Success Overlay -->
-    <div id="success-overlay" class="success-overlay hidden">
-        <div class="success-modal">
-            <div class="success-hero">
-                <div class="success-headline">Pickup Scheduled Successfully 🎉</div>
-                <div class="success-tagline">Our team will call you on your registered phone number within 24 hours to confirm your pickup slot.</div>
-                <div class="success-impact-badge">
-                    You helped reduce e-waste today 🌱
-                </div>
-            </div>
-            
-            <div class="success-pts-card">
-                <div class="spc-label">Estimated Reward</div>
-                <div class="spc-pts" id="success-pts">0</div>
-                <div class="spc-note">Points will be credited upon pickup completion</div>
-            </div>
+    <!-- Success Modal Overlay -->
+    <div class="modal-overlay hidden" id="success-overlay">
+        <div class="modal" style="max-width: 500px; text-align: center;">
+            <div class="modal-body" style="padding: var(--space-10);">
+                <div style="font-size: 4rem; margin-bottom: var(--space-4);">🎉</div>
+                <h2 class="modal-title" id="success-title" style="font-size: var(--font-size-3xl); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-2);">Pickup Scheduled!</h2>
+                <p style="color: var(--color-text-secondary); margin-bottom: var(--space-6); font-size: var(--font-size-base);">Your e-waste request was successfully logged.</p>
 
-            <div class="success-summary">
-                <div class="ss-row">
-                    <span class="ss-icon">🆔</span>
-                    <div class="ss-text">Request ID: <b id="success-req-id"></b></div>
+                <div style="background: var(--color-bg-secondary); padding: var(--space-5); border-radius: var(--radius-md); margin-bottom: var(--space-6); border: 1px solid var(--color-border-light); text-align: left;">
+                    <div style="margin-bottom: var(--space-3); display: flex; justify-content: space-between;"><span style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">Request ID:</span> <strong id="success-req-id" style="color: var(--color-text-primary); font-size: var(--font-size-sm);">-</strong></div>
+                    <div style="margin-bottom: var(--space-3); display: flex; justify-content: space-between;"><span style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">Category:</span> <strong id="success-category" style="color: var(--color-text-primary); font-size: var(--font-size-sm);">-</strong></div>
+                    <div style="margin-bottom: var(--space-3); display: flex; justify-content: space-between;"><span style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">Date & Time:</span> <strong id="success-datetime" style="color: var(--color-text-primary); font-size: var(--font-size-sm);">-</strong></div>
+                    <div style="margin-bottom: var(--space-3); display: flex; justify-content: space-between;"><span style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">Address:</span> <strong id="success-address" style="color: var(--color-text-primary); font-size: var(--font-size-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px;">-</strong></div>
+                    <div style="display: flex; justify-content: space-between; padding-top: var(--space-2); border-top: 1px solid var(--color-border-light);"><span style="color: var(--color-text-secondary); font-weight: 600; font-size: var(--font-size-sm);">Eco-Points:</span> <strong style="color: var(--color-primary); font-size: var(--font-size-sm);">🏆 <span id="success-pts">0</span></strong></div>
                 </div>
-                <div class="ss-row">
-                    <span class="ss-icon">♻️</span>
-                    <div class="ss-text">Category: <b id="success-category"></b></div>
-                </div>
-                <div class="ss-row">
-                    <span class="ss-icon">📅</span>
-                    <div class="ss-text">Scheduled For: <b id="success-datetime"></b></div>
-                </div>
-                <div class="ss-row">
-                    <span class="ss-icon">📍</span>
-                    <div class="ss-text" style="word-break: break-word;">Address: <b id="success-address"></b></div>
-                </div>
-            </div>
 
-            <div class="success-next-steps">
-                <div class="sns-title">What Happens Next?</div>
-                <div class="sns-flow">
-                    <div class="sns-step">
-                        <div class="sns-icon">&#128221;</div>
-                        <div class="sns-text">Request<br>Received</div>
-                    </div>
-                    <div class="sns-arrow">&#8594;</div>
-                    <div class="sns-step">
-                        <div class="sns-icon">&#128222;</div>
-                        <div class="sns-text">Team Call<br>(24 Hrs)</div>
-                    </div>
-                    <div class="sns-arrow">&#8594;</div>
-                    <div class="sns-step">
-                        <div class="sns-icon">&#128197;</div>
-                        <div class="sns-text">Pickup<br>Confirmed</div>
-                    </div>
-                    <div class="sns-arrow">&#8594;</div>
-                    <div class="sns-step">
-                        <div class="sns-icon">&#128666;</div>
-                        <div class="sns-text">Collection &<br>Recycling</div>
-                    </div>
+                <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <button type="button" class="btn btn-primary success-track-btn" onclick="window.location.href='track.html'" style="width: 100%;">Track My Pickups</button>
+                    <button type="button" class="btn btn-secondary" id="success-reset-btn" style="width: 100%;">Schedule Another</button>
                 </div>
             </div>
-            <a href="track.html" class="btn-primary success-track-btn" style="text-decoration:none; padding:15px; margin-bottom:12px; font-weight: 600;">View My Pickups</a>
-            <button id="success-reset-btn" class="btn-secondary" style="width: 100%; border:none; background:transparent; color:var(--text-muted); padding:12px; font-weight: 600; transition: color 0.2s; cursor: pointer;">Schedule Another Pickup</button>
         </div>
     </div>
 
-    <script src="auth.js?v=4"></script>
-    <script>injectNavbar('schedule');</script>
-    <script src="app.js?v=4"></script>
+    <!-- Scripts -->
+    <script src="app.js?v=22"></script>
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+        let promoBonus = 0;
+        let appliedPromo = null;
+
+        /* ── Points lookup mirrors backend ── */
+        const PTS     = { 'Mobile': 200, 'Laptop': 500, 'Accessories': 50, 'Large Appliances': 1000, 'Special': 600 };
+        const SUB_PTS = { 'Refrigerator': 1200, 'AC': 1100, 'Washing Machine': 1050, 'Microwave': 800, 'TV': 900, 'Dishwasher': 950, 'General': 1000 };
+        const CAT_ICONS = { 'Mobile': '📱', 'Laptop': '💻', 'Accessories': '🎧', 'Large Appliances': '📺', 'Special': '⚡' };
+
+        function getBasePts(category, sub) {
+            if (category === 'Large Appliances') return SUB_PTS[sub] || 1000;
+            return PTS[category] || 200;
+        }
+
+        /* ── Cart state ── */
+        let cart = [];   // [{category, sub_category, quantity, pts_each}]
+
+        window.__cartItems = cart; // app.js reads this
+
+        function selectCategory(element, category) {
+            document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+
+            /* Update hidden input for backward-compat */
+            const categoryInput = document.getElementById('category');
+            if (categoryInput) categoryInput.value = category;
+
+            /* Show inline add-row */
+            const row = document.getElementById('add-item-row');
+            const label = document.getElementById('add-item-label');
+            const subGroup = document.getElementById('subcategory-group');
+            const qtyInput = document.getElementById('quantity');
+
+            if (row) row.style.display = 'flex';
+            if (label) label.textContent = category;
+            if (subGroup) {
+                category === 'Large Appliances' ? subGroup.classList.remove('hidden') : subGroup.classList.add('hidden');
+            }
+            if (qtyInput) qtyInput.value = 1;
+            updateAddPreview();
+        }
+
+        function updateAddPreview() {
+            const category = document.getElementById('category')?.value || 'Mobile';
+            const sub = document.getElementById('subcategory')?.value || 'General';
+            const qty = parseInt(document.getElementById('quantity')?.value) || 1;
+            const ptsEach = getBasePts(category, sub);
+            const el = document.getElementById('add-pts-preview');
+            if (el) el.textContent = (ptsEach * qty).toLocaleString() + ' pts';
+        }
+
+        /* Keep backward-compat with app.js that calls updateRewardPreview */
+        function updateRewardPreview() { updateAddPreview(); }
+
+        function changeQty(delta) {
+            const input = document.getElementById('quantity');
+            if (!input) return;
+            const val = Math.max(1, (parseInt(input.value) || 1) + delta);
+            input.value = val;
+            updateAddPreview();
+        }
+
+        function addToCart() {
+            const category = document.getElementById('category')?.value;
+            if (!category) return;
+            const sub = category === 'Large Appliances' ? (document.getElementById('subcategory')?.value || 'General') : null;
+            const qty = Math.max(1, parseInt(document.getElementById('quantity')?.value) || 1);
+            const ptsEach = getBasePts(category, sub);
+
+            cart.push({ category, sub_category: sub, quantity: qty, pts_each: ptsEach });
+            window.__cartItems = cart;
+            renderCart();
+        }
+
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            window.__cartItems = cart;
+            renderCart();
+        }
+
+        function renderCart() {
+            const itemsEl = document.getElementById('cart-items');
+            const emptyEl = document.getElementById('cart-empty');
+            const totalEl = document.getElementById('cart-total');
+            const totalPtsEl = document.getElementById('cart-total-pts');
+
+            if (!itemsEl) return;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '';
+                if (emptyEl) emptyEl.style.display = '';
+                if (totalEl) totalEl.style.display = 'none';
+                return;
+            }
+
+            if (emptyEl) emptyEl.style.display = 'none';
+
+            const total = cart.reduce((s, it) => s + it.pts_each * it.quantity, 0) + promoBonus;
+            if (totalPtsEl) totalPtsEl.textContent = total.toLocaleString() + ' pts';
+            if (totalEl) totalEl.style.display = 'flex';
+
+            itemsEl.innerHTML = cart.map((it, i) => {
+                const icon = CAT_ICONS[it.category] || '♻️';
+                const name = it.sub_category && it.sub_category !== 'General' ? `${it.category} — ${it.sub_category}` : it.category;
+                const pts  = (it.pts_each * it.quantity).toLocaleString();
+                return `
+                    <div class="cart-item">
+                        <span class="cart-item-icon">${icon}</span>
+                        <span class="cart-item-name">${navEsc(name)}</span>
+                        <span class="cart-item-qty">× ${it.quantity}</span>
+                        <span class="cart-item-pts">+${pts} pts</span>
+                        <button type="button" class="cart-item-del" onclick="removeFromCart(${i})" title="Remove">✕</button>
+                    </div>`;
+            }).join('');
+        }
+
+        async function applyPromoCode() {
+            const codeInput = document.getElementById('promo-code');
+            const msg = document.getElementById('promo-message');
+            if (!codeInput || !msg) return;
+
+            const code = codeInput.value.trim().toUpperCase();
+            if (!code) {
+                promoBonus = 0;
+                appliedPromo = null;
+                msg.textContent = '';
+                updateRewardPreview();
+                return;
+            }
+
+            msg.textContent = 'Validating…';
+            msg.style.color = 'var(--color-text-secondary)';
+
+            try {
+                const user = getUser();
+                const userId = user ? user.id : 0;
+                const res = await fetch(`${API_BASE}/api/promo-codes/validate?code=${encodeURIComponent(code)}&user_id=${userId}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': user && user.token ? `Bearer ${user.token}` : '' }
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.is_valid) {
+                        if (data.discount_points) {
+                            promoBonus = data.discount_points;
+                            msg.textContent = `✓ Code applied! +${promoBonus} bonus points.`;
+                        } else if (data.discount_percent) {
+                            promoBonus = 0;
+                            msg.textContent = `✓ Code applied! ${data.discount_percent}% discount at checkout.`;
+                        } else if (data.discount_rupees) {
+                            promoBonus = 0;
+                            msg.textContent = `✓ Code applied! ₹${data.discount_rupees} off at checkout.`;
+                        } else {
+                            promoBonus = 0;
+                            msg.textContent = `✓ ${data.message || 'Code applied!'}`;
+                        }
+                        appliedPromo = code;
+                        msg.style.color = 'var(--color-success, #16a34a)';
+                    } else {
+                        promoBonus = 0;
+                        appliedPromo = null;
+                        msg.textContent = data.message || 'Invalid or expired code.';
+                        msg.style.color = 'var(--color-error, #dc2626)';
+                    }
+                } else {
+                    // Fallback: check against known codes
+                    const KNOWN = { 'WELCOME50': 50, 'CHAKRA50': 50, 'EARTH50': 50 };
+                    if (KNOWN[code]) {
+                        promoBonus = KNOWN[code];
+                        appliedPromo = code;
+                        msg.textContent = `✓ Code applied! +${promoBonus} bonus points.`;
+                        msg.style.color = 'var(--color-success, #16a34a)';
+                    } else {
+                        promoBonus = 0;
+                        appliedPromo = null;
+                        msg.textContent = 'Invalid or expired promo code.';
+                        msg.style.color = 'var(--color-error, #dc2626)';
+                    }
+                }
+            } catch (e) {
+                promoBonus = 0;
+                appliedPromo = null;
+                msg.textContent = 'Could not validate code. Try again.';
+                msg.style.color = 'var(--color-error, #dc2626)';
+            }
+            updateRewardPreview();
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            const stepEl = document.getElementById(`step-${step}`);
+            if (stepEl) stepEl.classList.add('active');
+
+            // Update progress bar
+            document.querySelectorAll('.progress-step').forEach((s, i) => {
+                s.classList.remove('active', 'completed');
+                if (i + 1 < step) s.classList.add('completed');
+                else if (i + 1 === step) s.classList.add('active');
+            });
+
+            // Update buttons
+            const backBtn = document.getElementById('back-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (backBtn) backBtn.style.display = step > 1 ? 'block' : 'none';
+            if (nextBtn) nextBtn.style.display = step < totalSteps ? 'block' : 'none';
+            if (submitBtn) submitBtn.style.display = step === totalSteps ? 'block' : 'none';
+
+            currentStep = step;
+        }
+
+        function nextStep() {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) showStep(currentStep + 1);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) showStep(currentStep - 1);
+        }
+
+        function validateStep(step) {
+            if (step === 1) {
+                if (cart.length === 0) {
+                    showToast('Add at least one item to your pickup first.', 'error');
+                    return false;
+                }
+                return true;
+            } else if (step === 2) {
+                const flat = document.getElementById('addr-flat');
+                const area = document.getElementById('addr-area');
+                const city = document.getElementById('addr-city');
+                const pincode = document.getElementById('addr-pincode');
+
+                if (!flat || !flat.value.trim()) {
+                    showToast('Please enter flat number', 'error'); return false;
+                }
+                if (!area || !area.value.trim()) {
+                    showToast('Please enter area', 'error'); return false;
+                }
+                if (!city || !city.value.trim()) {
+                    showToast('Please enter city', 'error'); return false;
+                }
+                if (!pincode || !pincode.value.trim()) {
+                    showToast('Please enter pincode', 'error'); return false;
+                }
+                return true;
+            }
+            return true;
+        }
+
+        // Initialize on DOMContentLoaded
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initialize navbar dynamically
+            injectNavbar('schedule');
+
+            // Set minimum date
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateInput = document.getElementById('preferred-date');
+            if (dateInput) {
+                dateInput.min = tomorrow.toISOString().split('T')[0];
+                dateInput.value = tomorrow.toISOString().split('T')[0];
+            }
+
+            // Initialize reward preview
+            updateRewardPreview();
+
+            // Set initial selected category card
+            const initialCard = document.querySelector('.category-card');
+            if (initialCard) {
+                selectCategory(initialCard, 'Mobile');
+            }
+        });
+    </script>
 </body>
-
 </html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chakra | Collection Point Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20">
+    <script src="core.js?v=31"></script>
+    <style>
+        body { background: var(--color-bg-secondary); }
+        .cp-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--gutter-md);
+        }
+        .cp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+            background: var(--color-bg-primary);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-light);
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+            gap: var(--space-6);
+        }
+        .cp-info h1 {
+            font-size: var(--font-size-2xl);
+            margin: 0 0 var(--space-2) 0;
+            color: var(--color-text-primary);
+        }
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-1) var(--space-3);
+            background: var(--color-primary-lighter);
+            color: var(--color-primary-dark);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+        .inventory-table-wrap {
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-light);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .inventory-table th {
+            background: var(--color-bg-secondary);
+            padding: var(--space-4);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            border-bottom: 2px solid var(--color-border-light);
+            white-space: nowrap;
+        }
+        .inventory-table td {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--color-border-light);
+            vertical-align: middle;
+            color: var(--color-text-primary);
+        }
+        .inventory-table tr:hover {
+            background: var(--color-bg-hover);
+        }
+        .status-badge {
+            display: inline-flex;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-completed { background: #dcfce7; color: #166534; }
+        .status-processing { background: #fef3c7; color: #92400e; }
+        .status-recycled { background: var(--color-primary-lighter); color: var(--color-primary-dark); }
+        .action-select {
+            padding: var(--space-2);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            background: white;
+            font-family: inherit;
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const user = getUser();
+        if (!user || (user.role !== 'collection_point' && user.role !== 'admin' && user.role !== 'COLLECTION_POINT')) {
+            location.replace('login.html?returnTo=collection-point.html');
+        }
+        const ADMIN_TOKEN = 'ECO-ADMIN-2024';
+    </script>
+    <div id="navbar-mount"></div>
+    <script>
+        const nav = document.createElement('nav');
+        nav.className = 'eco-navbar eco-navbar-admin';
+        nav.innerHTML = `
+            <a href="index.html" class="nav-brand"><img src="chakra.svg" alt="Chakra" style="height:34px;border-radius:6px;display:block;"></a>
+            <div class="nav-links"><span class="admin-nav-badge">🏭 Facility Portal</span></div>
+            <div class="nav-right">
+                <span style="font-weight:600; color: var(--color-text-secondary);">${navEsc(user.full_name || 'Facility')}</span>
+                <button class="nav-btn nav-logout" onclick="clearUser()">Logout</button>
+            </div>
+        `;
+        document.getElementById('navbar-mount').appendChild(nav);
+        document.body.style.paddingTop = '76px';
+    </script>
+
+    <div class="cp-container">
+        <div class="cp-header animate-slideUp">
+            <div class="cp-info">
+                <div class="role-badge">🏭 Collection Point</div>
+                <h1>Facility Inventory Management</h1>
+                <p style="color: var(--color-text-secondary); margin: 0;">Receive items from drivers and process them for recycling.</p>
+            </div>
+            <div style="display:flex; gap:12px;">
+                <button class="btn btn-outline" onclick="loadInventory()">🔄 Refresh List</button>
+            </div>
+        </div>
+
+        <div class="inventory-table-wrap">
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Job ID</th>
+                        <th>Category</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                        <th>Customer / Source</th>
+                        <th>Date Dropped</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-tbody">
+                    <tr><td colspan="7" style="text-align:center; padding: 32px;"><div class="animate-spin" style="font-size:24px;">🔄</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadInventory() {
+            try {
+                const res = await fetchJSON('/admin/requests', {
+                    headers: { 'X-Admin-Token': ADMIN_TOKEN }
+                });
+                
+                // Show items at or past the facility stage
+                const inventory = res.filter(r => ['At Facility', 'Completed', 'Processing', 'Recycled'].includes(r.status));
+                
+                const tbody = document.getElementById('inventory-tbody');
+                if (inventory.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 48px; color: var(--color-text-secondary);">📭 No inventory items at facility.</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = inventory.map(item => {
+                    const statusMap = { 'At Facility': ['status-at-facility', 'Arrived at Facility'], 'Completed': ['status-completed', 'Waiting to Process'], 'Processing': ['status-processing', 'Processing'], 'Recycled': ['status-recycled', 'Recycled ♻️'] };
+                    const [statusClass, statusLabel] = statusMap[item.status] || ['', item.status];
+                    
+                    const dateObj = item.submitted_at ? new Date(item.submitted_at) : new Date();
+                    const dateStr = dateObj.toLocaleDateString('en-IN');
+                    
+                    let actions = '';
+                    if (item.status === 'Recycled') {
+                        actions = `<button class="btn btn-sm btn-outline" onclick="generateCert(${item.id})">📄 Certificate</button>`;
+                    } else {
+                        actions = `
+                            <select class="action-select" onchange="updateStatus(${item.id}, this.value)">
+                                <option value="">Update Status…</option>
+                                ${item.status === 'At Facility' ? '<option value="Processing">Start Processing</option>' : ''}
+                                ${['At Facility','Processing'].includes(item.status) ? '<option value="Recycled">Mark Recycled ♻️</option>' : ''}
+                            </select>
+                        `;
+                    }
+
+                    return `
+                        <tr>
+                            <td style="font-weight:600; color:var(--color-text-secondary);">#${item.id}</td>
+                            <td style="font-weight:500;">${navEsc(item.category)}</td>
+                            <td>${item.estimated_quantity}</td>
+                            <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
+                            <td>
+                                <div>${navEsc(item.full_name)}</div>
+                                <div style="font-size:12px; color:var(--color-text-secondary);">${navEsc(item.phone_number)}</div>
+                            </td>
+                            <td>${dateStr}</td>
+                            <td>${actions}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('inventory-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 24px; color:red;">Failed to load inventory.</td></tr>';
+            }
+        }
+
+        window.updateStatus = async function(reqId, newStatus) {
+            if (!newStatus) return;
+            if (!await showUIConfirm('Update Job', `Mark Job #${reqId} as ${newStatus}?`)) {
+                loadInventory();
+                return;
+            }
+            try {
+                await fetchJSON(`/api/requests/${reqId}/status`, {
+                    method: 'PATCH',
+                    headers: { 'X-Admin-Token': ADMIN_TOKEN },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                showToast(`Job #${reqId} marked as ${newStatus}`, 'success');
+                if (newStatus === 'Recycled') {
+                    // Generate certificate implicitly in background
+                    fetchJSON(`/api/requests/${reqId}/certificate`, { headers: { 'X-Admin-Token': ADMIN_TOKEN } });
+                }
+                loadInventory();
+            } catch (err) {
+                console.error(err);
+                loadInventory();
+            }
+        };
+
+        window.generateCert = async function(reqId) {
+            try {
+                const cert = await fetchJSON(`/api/requests/${reqId}/certificate`, { headers: { 'X-Admin-Token': ADMIN_TOKEN } });
+                if (cert.certificate_url) {
+                    window.open(cert.certificate_url, '_blank');
+                } else {
+                    showToast('Certificate not available yet.', 'error');
+                }
+            } catch(e) {
+                showToast('Failed to load certificate', 'error');
+            }
+        };
+
+        loadInventory();
+    </script>
+</body>
+</html>

@@ -93,15 +93,16 @@ let allRequests     = [];      // full unfiltered list from last successful fetc
 let currentUserName = '';      // user's name
 
 // ─── DOM references ───────────────────────────────────────────────────────────
-const resultsSection = document.getElementById('results-section');
-const filterTabs     = document.getElementById('filter-tabs');
-
 const stateLoading    = document.getElementById('state-loading');
 const stateFirstTime  = document.getElementById('state-first-time');
 const stateEmpty      = document.getElementById('state-empty');
 const stateError      = document.getElementById('state-error');
 const stateResults    = document.getElementById('state-results');
 const errorDetail     = document.getElementById('error-detail');
+
+// ─── Filter dropdown refs (must be module-level so applyFilter/updateFilterCounts can use them) ───
+const filterDropdown  = document.getElementById('filter-dropdown');
+const filterLabel     = document.getElementById('filter-label');
 
 const statTotal      = document.getElementById('stat-total');
 const statActive     = document.getElementById('stat-active');
@@ -119,6 +120,10 @@ const certPaper      = document.getElementById('cert-paper');
 
 // ─── Auth auto-load ───────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+    if (typeof injectNavbar === 'function') {
+        injectNavbar('track');
+    }
+
     const user = typeof getUser === 'function' ? getUser() : null;
     if (!user || !user.phone_number) {
         window.location.href = 'index.html#login';
@@ -126,63 +131,127 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     currentUserName = user.full_name || user.phone_number;
-    document.getElementById('hero-subtitle').textContent = `Loading your pickups…`;
+    const subtitleEl = document.getElementById('hero-subtitle');
+    if (subtitleEl) subtitleEl.textContent = `Loading your pickups…`;
     fetchByPhone(user.phone_number, true);
 });
 
 // ─── Event listeners ──────────────────────────────────────────────────────────
 
+// Wrap all event listeners in DOMContentLoaded to ensure DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    // Filter dropdown toggle
+    const filterToggleBtn = document.getElementById('filter-toggle-btn');
 
-filterTabs.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
-});
+    if (filterToggleBtn && filterDropdown) {
+        filterToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            filterDropdown.classList.toggle('hidden');
+            filterToggleBtn.classList.toggle('active');
+        });
 
-document.getElementById('retry-btn').addEventListener('click', () => window.location.reload());
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!filterToggleBtn.contains(e.target) && !filterDropdown.contains(e.target)) {
+                filterDropdown.classList.add('hidden');
+                filterToggleBtn.classList.remove('active');
+            }
+        });
 
-document.getElementById('cert-close-btn').addEventListener('click', closeCertificate);
-document.getElementById('cert-download-btn').addEventListener('click', downloadCertificate);
-document.getElementById('cert-share-btn').addEventListener('click', shareCertificate);
+        // Filter option clicks
+        filterDropdown.querySelectorAll('.filter-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const filterValue = btn.dataset.filter;
 
-document.getElementById('results-section').addEventListener('click', e => {
-    const certBtn   = e.target.closest('.cert-open-btn');
-    const dlBtn     = e.target.closest('.cert-card-download-btn');
-    const shareBtn  = e.target.closest('.cert-share-btn');
-    const cancelBtn = e.target.closest('.cancel-req-btn');
-    const editBtn   = e.target.closest('.edit-req-btn');
-    const reschedBtn = e.target.closest('.reschedule-req-btn');
-    const reschedActiveBtn = e.target.closest('.reschedule-active-req-btn');
-    const rebookBtn  = e.target.closest('.rebook-req-btn');
+        // Update active state
+        filterDropdown.querySelectorAll('.filter-option').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
-    if (certBtn) {
-        const req = allRequests.find(r => r.id === parseInt(certBtn.dataset.reqId));
-        if (req) openCertificate(req);
-    } else if (dlBtn) {
-        const req = allRequests.find(r => r.id === parseInt(dlBtn.dataset.reqId));
-        if (req) {
-            openCertificate(req);
-            setTimeout(downloadCertificate, 150); // allow DOM to update
-        }
-    } else if (shareBtn) {
-        const req = allRequests.find(r => r.id === parseInt(shareBtn.dataset.reqId));
-        if (req) {
-            openCertificate(req);
-            setTimeout(shareCertificate, 150); // allow DOM to update
-        }
-    } else if (cancelBtn) {
-        openCancelModal(parseInt(cancelBtn.dataset.reqId));
-    } else if (editBtn) {
-        window.location.href = 'schedule.html?edit=' + editBtn.dataset.reqId;
-    } else if (reschedActiveBtn) {
-        openRescheduleModal(parseInt(reschedActiveBtn.dataset.reqId));
-    } else if (reschedBtn) {
-        window.location.href = 'schedule.html?reschedule=' + reschedBtn.dataset.reqId;
-    } else if (rebookBtn) {
-        window.location.href = 'schedule.html?rebook=' + rebookBtn.dataset.reqId;
+        // Update label
+        const labelMap = {
+            'All': 'All Requests',
+            'Pending': '📬 Received',
+            'Accepted': '✅ Confirmed',
+            'Pickup Scheduled': '📅 Scheduled',
+            'Completed': '♻️ Recycled',
+            'Cancelled': '✕ Cancelled'
+        };
+        filterLabel.textContent = labelMap[filterValue] || 'All Requests';
+
+        // Close dropdown
+        filterDropdown.classList.add('hidden');
+        filterToggleBtn.classList.remove('active');
+
+            // Apply filter
+            applyFilter(filterValue);
+        });
+        }); // closes forEach
     }
 });
 
-certOverlay.addEventListener('click', e => {
-    if (e.target === certOverlay) closeCertificate();
+document.addEventListener('DOMContentLoaded', () => {
+    const retryBtn = document.getElementById('retry-btn');
+    if (retryBtn) retryBtn.addEventListener('click', () => window.location.reload());
+
+    const certCloseBtn = document.getElementById('cert-close-btn');
+    const certDownloadBtn = document.getElementById('cert-download-btn');
+    const certShareBtn = document.getElementById('cert-share-btn');
+
+    if (certCloseBtn) certCloseBtn.addEventListener('click', closeCertificate);
+    if (certDownloadBtn) certDownloadBtn.addEventListener('click', downloadCertificate);
+    if (certShareBtn) certShareBtn.addEventListener('click', shareCertificate);
+
+    const resultsEl = document.getElementById('state-results');
+    if (resultsEl) {
+        resultsEl.addEventListener('click', e => {
+            const card = e.target.closest('.request-card');
+            if (card && card.dataset.reqId) {
+                selectRequest(parseInt(card.dataset.reqId));
+            }
+
+            const certBtn   = e.target.closest('.cert-open-btn');
+            const dlBtn     = e.target.closest('.cert-card-download-btn');
+            const shareBtn  = e.target.closest('.cert-share-btn');
+            const cancelBtn = e.target.closest('.cancel-req-btn');
+            const editBtn   = e.target.closest('.edit-req-btn');
+            const reschedBtn = e.target.closest('.reschedule-req-btn');
+            const reschedActiveBtn = e.target.closest('.reschedule-active-req-btn');
+            const rebookBtn  = e.target.closest('.rebook-req-btn');
+
+            if (certBtn) {
+                const req = allRequests.find(r => r.id === parseInt(certBtn.dataset.reqId));
+                if (req) openCertificate(req);
+            } else if (dlBtn) {
+                const req = allRequests.find(r => r.id === parseInt(dlBtn.dataset.reqId));
+                if (req) {
+                    openCertificate(req);
+                    setTimeout(downloadCertificate, 150); // allow DOM to update
+                }
+            } else if (shareBtn) {
+                const req = allRequests.find(r => r.id === parseInt(shareBtn.dataset.reqId));
+                if (req) {
+                    openCertificate(req);
+                    setTimeout(shareCertificate, 150); // allow DOM to update
+                }
+            } else if (cancelBtn) {
+                openCancelModal(parseInt(cancelBtn.dataset.reqId));
+            } else if (editBtn) {
+                window.location.href = 'schedule.html?edit=' + editBtn.dataset.reqId;
+            } else if (reschedActiveBtn) {
+                openRescheduleModal(parseInt(reschedActiveBtn.dataset.reqId));
+            } else if (reschedBtn) {
+                window.location.href = 'schedule.html?reschedule=' + reschedBtn.dataset.reqId;
+            } else if (rebookBtn) {
+                window.location.href = 'schedule.html?rebook=' + rebookBtn.dataset.reqId;
+            }
+        });
+    }
+
+    if (certOverlay) {
+        certOverlay.addEventListener('click', e => {
+            if (e.target === certOverlay) closeCertificate();
+        });
+    }
 });
 
 // ─── Cancel modal ─────────────────────────────────────────────────────────────
@@ -277,9 +346,9 @@ async function fetchByPhone(phone, isAutoLoad = false) {
     startLoading();
     const coldStart = showColdStartHint();
     
-    // Set a 2 second timeout to prevent UI from freezing or getting stuck
+    // Set a 15 second timeout — generous enough for a cold-start Render backend
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
         const response = await fetch(
@@ -316,7 +385,7 @@ async function fetchByPhone(phone, isAutoLoad = false) {
 
         updateFilterCounts(allRequests);
         resetActiveFilter();
-        filterTabs.classList.remove('hidden');
+        // filterTabs no longer exists (replaced with filter-dropdown)
         renderResults(allRequests, totalPoints);
         showState('results');
 
@@ -325,11 +394,12 @@ async function fetchByPhone(phone, isAutoLoad = false) {
         clearColdStartHint(coldStart);
         
         // Handle timeout specifically
+        let displayErr = err;
         if (err.name === 'AbortError') {
-            err = new Error('The server is taking too long to respond. Please try again later.');
+            displayErr = new Error('The server is taking too long to respond. Please try again later.');
         }
         
-        showFetchError(err);
+        showFetchError(displayErr);
     }
 }
 
@@ -338,7 +408,8 @@ async function fetchByPhone(phone, isAutoLoad = false) {
 // ─── Filter ───────────────────────────────────────────────────────────────────
 
 function applyFilter(filter) {
-    filterTabs.querySelectorAll('.filter-btn').forEach(b =>
+    // Update filter options active state
+    filterDropdown.querySelectorAll('.filter-option').forEach(b =>
         b.classList.toggle('active', b.dataset.filter === filter)
     );
 
@@ -377,6 +448,18 @@ function applyFilter(filter) {
     } else {
         pastContainer.classList.add('hidden');
     }
+
+    // Auto-select first request in the filtered list
+    if (activeFiltered.length > 0) {
+        selectRequest(activeFiltered[0].id);
+    } else if (pastFiltered.length > 0) {
+        selectRequest(pastFiltered[0].id);
+    } else {
+        const defaultState = document.getElementById('tracker-default-state');
+        const activeState = document.getElementById('tracker-active-state');
+        if (defaultState) defaultState.classList.remove('hidden');
+        if (activeState) activeState.classList.add('hidden');
+    }
 }
 
 function updateFilterCounts(requests) {
@@ -390,17 +473,20 @@ function updateFilterCounts(requests) {
     };
     requests.forEach(r => { if (r.status in counts) counts[r.status]++; });
 
-    filterTabs.querySelectorAll('.filter-btn').forEach(btn => {
+    // Update filter option counts
+    filterDropdown.querySelectorAll('.filter-option').forEach(btn => {
         const f     = btn.dataset.filter;
         const label = FILTER_TAB_LABELS[f] || f;
-        if (f in counts) btn.textContent = `${label}  ${counts[f]}`;
+        const count = f in counts ? counts[f] : 0;
+        btn.textContent = `${f === 'All' ? '✓ All Requests' : (f === 'Pending' ? '📬 Received' : f === 'Accepted' ? '✅ Confirmed' : f === 'Pickup Scheduled' ? '📅 Scheduled' : f === 'Completed' ? '♻️ Recycled' : f === 'Cancelled' ? '✕ Cancelled' : label)}`;
     });
 }
 
 function resetActiveFilter() {
-    filterTabs.querySelectorAll('.filter-btn').forEach(b =>
+    filterDropdown.querySelectorAll('.filter-option').forEach(b =>
         b.classList.toggle('active', b.dataset.filter === 'All')
     );
+    filterLabel.textContent = 'All Requests';
 }
 
 // ─── Render helpers ───────────────────────────────────────────────────────────
@@ -417,7 +503,12 @@ function renderResults(requests, totalPoints) {
     );
     
     if (statActive) statActive.textContent = activeRequests.length;
-    statPoints.textContent = totalPoints.toLocaleString();
+    
+    const storedUser = JSON.parse(localStorage.getItem('eco_user')) || {};
+    const realPoints = storedUser.total_points || 0;
+    const pendingPoints = activeRequests.reduce((sum, r) => sum + (r.estimated_points || 0), 0);
+    
+    statPoints.innerHTML = `${realPoints.toLocaleString()} <span style="font-size: 0.75rem; color: var(--color-text-secondary); display: block; margin-top: 4px;">+${pendingPoints} pts pending</span>`;
 
     const activeList = document.getElementById('active-list');
     const pastContainer = document.getElementById('past-list-container');
@@ -436,11 +527,24 @@ function renderResults(requests, totalPoints) {
     } else {
         pastContainer.classList.add('hidden');
     }
+
+    // Auto-select first request
+    if (activeRequests.length > 0) {
+        selectRequest(activeRequests[0].id);
+    } else if (pastRequests.length > 0) {
+        selectRequest(pastRequests[0].id);
+    } else {
+        const defaultState = document.getElementById('tracker-default-state');
+        const activeState = document.getElementById('tracker-active-state');
+        if (defaultState) defaultState.classList.remove('hidden');
+        if (activeState) activeState.classList.add('hidden');
+    }
 }
 
 function buildCard(req, index) {
     const card = document.createElement('div');
     card.className = 'request-card';
+    card.dataset.reqId = req.id;
     card.style.animationDelay = `${index * 0.07}s`;
 
     const icon       = CATEGORY_ICONS[req.category] || '♻️';
@@ -452,8 +556,8 @@ function buildCard(req, index) {
     const { ptsText, ptsCls } = buildPointsDisplay(req);
 
     const booking  = getLocalBooking(req.id);
-    const prefDate = req.preferred_date || booking.preferred_date || null;
-    const timeSlot = req.time_slot      || booking.time_slot      || null;
+    const prefDate = req.preferred_date || booking?.preferred_date || null;
+    const timeSlot = req.time_slot      || booking?.time_slot      || null;
     const slotLine = (prefDate || timeSlot)
         ? `<div class="card-detail">
                <span class="detail-icon">&#128197;</span>
@@ -461,49 +565,10 @@ function buildCard(req, index) {
            </div>`
         : '';
 
-    const certBtn = req.status === 'Completed'
-        ? `<button class="cert-open-btn" data-req-id="${req.id}">&#127881; Certificate</button>`
-        : '';
-
-    let actionBtns = '';
-    if (req.status === 'Pending') {
-        actionBtns += `<button class="edit-req-btn" data-req-id="${req.id}" style="margin-right:8px;">Edit</button>`;
-        actionBtns += `<button class="cancel-req-btn" data-req-id="${req.id}" style="margin-right:8px;">Cancel</button>`;
-    }
-    
-    if (['Pending', 'Accepted', 'Pickup Scheduled'].includes(req.status) && !req.is_rescheduled) {
-        actionBtns += `<button class="reschedule-active-req-btn" data-req-id="${req.id}" style="border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--text-main); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">Reschedule</button>`;
-    }
-    
-    if (req.status === 'Cancelled') {
-        actionBtns += `<button class="rebook-req-btn" data-req-id="${req.id}" style="border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--text-main); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.85rem;">&#128260; Re-book</button>`;
-    }
-
-    const rescheduledBadge = req.is_rescheduled && req.status !== 'Cancelled' ? `<div style="display:inline-flex; align-items:center; margin-left: 8px; font-size: 0.75rem; padding: 2px 8px; background: rgba(16,185,129,0.1); color: var(--primary-color); border-radius: 12px; border: 1px solid rgba(16,185,129,0.2);">&#128260; Rescheduled</div>` : '';
+    const rescheduledBadge = req.is_rescheduled && req.status !== 'Cancelled' ? `<div style="display:inline-flex; align-items:center; margin-left: 8px; font-size: 0.75rem; padding: 2px 8px; background: rgba(16,185,129,0.1); color: var(--color-primary); border-radius: 12px; border: 1px solid rgba(16,185,129,0.2);">&#128260; Rescheduled</div>` : '';
 
     if (req.status === 'Completed') {
         card.classList.add('completed-celebration-card');
-        card.innerHTML = `
-            <div class="celebration-header">
-                <h3>&#127881; Your e-waste has been officially recycled!</h3>
-                <p>Thank you for disposing of your e-waste responsibly. Your contribution helps reduce landfill waste and protects our environment.</p>
-                <div class="celebration-impact-badge">+${escHtml(ptsText)} Earned</div>
-            </div>
-            
-                <div class="cert-focus-actions">
-                    <button class="cert-open-btn btn-primary" data-req-id="${req.id}">&#128065; View Certificate</button>
-                    <button class="cert-card-download-btn btn-secondary" data-req-id="${req.id}">&#11015;&#65039; Download PDF</button>
-                    <button class="rebook-req-btn btn-outline" data-req-id="${req.id}">&#128260; Re-book</button>
-                    <button class="cert-share-btn btn-outline" data-req-id="${req.id}">&#10150; Share Achievement</button>
-                </div>
-            </div>
-            
-            <div class="card-footer" style="border-top: 1px solid rgba(255,255,255,0.05);">
-                <span class="request-id">Request #${req.id}</span>
-                <span class="card-category"><span class="category-icon">${icon}</span> ${escHtml(req.category)} ${quantity}${recurringBadge}</span>
-            </div>
-        `;
-        return card;
     }
 
     card.innerHTML = `
@@ -525,16 +590,9 @@ function buildCard(req, index) {
 
         ${slotLine}
 
-        ${buildTimeline(req.status)}
-        ${buildStatusContext(req.status)}
-
-
-        <div class="card-footer">
+        <div class="card-footer" style="display:flex; justify-content:space-between; align-items:center;">
             <span class="request-id">Request #${req.id}</span>
-            <div style="display:flex;align-items:center;gap:8px">
-                <span class="pts-display ${ptsCls}">${ptsText}</span>
-                ${actionBtns}
-            </div>
+            <span class="pts-display ${ptsCls}">${ptsText}</span>
         </div>
     `;
 
@@ -670,7 +728,7 @@ async function shareCertificate() {
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
-                title: 'Eco-Collect Certificate',
+                title: 'Chakra Certificate',
                 text: 'I just recycled my e-waste and earned Eco-Points! 🌍♻️',
                 files: [file]
             });
@@ -738,8 +796,6 @@ async function downloadCertificate() {
 // ─── State helpers ─────────────────────────────────────────────────────────────
 
 function startLoading() {
-    resultsSection.classList.remove('hidden');
-    filterTabs.classList.add('hidden');
     renderSkeletons();
     showState('loading');
 }
@@ -883,4 +939,160 @@ if (rescheduleConfirmBtn) {
             rescheduleConfirmBtn.textContent  = 'Confirm';
         }
     });
+}
+
+function selectRequest(reqId) {
+    const req = allRequests.find(r => r.id === reqId);
+    if (!req) return;
+
+    // Highlight card in UI
+    document.querySelectorAll('.request-card').forEach(c => {
+        c.classList.toggle('selected', parseInt(c.dataset.reqId) === reqId);
+    });
+
+    // Show sidebar active state
+    const defaultState = document.getElementById('tracker-default-state');
+    const activeState = document.getElementById('tracker-active-state');
+    if (defaultState) defaultState.classList.add('hidden');
+    if (activeState) activeState.classList.remove('hidden');
+
+    // Update Category & Request ID
+    const catEl = document.getElementById('sidebar-category');
+    if (catEl) {
+        const icon = CATEGORY_ICONS[req.category] || '♻️';
+        const subCatStr = req.sub_category ? ` (${escHtml(req.sub_category)})` : '';
+        catEl.innerHTML = `${icon} ${escHtml(req.category)}${subCatStr}`;
+    }
+
+    const reqIdEl = document.getElementById('sidebar-req-id');
+    if (reqIdEl) reqIdEl.textContent = `Request #${req.id}`;
+
+    const badgeEl = document.getElementById('sidebar-status-badge');
+    if (badgeEl) {
+        badgeEl.className = `status-badge ${getBadgeClass(req.status)}`;
+        badgeEl.textContent = FRIENDLY_STATUS[req.status] || req.status;
+    }
+
+    // Timeline Rendering
+    const timelineEl = document.getElementById('sidebar-timeline');
+    if (timelineEl) {
+        if (req.status === 'Cancelled') {
+            timelineEl.innerHTML = `<div class="tl-cancelled">&#10005; Request Cancelled</div>`;
+        } else {
+            const pos = STATUS_POSITION[req.status] ?? 0;
+            let tlHtml = '<div class="sidebar-timeline">';
+            
+            // Detailed vertical milestone steps
+            const milestoneTitles = [
+                'Request Received',
+                'Request Confirmed',
+                'Pickup Scheduled',
+                'Recycled Successfully'
+            ];
+            const milestoneDescs = [
+                'We have logged your pickup request and it is awaiting review.',
+                'Our team has accepted your request and is scheduling a pickup agent.',
+                'A pickup agent is assigned and will arrive during your preferred slot.',
+                'Your devices have been safely recycled and points credited to your account.'
+            ];
+
+            STATUS_STEPS.forEach((step, i) => {
+                const isCompleted = i < pos;
+                const isCurrent = i === pos;
+                const cls = isCompleted ? 'completed' : (isCurrent ? 'current' : 'pending');
+                
+                tlHtml += `
+                    <div class="sidebar-timeline-step ${cls}">
+                        <div class="sidebar-timeline-dot"></div>
+                        <div class="sidebar-timeline-content">
+                            <div class="sidebar-timeline-title">${milestoneTitles[i]}</div>
+                            <div class="sidebar-timeline-desc">${milestoneDescs[i]}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            tlHtml += '</div>';
+            timelineEl.innerHTML = tlHtml + buildStatusContext(req.status);
+        }
+    }
+
+    // Meta Block Rendering
+    const metaEl = document.getElementById('sidebar-meta');
+    if (metaEl) {
+        const booking = getLocalBooking(req.id);
+        const prefDate = req.preferred_date || booking?.preferred_date || 'N/A';
+        const timeSlot = req.time_slot || booking?.time_slot || 'N/A';
+        const points = (req.estimated_points || 0).toLocaleString();
+        
+        // Format date nicely
+        let formattedDate = prefDate;
+        try {
+            if (prefDate !== 'N/A') {
+                const [y, m, d] = prefDate.split('-');
+                formattedDate = new Date(Number(y), Number(m) - 1, Number(d))
+                    .toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+            }
+        } catch (e) {}
+
+        metaEl.innerHTML = `
+            <div class="sidebar-meta-row">
+                <span class="sidebar-meta-label">Quantity</span>
+                <span class="sidebar-meta-value">${req.estimated_quantity || 1} units</span>
+            </div>
+            <div class="sidebar-meta-row">
+                <span class="sidebar-meta-label">Schedule Slot</span>
+                <span class="sidebar-meta-value">${escHtml(formattedDate)} &bull; ${escHtml(timeSlot)}</span>
+            </div>
+            <div class="sidebar-meta-row">
+                <span class="sidebar-meta-label">Address</span>
+                <span class="sidebar-meta-value">${escHtml(req.address)}</span>
+            </div>
+            <div class="sidebar-meta-row">
+                <span class="sidebar-meta-label">Eco-Points</span>
+                <span class="sidebar-meta-value" style="color: var(--color-primary); font-weight: 700;">🏆 ${points} pts</span>
+            </div>
+        `;
+    }
+
+    // Actions Block Rendering
+    const actionsEl = document.getElementById('sidebar-actions');
+    if (actionsEl) {
+        let actionButtonsHtml = '';
+        
+        if (req.status === 'Completed') {
+            actionButtonsHtml += `
+                <button class="cert-open-btn btn btn-primary btn-full" data-req-id="${req.id}">📜 View Certificate</button>
+                <button class="cert-card-download-btn btn btn-secondary btn-full" data-req-id="${req.id}">⬇️ Download PDF</button>
+                <button class="rebook-req-btn btn btn-outline btn-full" data-req-id="${req.id}">📋 Re-book Pickup</button>
+            `;
+        } else if (req.status === 'Cancelled') {
+            actionButtonsHtml += `
+                <button class="rebook-req-btn btn btn-primary btn-full" data-req-id="${req.id}">📋 Re-book Pickup</button>
+            `;
+        } else {
+            // Active
+            if (req.status === 'Pending') {
+                actionButtonsHtml += `
+                    <button class="edit-req-btn btn btn-primary btn-full" data-req-id="${req.id}">✏️ Edit Details</button>
+                    <button class="cancel-req-btn btn btn-destructive btn-full" data-req-id="${req.id}">✕ Cancel Request</button>
+                `;
+            }
+            if (!req.is_rescheduled) {
+                actionButtonsHtml += `
+                    <button class="reschedule-active-req-btn btn btn-secondary btn-full" data-req-id="${req.id}">📅 Reschedule Slot</button>
+                `;
+            }
+        }
+        
+        actionsEl.innerHTML = actionButtonsHtml;
+    }
+
+    // Scroll to the journey tracker on mobile
+    if (window.innerWidth <= 1024) {
+        const trackerCard = document.getElementById('journey-tracker-card');
+        if (trackerCard) {
+            trackerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
 }

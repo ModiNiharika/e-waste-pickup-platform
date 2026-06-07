@@ -1,109 +1,450 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eco-Collect | Login</title>
+    <title>Chakra | Sign In</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        .login-step-intro   { margin-bottom: 22px; }
-        .login-step-title   { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
-        .login-step-sub     { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
-        .login-step-sub strong { color: var(--primary-color); }
+        body {
+            background: #0B111E;
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+            margin: 0;
+        }
 
-        .login-back-btn {
-            display: block;
+        .login-page {
+            display: flex;
             width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Left hero panel */
+        .login-hero {
+            flex: 1;
+            background: linear-gradient(160deg, #0B111E 0%, #0d1f38 60%, #091729 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,135,0.06) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+        }
+
+        .login-hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,242,254,0.06) 0%, transparent 70%);
+            bottom: -80px;
+            right: -80px;
+        }
+
+        .hero-logo {
+            width: 260px;
+            height: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tagline {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-features {
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 300px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .hero-feature-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Right form panel */
+        .login-form-panel {
+            width: 440px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 40px;
+            box-shadow: -20px 0 60px rgba(0,0,0,0.25);
+        }
+
+        .form-logo-sm {
+            display: none;
+            width: 140px;
+            height: auto;
+            margin-bottom: 24px;
+            border-radius: 10px;
+        }
+
+        .form-inner {
+            width: 100%;
+        }
+
+        .form-heading {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin: 0 0 6px 0;
+        }
+
+        .form-subheading {
+            font-size: 0.88rem;
+            color: var(--color-text-secondary);
+            margin: 0 0 28px 0;
+            line-height: 1.5;
+        }
+
+        .role-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .role-chip {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--color-border-light);
+            color: var(--color-text-secondary);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--color-border-default);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--color-text-primary);
+            background: var(--color-bg-secondary);
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            margin-bottom: 16px;
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px var(--color-primary-lighter);
+        }
+
+        .field-input::placeholder { color: var(--color-text-tertiary); }
+
+        .field-group { margin-bottom: 4px; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 4px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: var(--color-primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(34,197,94,0.3);
+        }
+
+        .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        .error-msg {
+            color: var(--color-error);
+            font-size: 0.84rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .error-msg.show { display: block; }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: var(--color-text-tertiary);
+            font-size: 0.8rem;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--color-border-light);
+        }
+
+        .admin-toggle-btn {
+            width: 100%;
+            padding: 11px;
+            background: none;
+            border: 1.5px solid var(--color-border-default);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .admin-toggle-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: var(--color-primary-lighter);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: var(--color-text-tertiary);
+            font-size: 0.84rem;
+            font-weight: 500;
+            margin-top: 14px;
+            cursor: pointer;
             background: none;
             border: none;
-            color: var(--text-muted);
             font-family: 'Outfit', sans-serif;
-            font-size: 0.84rem;
-            cursor: pointer;
-            margin-top: 14px;
-            text-align: center;
+            width: 100%;
             padding: 6px;
             transition: color 0.2s ease;
         }
-@media (hover: hover) {
-@media (hover: hover) {
-                .login-back-btn:hover { color: var(--text-main); }
-}
-}
+
+        .back-link:hover { color: var(--color-primary); }
+
+        .privacy-note {
+            font-size: 0.78rem;
+            color: var(--color-text-tertiary);
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Mobile: stack vertically */
+        @media (max-width: 768px) {
+            .login-page { flex-direction: column; }
+            .login-hero { display: none; }
+            .login-form-panel { width: 100%; box-shadow: none; padding: 40px 24px; background: var(--color-bg-secondary); }
+            .form-logo-sm { display: block; }
+        }
+
+        @media (max-width: 480px) {
+            .login-form-panel { padding: 32px 20px; }
+        }
     </style>
 </head>
-
 <body>
-    <div class="login-wrap">
+    <div class="login-page">
 
-        <!-- Brand -->
-        <div class="login-logo">
-            <span class="login-logo-icon">&#9851;&#65039;</span>
-            <h1>Eco&#8209;Collect</h1>
-            <p>Sign in to track your pickups &amp; manage rewards</p>
+        <!-- Left Hero -->
+        <div class="login-hero">
+            <img src="chakra.svg" alt="Chakra" class="hero-logo">
+            <p class="hero-tagline">Recycling Platform</p>
+
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">♻️</div>
+                    <span>Free doorstep pickup for all e-waste</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">🏆</div>
+                    <span>Earn reward points on every pickup</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">🔐</div>
+                    <span>Certified data wipe with certificate</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">📍</div>
+                    <span>Real-time tracking from pickup to recycle</span>
+                </div>
+            </div>
         </div>
 
-        <!-- Card -->
-        <div class="card glass">
+        <!-- Right Form -->
+        <div class="login-form-panel">
 
-            <!-- ── Step 1: Phone number ── -->
-            <div id="step-phone">
-                <div class="login-step-intro">
-                    <p class="login-step-title">Enter your phone number</p>
-                    <p class="login-step-sub">We'll check if you have an account and get you in instantly.</p>
+            <!-- Mobile-only logo -->
+            <img src="chakra.svg" alt="Chakra" class="form-logo-sm">
+
+            <div class="form-inner">
+
+                <!-- Step 1: Phone -->
+                <div id="step-phone">
+                    <h2 class="form-heading">Welcome back</h2>
+                    <p class="form-subheading">Enter your phone number to sign in or create an account.</p>
+
+                    <div class="role-chips">
+                        <span class="role-chip">👤 Customer</span>
+                        <span class="role-chip">🚗 Driver</span>
+                        <span class="role-chip">🏭 Facility</span>
+                        <span class="role-chip">👑 Admin</span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="phone-input">Phone Number</label>
+                        <input type="tel" id="phone-input" class="field-input"
+                               placeholder="10-digit mobile number"
+                               maxlength="10" inputmode="numeric" autocomplete="tel">
+                    </div>
+
+                    <button class="submit-btn" id="continue-btn">Continue &#8594;</button>
+                    <p class="error-msg" id="phone-error"></p>
+
+                    <div class="divider">or</div>
+
+                    <button class="admin-toggle-btn" id="show-admin-code">
+                        <span>🔧</span> Admin? Use access code
+                    </button>
+
+                    <p class="privacy-note">&#128274; Your phone number is only used to coordinate pickups and rewards. We never share your data.</p>
                 </div>
-                <div class="input-group">
-                    <label for="phone-input">Phone Number</label>
-                    <input type="tel" id="phone-input" placeholder="e.g. 9876543210"
-                           maxlength="10" inputmode="numeric" autocomplete="tel">
+
+                <!-- Step 2: Name (new users) -->
+                <div id="step-name" class="hidden">
+                    <h2 class="form-heading">Create account</h2>
+                    <p class="form-subheading">First time here! Setting up your account for <strong id="confirmed-phone"></strong></p>
+
+                    <div class="field-group">
+                        <label class="field-label" for="name-input">Full Name</label>
+                        <input type="text" id="name-input" class="field-input"
+                               placeholder="e.g. Niharika Sharma" autocomplete="name">
+                    </div>
+
+                    <button class="submit-btn" id="create-btn">Create Account &#8594;</button>
+                    <p class="error-msg" id="name-error"></p>
+                    <button class="back-link" id="back-btn">&#8592; Change number</button>
                 </div>
-                <button class="btn-primary" id="continue-btn">Continue &#8594;</button>
-                <p id="phone-error" class="error hidden"></p>
-                <p class="privacy-note">&#128274; <strong>Privacy First:</strong> Your phone number is only used to coordinate pickups and track your rewards. We never share your data.</p>
+
+                <!-- Step 3: Admin access code -->
+                <div id="step-admin" class="hidden">
+                    <h2 class="form-heading">Admin Access</h2>
+                    <p class="form-subheading">Enter your platform access code to open the admin dashboard.</p>
+
+                    <div class="field-group">
+                        <label class="field-label" for="admin-code-input">Access Code</label>
+                        <input type="password" id="admin-code-input" class="field-input"
+                               placeholder="Enter admin code" autocomplete="off" maxlength="30"
+                               style="letter-spacing: 2px;">
+                    </div>
+
+                    <button class="submit-btn" id="admin-submit-btn" style="background:#3730a3;">Access Dashboard &#8594;</button>
+                    <p class="error-msg" id="admin-error"></p>
+                    <button class="back-link" id="back-to-phone">&#8592; Back to phone login</button>
+                </div>
+
             </div>
-
-            <!-- ── Step 2: Name (shown only for new users) ── -->
-            <div id="step-name" class="hidden">
-                <div class="login-step-intro">
-                    <p class="login-step-title">Welcome! What's your name?</p>
-                    <p class="login-step-sub">Creating your account for <strong id="confirmed-phone"></strong></p>
-                </div>
-                <div class="input-group">
-                    <label for="name-input">Full Name</label>
-                    <input type="text" id="name-input" placeholder="e.g. Niharika Modi"
-                           autocomplete="name">
-                </div>
-                <button class="btn-primary" id="create-btn">Create Account &#8594;</button>
-                <p id="name-error" class="error hidden"></p>
-                <button type="button" class="login-back-btn" id="back-btn">&#8592; Change number</button>
-            </div>
-
         </div>
-
     </div>
 
-    <script src="auth.js"></script>
+    <script src="core.js?v=30"></script>
     <script>
-        // API_BASE, getUser, setUser come from auth.js (loaded above).
-
-        // Strip non-digits live
-        document.addEventListener('DOMContentLoaded', () => {
-            const el = document.getElementById('phone-input');
-            if (el) el.addEventListener('input', () => {
-                const clean = el.value.replace(/\D/g, '');
-                if (el.value !== clean) el.value = clean;
-            });
+        // Strip non-digits on phone input
+        document.getElementById('phone-input').addEventListener('input', function() {
+            const clean = this.value.replace(/\D/g, '');
+            if (this.value !== clean) this.value = clean;
         });
 
         const params   = new URLSearchParams(location.search);
         const returnTo = params.get('returnTo') || 'index.html';
 
-        // Already logged in — skip this page
-        if (getUser()) location.replace(returnTo);
+        // Already logged in → skip
+        const activeUser = getUser();
+        if (activeUser) {
+            redirectByRole(activeUser.role, returnTo);
+        }
+        // Came from admin-login.html → show admin step
+        if (params.get('mode') === 'admin') {
+            showStep('admin');
+        }
 
-        let verifiedPhone = ''; // digits confirmed in step 1
+        function redirectByRole(role, fallback) {
+            if (role === 'driver')           location.replace('driver-dashboard.html');
+            else if (role === 'admin')       location.replace('admin.html');
+            else if (role === 'collection_point') location.replace('collection-point.html');
+            else                             location.replace(fallback);
+        }
+
+        function showStep(name) {
+            ['phone', 'name', 'admin'].forEach(s => {
+                document.getElementById(`step-${s}`).classList.toggle('hidden', s !== name);
+            });
+        }
+
+        let verifiedPhone = '';
 
         // ─── Step 1: Phone ────────────────────────────────────────────────────
         const continueBtn = document.getElementById('continue-btn');
@@ -114,12 +455,12 @@
         phoneInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleContinue(); });
 
         async function handleContinue() {
-            phoneError.classList.add('hidden');
+            phoneError.classList.remove('show');
             const digits = phoneInput.value.replace(/\D/g, '');
 
             if (digits.length < 10) {
                 phoneError.textContent = 'Please enter a valid 10-digit phone number.';
-                phoneError.classList.remove('hidden');
+                phoneError.classList.add('show');
                 phoneInput.focus();
                 return;
             }
@@ -128,67 +469,160 @@
             continueBtn.textContent = 'Checking…';
 
             try {
-                const res = await fetch(`${API_BASE}/api/requests/track?phone=${encodeURIComponent(digits)}`);
+                const loginRes = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone_number: digits })
+                });
 
-                if (res.status === 404) {
-                    // New user — collect their name in step 2
+                if (loginRes.status === 404) {
                     verifiedPhone = digits;
                     document.getElementById('confirmed-phone').textContent = digits;
-                    document.getElementById('step-phone').classList.add('hidden');
-                    document.getElementById('step-name').classList.remove('hidden');
+                    showStep('name');
                     document.getElementById('name-input').focus();
                     return;
                 }
 
-                if (!res.ok) throw new Error(`Server error ${res.status}.`);
+                if (!loginRes.ok) {
+                    const e = await loginRes.json().catch(() => ({}));
+                    throw new Error(e.detail || `Server error ${loginRes.status}.`);
+                }
 
-                const data = await res.json();
-                const name = data.user ? data.user.full_name : 'User';
-                setUser({ full_name: name, phone_number: digits });
-                location.replace(returnTo);
+                const d = await loginRes.json();
+                setUser({
+                    id: d.user.id,
+                    full_name: d.user.full_name,
+                    phone_number: d.user.phone_number,
+                    role: d.user.role,
+                    total_points: d.user.total_points,
+                    token: d.access_token
+                });
+                redirectByRole(d.user.role, returnTo);
 
             } catch (err) {
-                const msg = err.message === 'Failed to fetch'
-                    ? 'Cannot connect to server. Please check your connection.'
+                phoneError.textContent = err.message === 'Failed to fetch'
+                    ? 'Cannot connect to server. Check your connection.'
                     : err.message;
-                phoneError.textContent = msg;
-                phoneError.classList.remove('hidden');
+                phoneError.classList.add('show');
             } finally {
                 continueBtn.disabled    = false;
                 continueBtn.textContent = 'Continue →';
             }
         }
 
-        // ─── Step 2: Name (new users only) ───────────────────────────────────
-        const createBtn = document.getElementById('create-btn');
-        const nameInput = document.getElementById('name-input');
-        const nameError = document.getElementById('name-error');
+        // ─── Step 2: Name ─────────────────────────────────────────────────────
+        const createBtn  = document.getElementById('create-btn');
+        const nameInput  = document.getElementById('name-input');
+        const nameError  = document.getElementById('name-error');
 
         createBtn.addEventListener('click', handleCreate);
         nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleCreate(); });
-
         document.getElementById('back-btn').addEventListener('click', () => {
-            document.getElementById('step-name').classList.add('hidden');
-            document.getElementById('step-phone').classList.remove('hidden');
-            nameError.classList.add('hidden');
-            phoneInput.focus();
+            showStep('phone'); nameError.classList.remove('show'); phoneInput.focus();
         });
 
-        function handleCreate() {
-            nameError.classList.add('hidden');
+        async function handleCreate() {
+            nameError.classList.remove('show');
             const name = nameInput.value.trim();
 
             if (!name || name.length < 2) {
                 nameError.textContent = 'Please enter your full name (at least 2 characters).';
-                nameError.classList.remove('hidden');
+                nameError.classList.add('show');
                 nameInput.focus();
                 return;
             }
 
-            setUser({ full_name: name, phone_number: verifiedPhone });
-            location.replace(returnTo);
+            createBtn.disabled = true;
+            createBtn.textContent = 'Creating account…';
+
+            try {
+                const regRes = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone_number: verifiedPhone, full_name: name })
+                });
+
+                if (!regRes.ok) {
+                    const e = await regRes.json().catch(() => ({}));
+                    throw new Error(e.detail || `Registration failed: ${regRes.statusText}`);
+                }
+
+                const loginRes = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone_number: verifiedPhone })
+                });
+
+                if (!loginRes.ok) {
+                    const e = await loginRes.json().catch(() => ({}));
+                    throw new Error(e.detail || `Login failed: ${loginRes.statusText}`);
+                }
+
+                const d = await loginRes.json();
+                setUser({
+                    id: d.user.id,
+                    full_name: d.user.full_name,
+                    phone_number: d.user.phone_number,
+                    role: d.user.role,
+                    total_points: d.user.total_points,
+                    token: d.access_token
+                });
+                redirectByRole(d.user.role, returnTo);
+
+            } catch (err) {
+                nameError.textContent = err.message;
+                nameError.classList.add('show');
+            } finally {
+                createBtn.disabled = false;
+                createBtn.textContent = 'Create Account →';
+            }
+        }
+
+        // ─── Step 3: Admin code ───────────────────────────────────────────────
+        const ADMIN_CODE = 'ECO-ADMIN-2024';
+
+        document.getElementById('show-admin-code').addEventListener('click', () => {
+            showStep('admin');
+            document.getElementById('admin-code-input').focus();
+        });
+
+        document.getElementById('back-to-phone').addEventListener('click', () => {
+            showStep('phone');
+            document.getElementById('admin-error').classList.remove('show');
+            document.getElementById('admin-code-input').value = '';
+            phoneInput.focus();
+        });
+
+        const adminSubmit = document.getElementById('admin-submit-btn');
+        const adminInput  = document.getElementById('admin-code-input');
+        const adminError  = document.getElementById('admin-error');
+
+        adminSubmit.addEventListener('click', handleAdminLogin);
+        adminInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleAdminLogin(); });
+
+        function handleAdminLogin() {
+            adminError.classList.remove('show');
+            const code = adminInput.value.trim();
+
+            if (!code) {
+                adminError.textContent = 'Please enter the access code.';
+                adminError.classList.add('show');
+                return;
+            }
+
+            if (code !== ADMIN_CODE) {
+                adminError.textContent = 'Incorrect code. Please try again.';
+                adminError.classList.add('show');
+                adminInput.value = '';
+                adminInput.focus();
+                return;
+            }
+
+            adminSubmit.disabled    = true;
+            adminSubmit.textContent = 'Redirecting…';
+            setAdminUser(code);
+            location.replace('admin.html');
         }
     </script>
 </body>
-
 </html>

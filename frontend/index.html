@@ -1,2444 +1,1262 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eco-Collect | E-Waste Rewards</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <title>Chakra | Recycle Responsibly. Earn Rewards.</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>♻️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20">
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
+        /* ═══════════════════════════════════════════════════════════
+           INDEX.HTML — DASHBOARD SPECIFIC STYLES
+           ═══════════════════════════════════════════════════════════ */
 
         body {
-            align-items: flex-start;
-            padding: 0;
+            background-color: var(--color-bg-primary);
         }
 
-        .home-wrap {
-            max-width: 960px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 24px 70px;
+        main {
+            flex: 1;
         }
 
-        /* ── Section switching ── */
-        .app-section.hidden {
-            display: none;
-        }
-
-        /* ═══════════════════════════════════════════
+        /* ─────────────────────────────────────────────────────────
            LOGIN SECTION
-        ════════════════════════════════════════════ */
+           ───────────────────────────────────────────────────────── */
 
-        #section-login {
+        #login-section {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-top: 36px;
+            justify-content: center;
+            min-height: 100vh;
+            padding: var(--space-6);
+            background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
         }
 
-        .login-shell-wrap {
+        .login-container {
             width: 100%;
             max-width: 420px;
+            animation: slideUp 400ms ease-out;
         }
 
-        .login-brand {
+        .login-header {
             text-align: center;
-            margin-bottom: 30px;
-            animation: fadeInDown 0.6s ease-out;
+            margin-bottom: var(--space-12);
         }
 
-        .login-brand-logo {
-            font-size: 3rem;
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-3);
+        }
+
+        .login-header h1 {
+            font-size: var(--font-size-3xl);
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-3);
+            font-weight: 700;
+        }
+
+        .login-header p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: 0;
+        }
+
+        .login-form {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-6);
+        }
+
+        .form-group label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: var(--space-2);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-primary);
         }
 
-        .login-brand-name {
-            font-size: 2.1rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .login-brand-name .dot {
-            color: var(--primary-color);
-        }
-
-        .login-brand-sub {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 6px;
-        }
-
-        .login-shell-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 32px 28px;
-            animation: fadeInUp 0.6s ease-out 0.1s both;
-        }
-
-        .login-step-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .login-step-sub {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            line-height: 1.55;
-            margin-bottom: 22px;
-        }
-
-        .login-input {
+        .form-group input {
             width: 100%;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 13px 16px;
-            font-size: 1rem;
-            font-family: 'Outfit', sans-serif;
-            color: var(--text-main);
-            box-sizing: border-box;
-            transition: border-color 0.2s ease;
-            margin-bottom: 14px;
-            margin-top: 0;
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-base);
         }
 
-        .login-input:focus {
+        .form-group input:focus {
             outline: none;
-            border-color: var(--primary-color);
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(18, 160, 78, 0.1);
         }
 
-        .login-btn {
+        .login-button {
             width: 100%;
-            padding: 13px;
-            background: var(--primary-color);
+            padding: var(--space-3) var(--space-4);
+            background-color: var(--color-primary);
             color: white;
             border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 700;
-            font-family: 'Outfit', sans-serif;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 0;
-            transition: background 0.2s ease, transform 0.15s ease, opacity 0.15s ease;
+            transition: all var(--transition-base);
+            box-shadow: 0 4px 12px rgba(18, 160, 78, 0.15);
         }
 
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .login-btn:hover:not(:disabled) {
-                    background: var(--primary-hover);
-                    transform: translateY(-1px);
-                }
-            }
+        .login-button:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
         }
 
-        .login-btn:active:not(:disabled) {
+        .login-button:active {
             transform: translateY(0);
         }
 
-        .login-btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+            padding-top: var(--space-8);
+            border-top: 1px solid var(--color-border-light);
         }
 
-        .login-error {
-            color: #f87171;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            margin-bottom: 0;
-        }
-
-        .login-back-link {
-            display: block;
+        .trust-badge {
             text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            cursor: pointer;
-            margin-top: 16px;
-            transition: color 0.2s ease;
-            user-select: none;
+            padding: var(--space-3);
         }
 
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .login-back-link:hover {
-                    color: var(--text-main);
-                }
-            }
+        .trust-badge-icon {
+            font-size: 1.75rem;
+            margin-bottom: var(--space-2);
         }
 
-        /* How It Works visible below login card */
-        .login-how {
-            width: 100%;
-            max-width: 800px;
-            margin-top: 56px;
+        .trust-badge-text {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            font-weight: 500;
         }
 
-        /* ═══════════════════════════════════════════
+        /* ─────────────────────────────────────────────────────────
            DASHBOARD SECTION
-        ════════════════════════════════════════════ */
+           ───────────────────────────────────────────────────────── */
 
-        #section-dashboard {
-            padding-top: 40px;
-        }
-
-        /* Welcome row */
-        .dash-welcome-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-            animation: fadeInDown 0.5s ease-out;
-        }
-
-        .dash-welcome-left h2 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .dash-phone-pill {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 20px;
-            padding: 2px 10px;
-            font-size: 0.9rem;
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        .btn-logout {
-            padding: 9px 18px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--glass-border);
-            border-radius: 10px;
-            color: var(--text-muted);
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            width: auto;
-            margin-top: 0;
-            transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .btn-logout:hover {
-                    border-color: #f87171;
-                    color: #f87171;
-                    transform: translateY(-1px);
-                }
-            }
-        }
-
-        /* Stat cards */
-        .dash-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 36px;
-            animation: fadeInUp 0.5s ease-out 0.1s both;
-        }
-
-        .dash-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 18px;
-            padding: 22px 16px;
-            text-align: center;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .dash-card:hover {
-                    transform: translateY(-3px);
-                    border-color: rgba(16, 185, 129, 0.4);
-                }
-            }
-        }
-
-        .dash-icon {
-            font-size: 1.6rem;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .dash-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            line-height: 1.1;
-            margin-bottom: 6px;
-        }
-
-        .dash-number.loading {
-            color: var(--text-muted);
-            font-size: 1.4rem;
-        }
-
-        .dash-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* ── Personal Environmental Impact ── */
-        .impact-section {
-            margin-bottom: 24px;
-        }
-
-        .impact-header {
-            margin-bottom: 16px;
-        }
-
-        .impact-header h3 {
-            font-size: 1.15rem;
-            color: var(--text-main);
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .impact-header p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
-        .impact-metrics-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .personal-impact-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 20px 16px;
+        #dashboard-section {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: transform 0.3s ease, background 0.3s ease;
+            min-height: 100vh;
         }
 
-        .personal-impact-card.highlight-card {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.02));
-            border-color: rgba(16, 185, 129, 0.25);
-        }
-
-        .pic-icon {
-            font-size: 1.8rem;
-            margin-bottom: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-        }
-
-        .highlight-card .pic-icon {
-            background: rgba(16, 185, 129, 0.15);
-        }
-
-        .pic-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1;
-            margin-bottom: 4px;
-        }
-
-        .highlight-card .pic-value {
-            color: var(--primary-color);
-        }
-
-        .pic-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        @media (hover: hover) {
-            .personal-impact-card:hover {
-                background: rgba(255, 255, 255, 0.06);
-                transform: translateY(-2px);
-            }
-
-            .highlight-card:hover {
-                background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
-            }
-        }
-
-        /* Recent pickups */
-        .recent-section {
-            margin-bottom: 32px;
-            animation: fadeInUp 0.5s ease-out 0.2s both;
-        }
-
-        .recent-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 14px;
-        }
-
-        .recent-header h3 {
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--text-muted);
-        }
-
-        .recent-header a {
-            font-size: 0.9rem;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 600;
-            transition: opacity 0.2s ease;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .recent-header a:hover {
-                    opacity: 0.75;
-                }
-            }
-        }
-
-        .recent-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin-bottom: 10px;
-            transition: border-color 0.2s ease;
-        }
-
-        .recent-card:last-child {
-            margin-bottom: 0;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .recent-card:hover {
-                    border-color: rgba(16, 185, 129, 0.3);
-                }
-            }
-        }
-
-        .recent-icon {
-            font-size: 1.4rem;
-            flex-shrink: 0;
-            width: 36px;
-            text-align: center;
-        }
-
-        .recent-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .recent-category {
-            display: block;
-            font-weight: 700;
-            font-size: 0.92rem;
-            margin-bottom: 2px;
-        }
-
-        .recent-addr {
-            display: block;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .recent-status {
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-radius: 8px;
-            padding: 4px 10px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .status-pending {
-            background: rgba(245, 158, 11, 0.12);
-            color: #f59e0b;
-        }
-
-        .status-completed {
-            background: rgba(16, 185, 129, 0.12);
-            color: #10b981;
-        }
-
-        .status-cancelled {
-            background: rgba(100, 116, 139, 0.12);
-            color: var(--text-muted);
-        }
-
-        .status-accepted {
-            background: rgba(99, 102, 241, 0.12);
-            color: #818cf8;
-        }
-
-        .status-pickup-scheduled {
-            background: rgba(139, 92, 246, 0.12);
-            color: #a78bfa;
-        }
-
-        .status-picked-up {
-            background: rgba(99, 102, 241, 0.12);
-            color: #818cf8;
-        }
-
-        .status-in-progress {
-            background: rgba(234, 179, 8, 0.12);
-            color: #eab308;
-        }
-
-        .recent-empty {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            padding: 26px 16px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-        }
-
-        .recent-empty a {
-            color: var(--primary-color);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        /* Recent skeletons */
-        .recent-skel {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .recent-skel-circle {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            background: linear-gradient(90deg,
-                    rgba(255, 255, 255, 0.04) 25%,
-                    rgba(255, 255, 255, 0.09) 50%,
-                    rgba(255, 255, 255, 0.04) 75%);
-            background-size: 200%;
-            animation: shimmer 1.4s infinite;
-        }
-
-        .recent-skel-lines {
-            flex: 1;
-        }
-
-        .recent-skel-line {
-            height: 12px;
-            border-radius: 6px;
-            margin-bottom: 7px;
-            background: linear-gradient(90deg,
-                    rgba(255, 255, 255, 0.04) 25%,
-                    rgba(255, 255, 255, 0.09) 50%,
-                    rgba(255, 255, 255, 0.04) 75%);
-            background-size: 200%;
-            animation: shimmer 1.4s infinite;
-        }
-
-        .recent-skel-line:last-child {
-            width: 58%;
-            margin-bottom: 0;
-        }
-
-        /* Dashboard error inline */
-        .dash-inline-error {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            padding: 22px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 14px;
-        }
-
-        .dash-inline-error a {
-            color: var(--primary-color);
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* ── First-time onboarding view ── */
-        .dash-onboarding {
-            animation: fadeInUp 0.55s ease-out;
-        }
-
-        .onboarding-hero {
-            text-align: center;
-            padding: 48px 28px 38px;
-            background: linear-gradient(160deg, rgba(16, 185, 129, 0.06) 0%, rgba(16, 185, 129, 0.02) 60%, rgba(255, 255, 255, 0.02) 100%);
-            border: 1px solid rgba(16, 185, 129, 0.18);
-            border-radius: 26px;
-            margin-bottom: 18px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Radial glow behind the icon */
-        .onboarding-hero::before {
-            content: '';
-            position: absolute;
-            top: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 320px;
-            height: 220px;
-            background: radial-gradient(ellipse, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .onboarding-hero-icon {
-            font-size: 5rem;
-            display: block;
-            margin-bottom: 22px;
-            line-height: 1;
-            position: relative;
-            animation: fadeInDown 0.5s ease-out 0.08s both;
-        }
-
-        .onboarding-hero h3 {
-            font-size: 2.1rem;
-            font-weight: 700;
-            line-height: 1.18;
-            margin-bottom: 14px;
-            position: relative;
-        }
-
-        .onboarding-hero h3 .green {
-            color: var(--primary-color);
-        }
-
-        .onboarding-hero .hero-sub {
-            color: var(--text-muted);
-            font-size: 0.96rem;
-            line-height: 1.68;
-            max-width: 380px;
-            margin: 0 auto 30px;
-            position: relative;
-        }
-
-        .onboarding-hero .hero-sub strong {
-            color: var(--text-main);
-        }
-
-        .onboarding-cta {
-            display: inline-block;
-            padding: 17px 40px;
-            font-size: 1.06rem;
-            font-weight: 700;
-            font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #fff;
-            border-radius: 16px;
-            text-decoration: none;
-            box-shadow: 0 6px 28px rgba(16, 185, 129, 0.38);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            letter-spacing: 0.15px;
-            position: relative;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .onboarding-cta:hover {
-                    transform: translateY(-3px);
-                    box-shadow: 0 10px 38px rgba(16, 185, 129, 0.48);
-                }
-            }
-        }
-
-        .onboarding-cta-sub {
-            font-size: 0.85rem;
-            color: rgba(16, 185, 129, 0.65);
-            margin-top: 13px;
-            position: relative;
-        }
-
-        /* ── Trust pills ── */
-        .onboarding-trust {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-            animation: fadeInUp 0.5s ease-out 0.14s both;
-        }
-
-        .trust-pill {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 50px;
-            padding: 8px 16px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        /* ── Impact stats ── */
-        .onboarding-impact {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 28px;
-            animation: fadeInUp 0.5s ease-out 0.22s both;
-        }
-
-        .impact-stat {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 18px 10px;
-            text-align: center;
-        }
-
-        .impact-number {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 4px;
-            line-height: 1;
-        }
-
-        .impact-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.35;
-        }
-
-        .onboarding-steps {
-            animation: fadeInUp 0.5s ease-out 0.3s both;
-        }
-
-        @media (max-width: 480px) {
-            .onboarding-hero {
-                padding: 36px 18px 30px;
-            }
-
-            .onboarding-hero h3 {
-                font-size: 1.75rem;
-            }
-
-            .onboarding-hero-icon {
-                font-size: 4rem;
-            }
-
-            .onboarding-cta {
-                padding: 15px 28px;
-                font-size: 0.98rem;
-            }
-
-            .onboarding-trust {
-                gap: 8px;
-            }
-
-            .trust-pill {
-                font-size: 0.85rem;
-                padding: 7px 13px;
-            }
-
-            .onboarding-impact {
-                gap: 8px;
-            }
-
-            .impact-number {
-                font-size: 1.2rem;
-            }
-
-            .impact-label {
-                font-size: 0.85rem;
-            }
-        }
-
-        /* Quick actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-            margin-bottom: 52px;
-            animation: fadeInUp 0.5s ease-out 0.3s both;
-        }
-
-        .quick-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 16px;
-            border-radius: 16px;
-            font-size: 0.96rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .quick-btn:hover {
-                    transform: translateY(-3px);
-                }
-            }
-        }
-
-        .quick-btn-primary {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .quick-btn-primary:hover {
-                    background: var(--primary-hover);
-                    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
-                }
-            }
-        }
-
-        .quick-btn-secondary {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .quick-btn-secondary:hover {
-                    border-color: rgba(16, 185, 129, 0.4);
-                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-                }
-            }
-        }
-
-        /* ── Shared: How It Works ── */
-        .how-section {
-            border-top: 1px solid var(--glass-border);
-            padding-top: 52px;
-            margin-bottom: 52px;
-        }
-
-        .section-label {
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .how-section h2 {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 40px;
-        }
-
-        .steps-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .step-card {
-            flex: 1;
-            text-align: center;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 18px;
-            padding: 28px 18px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        @media (hover: hover) {
-            @media (hover: hover) {
-                .step-card:hover {
-                    transform: translateY(-4px);
-                    border-color: rgba(16, 185, 129, 0.4);
-                }
-            }
-        }
-
-        .step-num {
-            width: 30px;
-            height: 30px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            font-size: 0.9rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-        }
-
-        .step-icon {
-            font-size: 2.2rem;
-            margin-bottom: 14px;
-            display: block;
-        }
-
-        .step-card h4 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .step-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.65;
-        }
-
-        .step-arrow {
-            flex-shrink: 0;
-            font-size: 1.4rem;
-            color: var(--primary-color);
-            opacity: 0.5;
-            margin-top: 52px;
-        }
-
-        /* ── Rewards Teaser ── */
-        .rewards-teaser {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            margin-top: 36px;
-            margin-bottom: 24px;
-            padding: 28px;
-            border-color: rgba(16, 185, 129, 0.2);
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(15, 23, 42, 0.6));
-        }
-
-        .rewards-teaser-header {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .rewards-teaser-icon {
-            font-size: 2.8rem;
-            line-height: 1;
-            flex-shrink: 0;
-            background: rgba(16, 185, 129, 0.15);
-            padding: 14px;
-            border-radius: 20px;
-            border: 1px solid rgba(16, 185, 129, 0.25);
-        }
-
-        .rewards-teaser-content h3 {
-            margin-bottom: 6px;
-            font-size: 1.3rem;
-            color: var(--text-main);
-            font-weight: 700;
-        }
-
-        .rewards-teaser-content p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        .rewards-teaser-content p strong {
-            color: var(--primary-color);
-        }
-
-        /* Progress Module */
-        .reward-progress-module {
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 16px 20px;
-            border-radius: 16px;
-        }
-
-        .progress-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 12px;
-        }
-
-        .progress-message {
-            font-size: 0.95rem;
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .progress-message strong {
-            color: var(--primary-color);
-        }
-
-        .progress-points {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .progress-track {
-            height: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #10b981, #34d399);
-            border-radius: 10px;
-            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Reward Cards */
-        .reward-cards-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .reward-milestone-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 20px 16px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-
-        .reward-milestone-card.achieved {
-            background: rgba(16, 185, 129, 0.08);
-            border-color: rgba(16, 185, 129, 0.3);
-        }
-
-        .rm-icon {
-            font-size: 2.2rem;
-            margin-bottom: 12px;
-            opacity: 0.8;
-            transition: transform 0.3s ease;
-        }
-
-        .reward-milestone-card.achieved .rm-icon {
-            opacity: 1;
-            transform: scale(1.1);
-        }
-
-        .rm-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-
-        .rm-pts {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .rm-status {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 4px 10px;
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-muted);
-            border-radius: 12px;
-        }
-
-        .reward-milestone-card.achieved .rm-status {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--primary-color);
-        }
-
-        @media (hover: hover) {
-            .reward-milestone-card:hover {
-                background: rgba(255, 255, 255, 0.06);
-                transform: translateY(-2px);
-            }
-
-            .reward-milestone-card.achieved:hover {
-                background: rgba(16, 185, 129, 0.12);
-            }
-        }
-
-        /* ── Social Proof Section ── */
-        .social-proof-section {
-            margin: 60px 0 40px;
+        .dashboard-container {
             width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--gutter-md);
+            flex: 1;
         }
 
-        .social-proof-section h2 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            letter-spacing: -0.5px;
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                padding: var(--space-6) var(--gutter-md);
+            }
         }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: var(--space-5) var(--gutter-sm);
+            }
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           PAGE HEADER
+           ───────────────────────────────────────────────────────── */
+
+        .page-header {
+            margin-bottom: var(--space-12);
+        }
+
+        .page-header h1 {
+            font-size: var(--font-size-4xl);
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           HERO CARDS
+           ───────────────────────────────────────────────────────── */
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-12);
+        }
+
+        .action-card {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            text-align: center;
+            transition: all var(--transition-base);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .action-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .action-card-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-4);
+        }
+
+        .action-card h3 {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+            font-weight: 700;
+        }
+
+        .action-card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-4);
+        }
+
+        .action-card-button {
+            display: inline-block;
+            padding: var(--space-3) var(--space-6);
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .action-card-button:hover {
+            background-color: var(--color-primary-dark);
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           STATS SECTION
+           ───────────────────────────────────────────────────────── */
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-12);
         }
 
         .stat-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 24px 16px;
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
             text-align: center;
-            transition: all 0.3s ease;
+            border: 1px solid var(--color-border-light);
         }
 
-        @media (hover: hover) {
-            .stat-card:hover {
-                transform: translateY(-3px);
-                background: rgba(255, 255, 255, 0.08);
-            }
-        }
-
-        .stat-icon {
-            font-size: 2rem;
-            margin-bottom: 12px;
-        }
-
-        .stat-number {
-            font-size: 2.2rem;
+        .stat-value {
+            font-size: var(--font-size-4xl);
             font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 4px;
-            line-height: 1;
-            font-family: 'Outfit', sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
         }
 
         .stat-label {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            line-height: 1.3;
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            font-weight: 500;
         }
 
-        @media (max-width: 900px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        /* ─────────────────────────────────────────────────────────
+           BENEFITS SECTION
+           ───────────────────────────────────────────────────────── */
+
+        .benefits-section {
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-10) var(--space-8);
+            margin-bottom: var(--space-12);
         }
 
-        @media (max-width: 500px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .social-proof-section {
-                margin: 40px 0 30px;
-            }
-        }
-
-        /* ── FAQ Section ── */
-        .faq-section {
-            margin: 60px 0 40px;
-            width: 100%;
-        }
-
-        .faq-section h2 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            letter-spacing: -0.5px;
-        }
-
-        .faq-item {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .faq-question {
-            padding: 20px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 1.05rem;
-            color: var(--text-main);
-            user-select: none;
-        }
-
-        .faq-icon {
-            font-size: 1.2rem;
-            color: var(--primary-color);
-            transition: transform 0.3s ease;
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-
-        .faq-answer {
-            max-height: 0;
-            opacity: 0;
-            padding: 0 24px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            transition: all 0.3s ease-in-out;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 200px;
-            opacity: 1;
-            padding: 0 24px 20px;
-        }
-
-        @media (max-width: 600px) {
-            .faq-section {
-                margin: 40px 0 30px;
-            }
-
-            .faq-question {
-                padding: 16px 20px;
-                font-size: 1rem;
-            }
-
-            .faq-item.active .faq-answer {
-                padding: 0 20px 16px;
-            }
-        }
-
-        /* ── Footer ── */
-        .site-footer {
+        .benefits-title {
             text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--glass-border);
-            padding-top: 28px;
+            margin-bottom: var(--space-8);
         }
 
-        /* ── Mobile ── */
-        @media (max-width: 640px) {
-            .home-wrap {
-                padding: 0 16px 60px;
+        .benefits-title h2 {
+            font-size: var(--font-size-3xl);
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+            font-weight: 700;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .benefit-item {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-3);
+        }
+
+        .benefit-text {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        /* ─────────────────────────────────────────────────────────
+           RESPONSIVE ADJUSTMENTS
+           ───────────────────────────────────────────────────────── */
+
+        @media (max-width: 768px) {
+            .login-header h1 {
+                font-size: var(--font-size-2xl);
             }
 
-            #section-login {
-                padding-top: 20px;
+            .page-header h1 {
+                font-size: var(--font-size-3xl);
             }
 
-            .login-brand-name {
-                font-size: 1.75rem;
-            }
-
-            .login-shell-card {
-                padding: 24px 20px;
-            }
-
-            .dash-welcome-left h2 {
-                font-size: 1.3rem;
-            }
-
-            .dash-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 8px;
-            }
-
-            .dash-number {
-                font-size: 1.5rem;
-            }
-
-            .dash-icon {
-                font-size: 1.3rem;
-            }
-
-            .quick-actions {
+            .action-grid,
+            .stats-grid,
+            .benefits-grid {
                 grid-template-columns: 1fr;
             }
 
-            .steps-row {
-                flex-direction: column;
-                gap: 14px;
-            }
-
-            .step-arrow {
-                transform: rotate(90deg);
-                margin: 0 auto;
-            }
-
-            .rewards-teaser {
-                padding: 20px 16px;
-                gap: 20px;
-            }
-
-            .rewards-teaser-header {
-                flex-direction: column;
-                text-align: center;
-                gap: 12px;
-            }
-
-            .reward-cards-row {
-                grid-template-columns: 1fr;
-            }
-
-            .reward-milestone-card {
-                padding: 16px;
-                flex-direction: row;
-                text-align: left;
-                gap: 16px;
-            }
-
-            .rm-icon {
-                margin-bottom: 0;
-                font-size: 2rem;
-            }
-
-            .rm-title {
-                margin-bottom: 2px;
-            }
-
-            .rm-pts {
-                margin-bottom: 0;
-            }
-
-            .rm-status {
-                margin-left: auto;
-            }
-
-            .impact-metrics-row {
-                grid-template-columns: 1fr;
-            }
-
-            .personal-impact-card {
-                flex-direction: row;
-                text-align: left;
-                gap: 16px;
-                justify-content: flex-start;
-                padding: 16px;
-            }
-
-            .pic-icon {
-                margin-bottom: 0;
-            }
-
-            .pic-value {
-                margin-bottom: 0;
-                font-size: 1.3rem;
+            .benefits-section {
+                padding: var(--space-6);
             }
         }
 
         @media (max-width: 480px) {
-            .dash-stats {
-                grid-template-columns: 1fr;
-                gap: 12px;
+            #login-section {
+                padding: var(--space-4);
             }
 
-            .dash-stat-card {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 16px 20px;
-                text-align: left;
+            .login-container {
+                max-width: 100%;
             }
 
-            .dash-icon {
-                margin: 0;
-                font-size: 1.6rem;
+            .login-form {
+                padding: var(--space-6);
+            }
+
+            .page-header h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .stat-value {
+                font-size: var(--font-size-3xl);
             }
         }
     </style>
-</head>
-
-<body>
-    <!-- First-Time User Tour Overlay -->
-    <div id="eco-tour-overlay" class="tour-overlay hidden">
-        <div class="tour-modal">
-            <h2>Welcome to <span>Eco-Collect</span>! &#127757;</h2>
-            <p>Your journey to responsible e-waste recycling starts here.</p>
-            <div class="tour-steps">
-                <div class="tour-step">
-                    <div class="tour-step-icon">&#128221;</div>
-                    <div class="tour-step-title">1. Schedule</div>
-                    <div class="tour-step-desc">Fill out a quick form to request a free doorstep pickup.</div>
-                </div>
-                <div class="tour-step">
-                    <div class="tour-step-icon">&#128666;</div>
-                    <div class="tour-step-title">2. We Collect</div>
-                    <div class="tour-step-desc">Our verified team safely picks up your old electronics.</div>
-                </div>
-                <div class="tour-step">
-                    <div class="tour-step-icon">&#127873;</div>
-                    <div class="tour-step-title">3. Earn Rewards</div>
-                    <div class="tour-step-desc">Get rewarded instantly with points for going green!</div>
-                </div>
-            </div>
-            <button id="btn-close-tour" class="tour-btn">Got it, let's go! &#128640;</button>
-        </div>
-    </div>
+    <script src="core.js?v=30"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const overlay = document.getElementById('eco-tour-overlay');
-            const btnClose = document.getElementById('btn-close-tour');
-            if (!localStorage.getItem('eco_seen_tour')) {
-                overlay.classList.remove('hidden');
-            }
-            btnClose.addEventListener('click', () => {
-                localStorage.setItem('eco_seen_tour', 'true');
-                overlay.style.opacity = '0';
-                overlay.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => overlay.classList.add('hidden'), 300);
-            });
-        });
+        // If not logged in, redirect to proper login page
+        if (!getUser()) location.replace('login.html?returnTo=index.html');
     </script>
-
-    <div class="home-wrap">
-
-        <!-- ════════════════════════════════════════════════════
-             LOGIN SECTION  (default visible)
-        ════════════════════════════════════════════════════ -->
-        <div id="section-login" class="app-section">
-
-            <div class="login-shell-wrap">
-
-                <div class="login-brand">
-                    <span class="login-brand-logo">&#9851;&#65039;</span>
-                    <div class="login-brand-name">Eco<span class="dot">&#8209;</span>Collect</div>
-                    <p class="login-brand-sub">Responsible e-waste pickup &amp; rewards</p>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="payment.js?v=20"></script>
+    <script src="referral.js?v=20"></script>
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════════
+         LOGIN SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="login-section" class="app-section">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo" style="background:transparent;display:flex;justify-content:center;align-items:center;">
+                    <img src="chakra.svg" alt="Chakra" style="height:90px;width:auto;display:block;background:#0B111E;border-radius:12px;padding:6px 14px;">
                 </div>
-
-                <div class="login-shell-card">
-
-                    <!-- Step 1: Phone -->
-                    <div id="step-phone">
-                        <p class="login-step-title">Welcome &#128075;</p>
-                        <p class="login-step-sub">Enter your phone number to view your pickups and track your rewards.
-                        </p>
-                        <input type="tel" id="app-phone" class="login-input" placeholder="e.g. 9876543210"
-                            maxlength="15" inputmode="tel" autocomplete="tel">
-                        <button class="login-btn" id="btn-continue">Continue &#8594;</button>
-                        <p class="login-error hidden" id="phone-error"></p>
-                        <p class="privacy-note">&#128274; <strong>Privacy First:</strong> Your phone number is only used
-                            to coordinate pickups and track your rewards. We never share your data.</p>
-                    </div>
-
-                    <!-- Step 2: Name (new users only) -->
-                    <div id="step-name" class="hidden">
-                        <p class="login-step-title">Nice to meet you! &#127881;</p>
-                        <p class="login-step-sub">Looks like you&rsquo;re new here. What should we call you?</p>
-                        <input type="text" id="app-name" class="login-input" placeholder="Your name" maxlength="60"
-                            autocomplete="given-name">
-                        <button class="login-btn" id="btn-signup">Create Account &#8594;</button>
-                        <p class="login-error hidden" id="name-error"></p>
-                        <span class="login-back-link" id="btn-back-to-phone">&#8592; Use a different number</span>
-                    </div>
-
-                </div>
+                <h1>Chakra</h1>
+                <p>Recycle Responsibly. Earn Rewards Instantly.</p>
             </div>
 
-            <!-- How It Works for unauthenticated users -->
-            <div class="login-how">
-                <section class="how-section">
-                    <p class="section-label">Simple Process</p>
-                    <h2>How It Works</h2>
-                    <div class="steps-row">
-                        <div class="step-card">
-                            <div class="step-num">1</div>
-                            <span class="step-icon">&#128221;</span>
-                            <h4>Fill the Form</h4>
-                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.
-                            </p>
-                        </div>
-                        <div class="step-arrow">&#8594;</div>
-                        <div class="step-card">
-                            <div class="step-num">2</div>
-                            <span class="step-icon">&#128666;</span>
-                            <h4>We Pick It Up</h4>
-                            <p>Our verified team contacts you and visits your doorstep at a convenient time.</p>
-                        </div>
-                        <div class="step-arrow">&#8594;</div>
-                        <div class="step-card">
-                            <div class="step-num">3</div>
-                            <span class="step-icon">&#11088;</span>
-                            <h4>Earn Rewards</h4>
-                            <p>Points are credited to your account the moment your pickup is marked complete.</p>
-                        </div>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="10-digit mobile number"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">Continue</button>
+
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <div class="trust-badge-icon">✓</div>
+                        <div class="trust-badge-text">Zero charges</div>
                     </div>
-                </section>
-            </div>
-
-            <!-- Sustainability: How Eco-Collect Works -->
-            <div class="login-how" style="margin-top: 0; padding-top: 0;">
-                <section class="how-section">
-                    <p class="section-label">Sustainability First</p>
-                    <h2>Our Eco-System</h2>
-                    <div class="steps-row">
-                        <div class="step-card">
-                            <span class="step-icon">&#127968;</span>
-                            <h4>Free Residential Pickups</h4>
-                            <p>We believe recycling at home should be effortless. That's why doorstep pickups for individuals are always 100% free.</p>
-                        </div>
-                        <div class="step-card">
-                            <span class="step-icon">&#127970;</span>
-                            <h4>Paid Corporate Pickups</h4>
-                            <p>For businesses with bulk e-waste, we offer premium, compliant disposal services with detailed environmental reporting.</p>
-                        </div>
-                        <div class="step-card">
-                            <span class="step-icon">&#129309;</span>
-                            <h4>Certified Partners</h4>
-                            <p>Every item collected is handed over to authorized e-waste recycling partners, ensuring zero landfill footprint.</p>
-                        </div>
+                    <div class="trust-badge">
+                        <div class="trust-badge-icon">⚡</div>
+                        <div class="trust-badge-text">Instant rewards</div>
                     </div>
-                </section>
-            </div>
-
-        </div><!-- /#section-login -->
-
-
-        <!-- ════════════════════════════════════════════════════
-             DASHBOARD SECTION  (hidden until logged in)
-        ════════════════════════════════════════════════════ -->
-        <div id="section-dashboard" class="app-section hidden">
-
-            <!-- Welcome row -->
-            <div class="dash-welcome-row">
-                <div class="dash-welcome-left">
-                    <h2>Hey, <span id="dash-name"></span>! &#128075;</h2>
-                    <p><span class="dash-phone-pill" id="dash-phone-display"></span></p>
-                </div>
-                <button class="btn-logout" id="btn-logout">Logout</button>
-            </div>
-
-            <!-- Stats (hidden for first-time users) -->
-            <div class="dash-stats" id="dash-stats-section">
-                <div class="dash-card">
-                    <span class="dash-icon">&#128230;</span>
-                    <div class="dash-number loading" id="home-total">&#183;&#183;&#183;</div>
-                    <div class="dash-label">My Requests</div>
-                </div>
-                <div class="dash-card">
-                    <span class="dash-icon">&#9989;</span>
-                    <div class="dash-number loading" id="home-completed">&#183;&#183;&#183;</div>
-                    <div class="dash-label">Completed</div>
-                </div>
-                <div class="dash-card">
-                    <span class="dash-icon">&#11088;</span>
-                    <div class="dash-number loading" id="home-points">&#183;&#183;&#183;</div>
-                    <div class="dash-label">Points Earned</div>
-                </div>
-            </div>
-
-            <!-- Points History -->
-            <div class="points-history-section hidden" id="points-history-section">
-                <h3>Points History</h3>
-                <div class="ph-list" id="ph-list">
-                    <!-- dynamically populated -->
-                </div>
-            </div>
-
-            <!-- First-time onboarding (shown when user has no requests) -->
-            <div id="dash-onboarding" class="dash-onboarding hidden">
-
-                <!-- Hero card -->
-                <div class="onboarding-hero">
-                    <span class="onboarding-hero-icon">&#9851;&#65039;</span>
-                    <h3>Recycle Smarter.<br><span class="green">Earn Rewards.</span></h3>
-                    <p class="hero-sub">Schedule a <strong>free doorstep pickup</strong> for your old electronics. We
-                        collect, recycle responsibly, and reward you for it.</p>
-                    <a href="schedule.html" class="onboarding-cta">&#128666;&nbsp; Schedule Your First Pickup</a>
-                    <p class="onboarding-cta-sub">Free &bull; Takes 2 minutes &bull; No commitment</p>
-                </div>
-
-                <!-- Trust pills -->
-                <div class="onboarding-trust">
-                    <div class="trust-pill"><span>&#9989;</span> Free Doorstep Pickup</div>
-                    <div class="trust-pill"><span>&#128274;</span> Safe &amp; Certified Recycling</div>
-                    <div class="trust-pill"><span>&#11088;</span> Earn Reward Points</div>
-                </div>
-
-                <!-- Impact stats -->
-                <div class="onboarding-impact">
-                    <div class="impact-stat">
-                        <div class="impact-number" id="ob-pickups">—</div>
-                        <div class="impact-label">Pickups Completed</div>
-                    </div>
-                    <div class="impact-stat">
-                        <div class="impact-number" id="ob-users">—</div>
-                        <div class="impact-label">Users Served</div>
-                    </div>
-                    <div class="impact-stat">
-                        <div class="impact-number" id="ob-ewaste">—</div>
-                        <div class="impact-label">E-Waste Recycled</div>
+                    <div class="trust-badge">
+                        <div class="trust-badge-icon">🔒</div>
+                        <div class="trust-badge-text">Secure & verified</div>
                     </div>
                 </div>
+            </form>
+        </div>
+    </section>
 
-                <!-- How It Works — shown once here; the bottom duplicate is hidden for first-timers -->
-                <section class="how-section onboarding-steps">
-                    <p class="section-label">Get Started in 3 Simple Steps</p>
-                    <h2>How It Works</h2>
-                    <div class="steps-row">
-                        <div class="step-card">
-                            <div class="step-num">1</div>
-                            <span class="step-icon">&#128221;</span>
-                            <h4>Fill the Form</h4>
-                            <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.
-                            </p>
-                        </div>
-                        <div class="step-arrow">&#8594;</div>
-                        <div class="step-card">
-                            <div class="step-num">2</div>
-                            <span class="step-icon">&#128666;</span>
-                            <h4>We Pick It Up</h4>
-                            <p>Our verified team contacts you and visits your doorstep at a convenient time.</p>
-                        </div>
-                        <div class="step-arrow">&#8594;</div>
-                        <div class="step-card">
-                            <div class="step-num">3</div>
-                            <span class="step-icon">&#11088;</span>
-                            <h4>Earn Rewards</h4>
-                            <p>Points are credited to your account the moment your pickup is marked complete.</p>
+    <!-- ═══════════════════════════════════════════════════════════
+         DASHBOARD SECTION
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="dashboard-section" class="app-section hidden">
+        <!-- Dynamic Navbar injected on page load -->
+
+        <!-- Main Content -->
+        <main class="dashboard-container">
+            <div class="grid-sidebar">
+                <!-- Left Column: Main Dashboard -->
+                <div>
+                    <div class="page-header" style="margin-bottom: var(--space-8);">
+                        <h1>Welcome back! 👋</h1>
+                        <p>Start your sustainable journey and earn rewards for recycling</p>
+                    </div>
+
+                    <!-- Action Cards -->
+                    <div class="action-grid" style="margin-bottom: var(--space-8);">
+                        <a href="schedule.html" class="action-card" style="text-decoration: none; color: inherit;">
+                            <div class="action-card-icon">📱</div>
+                            <h3>Schedule Pickup</h3>
+                            <p>Book a free e-waste pickup at your convenience</p>
+                            <button class="action-card-button">Schedule Now</button>
+                        </a>
+
+                        <a href="track.html" class="action-card" style="text-decoration: none; color: inherit;">
+                            <div class="action-card-icon">📋</div>
+                            <h3>Track Pickups</h3>
+                            <p>Monitor your pickup requests and recycling history</p>
+                            <button class="action-card-button">View History</button>
+                        </a>
+
+                        <div class="action-card" style="cursor: pointer;" onclick="showRewardsInfo()">
+                            <div class="action-card-icon">🏆</div>
+                            <h3>Earn Rewards</h3>
+                            <p>Get instant rewards for every e-waste you recycle</p>
+                            <button class="action-card-button" onclick="showRewardsInfo(event)">Learn More</button>
                         </div>
                     </div>
-                </section>
 
-                <!-- Sustainability: How Eco-Collect Works (Onboarding) -->
-                <section class="how-section onboarding-steps" style="margin-top: 40px; padding-top: 0;">
-                    <p class="section-label">Sustainability First</p>
-                    <h2>Our Eco-System</h2>
-                    <div class="steps-row">
-                        <div class="step-card">
-                            <span class="step-icon">&#127968;</span>
-                            <h4>Free Residential Pickups</h4>
-                            <p>We believe recycling at home should be effortless. That's why doorstep pickups for individuals are always 100% free.</p>
+                    <!-- Benefits Section -->
+                    <div class="benefits-section" style="margin-bottom: 0;">
+                        <div class="benefits-title">
+                            <h2>Why Choose Chakra?</h2>
                         </div>
-                        <div class="step-card">
-                            <span class="step-icon">&#127970;</span>
-                            <h4>Paid Corporate Pickups</h4>
-                            <p>For businesses with bulk e-waste, we offer premium, compliant disposal services with detailed environmental reporting.</p>
-                        </div>
-                        <div class="step-card">
-                            <span class="step-icon">&#129309;</span>
-                            <h4>Certified Partners</h4>
-                            <p>Every item collected is handed over to authorized e-waste recycling partners, ensuring zero landfill footprint.</p>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-
-            <!-- Personal Environmental Impact (hidden for first-time users or 0 completed) -->
-            <div class="impact-section hidden" id="dash-impact-section">
-                <div class="impact-header">
-                    <h3>My Environmental Impact</h3>
-                    <p>Thank you for being an eco-warrior! Here is the direct impact of your completed pickups.</p>
-                </div>
-                <div class="impact-metrics-row">
-                    <div class="personal-impact-card">
-                        <div class="pic-icon">&#128230;</div>
-                        <div class="pic-value" id="impact-pickups">0</div>
-                        <div class="pic-label">Completed Pickups</div>
-                    </div>
-                    <div class="personal-impact-card">
-                        <div class="pic-icon">&#128241;</div>
-                        <div class="pic-value" id="impact-devices">0</div>
-                        <div class="pic-label">Devices Recycled</div>
-                    </div>
-                    <div class="personal-impact-card highlight-card">
-                        <div class="pic-icon">&#127793;</div>
-                        <div class="pic-value"><span id="impact-ewaste">0</span> kg</div>
-                        <div class="pic-label">Est. E-Waste Recycled</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent pickups (hidden for first-time users) -->
-            <div class="recent-section" id="dash-recent-section">
-                <div class="recent-header">
-                    <h3>Recent Pickups</h3>
-                    <a href="track.html">View all &#8594;</a>
-                </div>
-                <div id="recent-list">
-                    <div class="recent-skel">
-                        <div class="recent-skel-circle"></div>
-                        <div class="recent-skel-lines">
-                            <div class="recent-skel-line"></div>
-                            <div class="recent-skel-line"></div>
-                        </div>
-                    </div>
-                    <div class="recent-skel">
-                        <div class="recent-skel-circle"></div>
-                        <div class="recent-skel-lines">
-                            <div class="recent-skel-line"></div>
-                            <div class="recent-skel-line"></div>
-                        </div>
-                    </div>
-                    <div class="recent-skel">
-                        <div class="recent-skel-circle"></div>
-                        <div class="recent-skel-lines">
-                            <div class="recent-skel-line"></div>
-                            <div class="recent-skel-line"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick actions (hidden for first-time users — onboarding CTA takes its place) -->
-            <div class="quick-actions" id="dash-quick-actions">
-                <a href="schedule.html" class="quick-btn quick-btn-primary">&#128666; Schedule Pickup</a>
-                <a href="track.html" class="quick-btn quick-btn-secondary">&#128230; My Pickups</a>
-            </div>
-
-            <!-- Rewards Teaser (Visible to all logged-in users) -->
-            <div class="rewards-teaser card glass">
-                <div class="rewards-teaser-header">
-                    <div class="rewards-teaser-icon">&#127873;</div>
-                    <div class="rewards-teaser-content">
-                        <h3>Future Rewards (Coming Soon!)</h3>
-                        <p>Every pickup earns you <strong>Eco-Points</strong> based on the weight and type of device.
-                            Work towards these upcoming milestones:</p>
-                    </div>
-                </div>
-
-                <!-- Progress Tracker -->
-                <div class="reward-progress-module">
-                    <div class="progress-header">
-                        <span class="progress-message" id="reward-progress-message">Calculating...</span>
-                        <span class="progress-points" id="reward-progress-points">0 Pts</span>
-                    </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" id="reward-progress-fill" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <!-- Reward Cards -->
-                <div class="reward-cards-row">
-                    <div class="reward-milestone-card" id="milestone-500">
-                        <div class="rm-icon">&#127793;</div>
-                        <div class="rm-title">Tree Plantation</div>
-                        <div class="rm-pts">500 Pts</div>
-                        <div class="rm-status">Coming Soon</div>
-                    </div>
-                    <div class="reward-milestone-card" id="milestone-1500">
-                        <div class="rm-icon">&#127815;</div>
-                        <div class="rm-title">Eco Discounts</div>
-                        <div class="rm-pts">1,500 Pts</div>
-                        <div class="rm-status">Coming Soon</div>
-                    </div>
-                    <div class="reward-milestone-card" id="milestone-3000">
-                        <div class="rm-icon">&#128179;</div>
-                        <div class="rm-title">Gift Cards</div>
-                        <div class="rm-pts">3,000 Pts</div>
-                        <div class="rm-status">Coming Soon</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- How It Works (returning users; hidden for first-timers who see it inside onboarding) -->
-            <section class="how-section" id="dash-how-section">
-                <p class="section-label">Simple Process</p>
-                <h2>How It Works</h2>
-                <div class="steps-row">
-                    <div class="step-card">
-                        <div class="step-num">1</div>
-                        <span class="step-icon">&#128221;</span>
-                        <h4>Fill the Form</h4>
-                        <p>Select your device category, enter your address, and submit. Takes less than 2 minutes.</p>
-                    </div>
-                    <div class="step-arrow">&#8594;</div>
-                    <div class="step-card">
-                        <div class="step-num">2</div>
-                        <span class="step-icon">&#128666;</span>
-                        <h4>We Pick It Up</h4>
-                        <p>Our verified team contacts you and visits your doorstep at a convenient time.</p>
-                    </div>
-                    <div class="step-arrow">&#8594;</div>
-                    <div class="step-card">
-                        <div class="step-num">3</div>
-                        <span class="step-icon">&#11088;</span>
-                        <h4>Earn Rewards</h4>
-                        <p>Points are credited to your account the moment your pickup is marked complete.</p>
-                    </div>
-                </div>
-            </section>
-
-        </div><!-- /#section-dashboard -->
-
-        <section class="social-proof-section" id="social-proof-section">
-            <p class="section-label">Community Impact</p>
-            <h2>Trusted by the Community</h2>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon">&#128666;</div>
-                    <div class="stat-number"><span class="count-up" id="sp-pickups" data-target="0">0</span>+</div>
-                    <div class="stat-label">Pickups Completed</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">&#9851;&#65039;</div>
-                    <div class="stat-number"><span class="count-up" id="sp-ewaste" data-target="0">0</span>+</div>
-                    <div class="stat-label">kg E-Waste Collected</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">&#128101;</div>
-                    <div class="stat-number"><span class="count-up" id="sp-users" data-target="0">0</span>+</div>
-                    <div class="stat-label">Happy Users</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">&#127793;</div>
-                    <div class="stat-number"><span style="color:var(--primary-color)">&#10004;</span></div>
-                    <div class="stat-label">Positive Environmental Impact</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="faq-section" id="faq-section">
-            <p class="section-label">Common Questions</p>
-            <h2>Frequently Asked Questions</h2>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Is pickup really free?</span>
-                        <span class="faq-icon">&#10010;</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes! Our doorstep pickup service is 100% free of charge. You don't have to pay anything—in
-                            fact, you earn rewards for recycling.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What condition should my device be in?</span>
-                        <span class="faq-icon">&#10010;</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>We accept devices in any condition—working, broken, or completely dead. All components are
-                            safely processed and recycled.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Will my personal data be deleted?</span>
-                        <span class="faq-icon">&#10010;</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Absolutely. We follow strict data destruction protocols. All storage devices are securely
-                            wiped or physically destroyed before recycling.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>What happens to my device after collection?</span>
-                        <span class="faq-icon">&#10010;</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Your device is sent to our certified recycling facilities. Usable parts are recovered, and
-                            toxic materials are safely disposed of to protect the environment.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>When will the pickup be confirmed?</span>
-                        <span class="faq-icon">&#10010;</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Our team will call your registered phone number within 24 hours of your request to confirm
-                            the exact time and pickup details.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <footer class="site-footer">
-            <p>&#9851;&#65039; Eco-Collect &nbsp;&middot;&nbsp; Dispose responsibly, earn meaningfully.</p>
-        </footer>
-
-    </div><!-- /.home-wrap -->
-
-    <script src="auth.js?v=3"></script>
-    <script>
-        // Navbar always present — shows Home + Login when logged out, Dashboard + Logout when logged in
-        injectNavbar('home');
-        // API_BASE is defined globally in auth.js.
-
-        const CATEGORY_ICONS = {
-            Mobile: '📱', Laptop: '💻',
-            Accessories: '🎧', 'Large Appliances': '🏠'
-        };
-
-        let pendingPhone = '';
-
-        // Strip non-digits live from phone input
-        document.addEventListener('DOMContentLoaded', () => {
-            const el = document.getElementById('app-phone');
-            if (el) el.addEventListener('input', () => {
-                const clean = el.value.replace(/\D/g, '');
-                if (el.value !== clean) el.value = clean;
-            });
-        });
-
-        // ── App entry: check session immediately ───────────────────────────────
-        (function init() {
-            const user = getUser();
-            if (user) {
-                document.getElementById('section-login').classList.add('hidden');
-                document.getElementById('section-dashboard').classList.remove('hidden');
-                document.getElementById('dash-name').textContent = user.full_name || user.phone_number;
-                document.getElementById('dash-phone-display').textContent = user.phone_number;
-                fetchDashboard(user.phone_number);
-            }
-            // else: #section-login is already visible by default
-        })();
-
-        // ── Phone step ─────────────────────────────────────────────────────────
-        document.getElementById('btn-continue').addEventListener('click', handleContinue);
-        document.getElementById('app-phone').addEventListener('keydown', e => {
-            if (e.key === 'Enter') handleContinue();
-        });
-
-        async function handleContinue() {
-            const raw = document.getElementById('app-phone').value.trim();
-            const phone = raw.replace(/\D/g, ''); // always use clean digits
-            if (phone.length < 10) {
-                showErr('phone-error', 'Please enter a valid 10-digit phone number.');
-                return;
-            }
-            hideErr('phone-error');
-
-            const btn = document.getElementById('btn-continue');
-            btn.disabled = true;
-            btn.textContent = 'Checking…';
-
-            try {
-                const res = await fetch(
-                    `${API_BASE}/api/requests/track?phone=${encodeURIComponent(phone)}`
-                );
-
-                if (res.status === 404) {
-                    // New user → collect name
-                    pendingPhone = phone;
-                    showNameStep();
-                } else if (res.ok) {
-                    const data = await res.json();
-                    const name = (data.user && (data.user.full_name || data.user.name)) || '';
-                    const user = { full_name: name || phone, phone_number: phone };
-                    setUser(user);
-                    enterDashboard(user, data);
-                } else {
-                    showErr('phone-error', `Server error (${res.status}). Please try again.`);
-                }
-            } catch (_) {
-                showErr('phone-error', 'Network error. Please check your connection.');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = 'Continue &#8594;';
-            }
-        }
-
-        // ── Name step ──────────────────────────────────────────────────────────
-        document.getElementById('btn-signup').addEventListener('click', handleSignup);
-        document.getElementById('app-name').addEventListener('keydown', e => {
-            if (e.key === 'Enter') handleSignup();
-        });
-
-        function handleSignup() {
-            const name = document.getElementById('app-name').value.trim();
-            if (!name) { showErr('name-error', 'Please enter your name.'); return; }
-            const user = { full_name: name, phone_number: pendingPhone };
-            setUser(user);
-            enterDashboard(user, null);
-        }
-
-        // ── Back to phone step ─────────────────────────────────────────────────
-        document.getElementById('btn-back-to-phone').addEventListener('click', () => {
-            hideErr('phone-error');
-            pendingPhone = '';
-            showPhoneStep();
-        });
-
-        // ── Logout ─────────────────────────────────────────────────────────────
-        document.getElementById('btn-logout').addEventListener('click', handleLogout);
-
-        function handleLogout() {
-            clearUser();
-            location.reload(); // Page reloads — navbar rebuilds without user, login section shown
-        }
-
-        // ── Enter dashboard ────────────────────────────────────────────────────
-        function enterDashboard(user, preloadedData) {
-            document.getElementById('section-login').classList.add('hidden');
-            document.getElementById('section-dashboard').classList.remove('hidden');
-
-            document.getElementById('dash-name').textContent = user.full_name || user.phone_number;
-            document.getElementById('dash-phone-display').textContent = user.phone_number;
-
-            // Re-inject navbar if it's currently showing the Login button (user just logged in inline)
-            if (document.querySelector('.nav-login')) {
-                const oldNav = document.querySelector('.eco-navbar');
-                if (oldNav) {
-                    oldNav.remove();
-                    const wrap = document.querySelector('.home-wrap');
-                    if (wrap) wrap.style.paddingTop = '';
-                }
-                injectNavbar('home');
-            }
-
-            if (preloadedData) {
-                renderDashboard(preloadedData);
-            } else {
-                fetchDashboard(user.phone_number);
-            }
-        }
-
-        // ── Fetch & render dashboard ───────────────────────────────────────────
-        async function fetchDashboard(phone) {
-            setNumbers('···', '···', '···', true);
-            showRecentSkeletons();
-
-            try {
-                const res = await fetch(
-                    `${API_BASE}/api/requests/track?phone=${encodeURIComponent(phone)}`
-                );
-                if (res.status === 404) {
-                    renderDashboard(null);
-                } else if (res.ok) {
-                    renderDashboard(await res.json());
-                } else {
-                    setNumbers('–', '–', '–');
-                    showRecentError();
-                }
-            } catch (_) {
-                setNumbers('–', '–', '–');
-                showRecentError();
-            }
-        }
-
-        // Customer-facing status labels (mirrors track.js — keep in sync)
-        const FRIENDLY_STATUS_DASH = {
-            'Pending': 'Request Received',
-            'Accepted': 'Pickup Confirmed',
-            'Pickup Scheduled': 'Pickup Confirmed',
-            'Completed': 'Recycled ✓',
-            'Cancelled': 'Cancelled',
-        };
-
-        function renderDashboard(data) {
-            let requests = data
-                ? (Array.isArray(data) ? data : (data.requests || []))
-                : [];
-
-            const statsSection = document.getElementById('dash-stats-section');
-            const recentSection = document.getElementById('dash-recent-section');
-            const quickActions = document.getElementById('dash-quick-actions');
-            const howSection = document.getElementById('dash-how-section');
-            const onboarding = document.getElementById('dash-onboarding');
-
-            if (requests.length === 0) {
-                // First-time user — hide all returning-user content, show onboarding
-                if (statsSection) statsSection.classList.add('hidden');
-                if (recentSection) recentSection.classList.add('hidden');
-                if (quickActions) quickActions.classList.add('hidden');
-                if (howSection) howSection.classList.add('hidden');
-                if (onboarding) onboarding.classList.remove('hidden');
-                return;
-            }
-
-            // Returning user — hide onboarding, restore all sections
-            if (onboarding) onboarding.classList.add('hidden');
-            if (statsSection) statsSection.classList.remove('hidden');
-            if (recentSection) recentSection.classList.remove('hidden');
-            if (quickActions) quickActions.classList.remove('hidden');
-            if (howSection) howSection.classList.remove('hidden');
-
-            const total = requests.length;
-            const completed = requests.filter(r => r.status === 'Completed').length;
-            const points = requests
-                .filter(r => r.status === 'Completed')
-                .reduce((s, r) => s + (r.estimated_points || 0), 0);
-
-            setNumbers(total, completed, points);
-            renderRecentList(requests);
-            updateRewardsProgress(points);
-            updateEnvironmentalImpact(requests);
-            renderPointsHistory(requests);
-        }
-
-        function renderPointsHistory(requests) {
-            const historySection = document.getElementById('points-history-section');
-            const historyList = document.getElementById('ph-list');
-            if (!historySection || !historyList) return;
-
-            const completedRequests = requests
-                .filter(r => r.status === 'Completed' && (r.estimated_points || 0) > 0)
-                .sort((a, b) => new Date(b.submitted_at || b.created_at || 0) - new Date(a.submitted_at || a.created_at || 0));
-
-            if (completedRequests.length === 0) {
-                historySection.classList.add('hidden');
-                return;
-            }
-
-            historySection.classList.remove('hidden');
-            const topCompleted = completedRequests.slice(0, 10);
-
-            historyList.innerHTML = topCompleted.map(r => {
-                const icon = CATEGORY_ICONS[r.category] || '📦';
-                let dateStr = 'Recently';
-                if (r.submitted_at || r.created_at) {
-                    const d = new Date(r.submitted_at || r.created_at);
-                    if (!isNaN(d)) {
-                        dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-                    }
-                }
-                return `
-                    <div class="ph-item">
-                        <div class="ph-item-left">
-                            <span class="ph-item-icon">${icon}</span>
-                            <div>
-                                <div class="ph-item-title">${r.category} Pickup</div>
-                                <div class="ph-item-date">${dateStr}</div>
+                        <div class="benefits-grid">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🚗</div>
+                                <div class="benefit-text">Free Pickup from Your Home</div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">💰</div>
+                                <div class="benefit-text">Instant Rewards for Your Items</div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">♻️</div>
+                                <div class="benefit-text">Responsible Recycling</div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">🌍</div>
+                                <div class="benefit-text">Environmental Impact Tracking</div>
                             </div>
                         </div>
-                        <div class="ph-item-pts">+${r.estimated_points} pts</div>
                     </div>
-                `;
-            }).join('');
-        }
+                </div>
 
-        function renderRecentList(requests) {
-            const el = document.getElementById('recent-list');
-
-            const recent = [...requests].reverse().slice(0, 4);
-            el.innerHTML = recent.map(r => {
-                const icon = CATEGORY_ICONS[r.category] || '📦';
-                const cls = 'status-' + (r.status || 'pending').toLowerCase().replace(/\s+/g, '-');
-                const friendlyLabel = FRIENDLY_STATUS_DASH[r.status] || r.status;
-                return `
-                    <div class="recent-card">
-                        <span class="recent-icon">${icon}</span>
-                        <div class="recent-info">
-                            <span class="recent-category">${esc(r.category)}</span>
-                            <span class="recent-addr">${esc(r.address)}</span>
+                <!-- Right Column: Sidebar Stats & Info -->
+                <div class="sticky-sidebar">
+                    <!-- Stats Section -->
+                    <div class="card" style="margin-bottom: var(--space-6); background: var(--color-bg-secondary);">
+                        <h3 style="margin-top: 0; margin-bottom: var(--space-4); color: var(--color-text-primary); font-size: 1.2rem;">📊 Your Metrics</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                            <div style="background: var(--color-bg-primary); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border-light); display: flex; align-items: center; justify-content: space-between;">
+                                <div>
+                                    <div style="font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-text-primary);" id="total-pickups">0</div>
+                                    <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); text-transform: uppercase; font-weight: 600;">Total Pickups</div>
+                                </div>
+                                <div style="font-size: 2rem;">📦</div>
+                            </div>
+                            
+                            <div style="background: var(--color-bg-primary); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border-light); display: flex; align-items: center; justify-content: space-between;">
+                                <div>
+                                    <div style="font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-primary);" id="total-rewards">0</div>
+                                    <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); text-transform: uppercase; font-weight: 600;">Reward Points Earned</div>
+                                </div>
+                                <div style="font-size: 2rem;">🏆</div>
+                            </div>
+                            
+                            <div style="background: var(--color-bg-primary); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border-light); display: flex; align-items: center; justify-content: space-between;">
+                                <div>
+                                    <div style="font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-text-primary);" id="kg-recycled">0</div>
+                                    <div style="font-size: var(--font-size-xs); color: var(--color-text-secondary); text-transform: uppercase; font-weight: 600;">kg Recycled</div>
+                                </div>
+                                <div style="font-size: 2rem;">🌱</div>
+                            </div>
                         </div>
-                        <span class="recent-status ${cls}">${esc(friendlyLabel)}</span>
-                    </div>`;
-            }).join('');
-        }
-
-        // ── Skeleton / error ───────────────────────────────────────────────────
-        function showRecentSkeletons() {
-            const skel = `
-                <div class="recent-skel">
-                    <div class="recent-skel-circle"></div>
-                    <div class="recent-skel-lines">
-                        <div class="recent-skel-line"></div>
-                        <div class="recent-skel-line"></div>
                     </div>
-                </div>`;
-            document.getElementById('recent-list').innerHTML = skel.repeat(3);
-        }
 
-        function showRecentError() {
-            document.getElementById('recent-list').innerHTML =
-                `<div class="dash-inline-error">
-                    Could not load pickups.
-                    <a onclick="location.reload()">Retry</a>
-                </div>`;
-        }
+                    <!-- Environmental Impact Calculator Card -->
+                    <div class="card" id="impact-calculator-card" style="margin-bottom: var(--space-6); background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #bbf7d0;">
+                        <h3 style="margin-top: 0; margin-bottom: var(--space-3); color: #166534; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">🌱 Environmental Impact</h3>
+                        <p style="font-size: var(--font-size-sm); color: #15803d; margin-bottom: var(--space-4); line-height: 1.5;">
+                            Your recycling efforts have a direct positive impact on the planet. Here's what you've achieved so far:
+                        </p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4);">
+                            <div style="background: white; padding: var(--space-3); border-radius: var(--radius-md); text-align: center; border: 1px solid #bbf7d0; box-shadow: 0 2px 4px rgba(22, 101, 52, 0.05);">
+                                <div style="font-size: 1.5rem; margin-bottom: 4px;">🌳</div>
+                                <div style="font-size: var(--font-size-xl); font-weight: 700; color: #166534;" id="impact-trees">0</div>
+                                <div style="font-size: 10px; color: #15803d; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Trees Saved</div>
+                            </div>
+                            <div style="background: white; padding: var(--space-3); border-radius: var(--radius-md); text-align: center; border: 1px solid #bbf7d0; box-shadow: 0 2px 4px rgba(22, 101, 52, 0.05);">
+                                <div style="font-size: 1.5rem; margin-bottom: 4px;">💧</div>
+                                <div style="font-size: var(--font-size-xl); font-weight: 700; color: #166534;" id="impact-water">0 L</div>
+                                <div style="font-size: 10px; color: #15803d; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Water Saved</div>
+                            </div>
+                            <div style="background: white; padding: var(--space-3); border-radius: var(--radius-md); text-align: center; border: 1px solid #bbf7d0; box-shadow: 0 2px 4px rgba(22, 101, 52, 0.05); grid-column: span 2;">
+                                <div style="font-size: 1.5rem; margin-bottom: 4px;">⚡</div>
+                                <div style="font-size: var(--font-size-xl); font-weight: 700; color: #166534;" id="impact-energy">0 kWh</div>
+                                <div style="font-size: 10px; color: #15803d; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Energy Conserved</div>
+                            </div>
+                        </div>
+                        <div style="font-size: var(--font-size-xs); color: #166534; text-align: center; font-weight: 500; opacity: 0.8;">
+                            Based on global e-waste recycling metrics.
+                        </div>
+                    </div>
 
-        // ── Stat helpers ───────────────────────────────────────────────────────
-        function setNumbers(total, completed, points, isLoading) {
-            const ids = ['home-total', 'home-completed', 'home-points'];
-            ids.forEach(id => document.getElementById(id).classList.toggle('loading', !!isLoading));
-            document.getElementById('home-total').textContent = fmt(total);
-            document.getElementById('home-completed').textContent = fmt(completed);
-            document.getElementById('home-points').textContent = fmt(points);
-        }
+                    <!-- Referral Card -->
+                    <div class="card" style="margin-bottom: var(--space-6); background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #bfdbfe;">
+                        <h3 style="margin-top: 0; margin-bottom: var(--space-1); color: #1e40af; font-size: 1.15rem;">🎁 Refer &amp; Earn</h3>
+                        <p style="font-size: var(--font-size-sm); color: #1d4ed8; margin-bottom: var(--space-4); line-height: 1.5;">
+                            Invite friends to Chakra. You both earn <strong>500 bonus points</strong> when they complete their first pickup.
+                        </p>
 
-        function fmt(v) {
-            return typeof v === 'number' ? v.toLocaleString() : v;
-        }
+                        <!-- Your code -->
+                        <div style="background: white; border-radius: var(--radius-md); border: 1px solid #bfdbfe; padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);">
+                            <div>
+                                <div style="font-size: 10px; text-transform: uppercase; font-weight: 700; color: #1e40af; letter-spacing: 0.5px; margin-bottom: 2px;">Your Code</div>
+                                <div style="font-size: var(--font-size-xl); font-weight: 700; color: #1e3a8a; letter-spacing: 2px;" id="referral-code">—</div>
+                            </div>
+                            <button onclick="copyReferralCode()" style="background: #1d4ed8; color: white; border: none; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); font-weight: 600; font-size: var(--font-size-sm); cursor: pointer; white-space: nowrap;">Copy</button>
+                        </div>
 
-        // ── Rewards Logic ──────────────────────────────────────────────────────
-        function updateRewardsProgress(pts) {
-            const milestones = [
-                { pts: 500, name: 'Tree Plantation' },
-                { pts: 1500, name: 'Eco Discounts' },
-                { pts: 3000, name: 'Gift Cards' }
-            ];
+                        <!-- Stats row -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-bottom: var(--space-4);">
+                            <div style="background: white; border-radius: var(--radius-md); border: 1px solid #bfdbfe; padding: var(--space-3); text-align: center;">
+                                <div style="font-size: var(--font-size-xl); font-weight: 700; color: #1e40af;" id="total-referrals">0</div>
+                                <div style="font-size: 10px; text-transform: uppercase; font-weight: 600; color: #1d4ed8;">Referred</div>
+                            </div>
+                            <div style="background: white; border-radius: var(--radius-md); border: 1px solid #bfdbfe; padding: var(--space-3); text-align: center;">
+                                <div style="font-size: var(--font-size-xl); font-weight: 700; color: #1e40af;" id="bonus-earned">0</div>
+                                <div style="font-size: 10px; text-transform: uppercase; font-weight: 600; color: #1d4ed8;">Bonus pts</div>
+                            </div>
+                        </div>
 
-            let nextMilestone = milestones[milestones.length - 1];
-            let currentTierIndex = -1;
+                        <!-- Share buttons -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-bottom: var(--space-4);">
+                            <button onclick="shareViaWhatsApp()" style="background: #25D366; color: white; border: none; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); font-weight: 600; font-size: var(--font-size-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                <span>WhatsApp</span>
+                            </button>
+                            <button onclick="shareViaEmail()" style="background: white; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); font-weight: 600; font-size: var(--font-size-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                <span>Email</span>
+                            </button>
+                        </div>
 
-            for (let i = 0; i < milestones.length; i++) {
-                if (pts < milestones[i].pts) {
-                    nextMilestone = milestones[i];
-                    break;
-                } else {
-                    currentTierIndex = i;
-                }
+                        <!-- Who you've referred -->
+                        <div id="referrals-list" style="font-size: var(--font-size-sm);"></div>
+                    </div>
+
+                    <!-- Recycling Tip Card -->
+                    <div class="card">
+                        <h3 style="margin-top: 0; margin-bottom: var(--space-2); color: var(--color-text-primary); font-size: 1.15rem;">💡 Green Tip</h3>
+                        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: 0; line-height: 1.5;">
+                            Do not attempt to open or puncture old lithium-ion batteries. Keep them in a dry, cool place until our certified collection agent arrives!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="learn-more-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">🏆 Chakra Rewards Program</h2>
+                <button class="modal-close" onclick="closeModal('learn-more-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: var(--color-bg-secondary); padding: var(--space-6); border-radius: var(--radius-lg); margin-bottom: var(--space-6);">
+                    <h3 style="color: var(--color-text-primary); margin-top: 0;">Earn Points for Every Recycled Item</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4);">
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: var(--space-2);">📱</div>
+                            <div style="font-weight: 600; color: var(--color-text-primary);">Mobile</div>
+                            <div style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-primary);">200 pts</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: var(--space-2);">💻</div>
+                            <div style="font-weight: 600; color: var(--color-text-primary);">Laptop</div>
+                            <div style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-primary);">500 pts</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: var(--space-2);">🎧</div>
+                            <div style="font-weight: 600; color: var(--color-text-primary);">Accessories</div>
+                            <div style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-primary);">50 pts</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; margin-bottom: var(--space-2);">📺</div>
+                            <div style="font-weight: 600; color: var(--color-text-primary);">Appliances</div>
+                            <div style="font-size: var(--font-size-lg); font-weight: 700; color: var(--color-primary);">1000 pts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #e0e7ff; padding: var(--space-6); border-radius: var(--radius-lg); border-left: 4px solid #1863DC;">
+                    <h3 style="color: #1863DC; margin-top: 0;">Redeem Your Points</h3>
+                    <p style="color: var(--color-text-secondary); margin: var(--space-2) 0;">Convert points to amazing rewards:</p>
+                    <ul style="list-style: none; padding: 0; margin: var(--space-4) 0;">
+                        <li style="padding: var(--space-2) 0; color: var(--color-text-secondary);"><strong>💰 Cashback:</strong> 100 points = ₹50 cashback</li>
+                        <li style="padding: var(--space-2) 0; color: var(--color-text-secondary);"><strong>🎁 Gift Cards:</strong> 200 points = ₹100 voucher</li>
+                        <li style="padding: var(--space-2) 0; color: var(--color-text-secondary);"><strong>📚 Eco Merch:</strong> 150 points = Eco-Friendly Products</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="rewards-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">My Reward Points</h2>
+                <button class="modal-close" onclick="closeModal('rewards-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: var(--space-8);">
+                    <div style="font-size: 64px; margin-bottom: var(--space-4);">🏆</div>
+                    <div style="font-size: var(--font-size-4xl); font-weight: 700; color: var(--color-primary); margin-bottom: var(--space-2);" id="total-points">1150</div>
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">Total Reward Points Earned</p>
+                </div>
+
+                <div style="background: var(--color-bg-secondary); padding: var(--space-6); border-radius: var(--radius-lg); margin-bottom: var(--space-6);">
+                    <h3 style="margin-top: 0; color: var(--color-text-primary);">Claim & Redeem</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <button onclick="claimRewards()" style="padding: var(--space-4); background-color: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; transition: all var(--transition-base);" onmouseover="this.style.backgroundColor=getComputedStyle(document.documentElement).getPropertyValue('--color-primary-dark')" onmouseout="this.style.backgroundColor=getComputedStyle(document.documentElement).getPropertyValue('--color-primary');">
+                            💰 Cashback
+                        </button>
+                        <button onclick="redeemGiftcard()" style="padding: var(--space-4); background-color: var(--color-secondary); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; transition: all var(--transition-base);" onmouseover="this.style.backgroundColor='#134bb8'" onmouseout="this.style.backgroundColor=getComputedStyle(document.documentElement).getPropertyValue('--color-secondary');">
+                            🎁 Gift Card
+                        </button>
+                    </div>
+                </div>
+
+                <div style="background: #dcfce7; padding: var(--space-4); border-radius: var(--radius-md); border-left: 4px solid var(--color-primary); color: #166534;">
+                    <p style="margin: 0; font-weight: 600;">✓ Every pickup gets you closer to amazing rewards!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 class="modal-title">My Profile</h2>
+                <button class="modal-close" onclick="closeModal('profile-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- Profile Info Section -->
+                <div style="margin-bottom: var(--space-8);">
+                    <h3 style="font-size: var(--font-size-lg); font-weight: 700; margin-bottom: var(--space-4);">Personal Information</h3>
+
+                    <div style="background: var(--color-bg-secondary); padding: var(--space-6); border-radius: var(--radius-lg);">
+                        <div style="margin-bottom: var(--space-4);">
+                            <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">Full Name</label>
+                            <input type="text" id="profile-name" placeholder="Enter your name" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2); font-size: var(--font-size-base);">
+                        </div>
+
+                        <div style="margin-bottom: var(--space-4);">
+                            <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">Email</label>
+                            <input type="email" id="profile-email" placeholder="Enter your email" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2); font-size: var(--font-size-base);">
+                        </div>
+
+                        <div style="margin-bottom: var(--space-4);">
+                            <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">Phone Number</label>
+                            <input type="tel" id="profile-phone" placeholder="Phone number" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2); font-size: var(--font-size-base);" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div style="margin-bottom: var(--space-8);">
+                    <h3 style="font-size: var(--font-size-lg); font-weight: 700; margin-bottom: var(--space-4);">Recycling Stats</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div style="background: var(--color-bg-secondary); padding: var(--space-4); border-radius: var(--radius-md); text-align: center;">
+                            <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">Total Pickups</div>
+                            <div style="font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-primary);" id="profile-pickups">0</div>
+                        </div>
+                        <div style="background: var(--color-bg-secondary); padding: var(--space-4); border-radius: var(--radius-md); text-align: center;">
+                            <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2);">Weight Recycled</div>
+                            <div style="font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-primary);" id="profile-weight">0kg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Addresses Section -->
+                <div style="margin-bottom: var(--space-8);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+                        <h3 style="font-size: var(--font-size-lg); font-weight: 700; margin: 0;">Saved Addresses</h3>
+                        <button onclick="openAddressForm()" style="padding: var(--space-2) var(--space-4); background-color: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; font-size: var(--font-size-sm);">+ Add Address</button>
+                    </div>
+
+                    <div id="addresses-list" style="background: var(--color-bg-secondary); padding: var(--space-4); border-radius: var(--radius-md); min-height: 100px;">
+                        <p style="color: var(--color-text-secondary); margin: 0; text-align: center;">No addresses saved yet</p>
+                    </div>
+
+                    <!-- Add Address Form (Hidden by default) -->
+                    <form id="address-form" style="display: none; background: var(--color-bg-secondary); padding: var(--space-6); border-radius: var(--radius-lg); margin-top: var(--space-4);">
+                        <h4 style="margin-top: 0;">Add New Address</h4>
+                        <div style="margin-bottom: var(--space-4);">
+                            <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">Flat / House No.</label>
+                            <input type="text" id="addr-flat" placeholder="e.g., 123-A" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2);" required>
+                        </div>
+                        <div style="margin-bottom: var(--space-4);">
+                            <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">Area / Street</label>
+                            <input type="text" id="addr-area" placeholder="e.g., Banjara Hills" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2);" required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+                            <div>
+                                <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">City</label>
+                                <input type="text" id="addr-city" placeholder="e.g., Hyderabad" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2);" required>
+                            </div>
+                            <div>
+                                <label style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 600;">Pincode</label>
+                                <input type="text" id="addr-pincode" placeholder="e.g., 500034" style="width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-top: var(--space-2);" required>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: var(--space-4);">
+                            <button type="submit" style="flex: 1; padding: var(--space-3) var(--space-4); background-color: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer;">Save Address</button>
+                            <button type="button" onclick="closeAddressForm()" style="flex: 1; padding: var(--space-3) var(--space-4); background-color: var(--color-bg-tertiary); color: var(--color-text-primary); border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Save Button -->
+                <button onclick="saveProfileChanges()" style="width: 100%; padding: var(--space-3) var(--space-4); background-color: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; font-size: var(--font-size-base);">💾 Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Settings</h2>
+                <button class="modal-close" onclick="closeModal('settings-modal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="settings-form" onsubmit="saveSettings(event)">
+                    <div style="margin-bottom: var(--space-6);">
+                        <label style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); background: var(--color-bg-secondary); border-radius: var(--radius-md); cursor: pointer;">
+                            <input type="checkbox" id="email-notif" checked style="width: 20px; height: 20px; cursor: pointer;">
+                            <span style="flex: 1;">
+                                <div style="font-weight: 600; color: var(--color-text-primary);">Email Notifications</div>
+                                <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">Get updates about pickups</div>
+                            </span>
+                        </label>
+                    </div>
+                    <div style="margin-bottom: var(--space-6);">
+                        <label style="display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); background: var(--color-bg-secondary); border-radius: var(--radius-md); cursor: pointer;">
+                            <input type="checkbox" id="sms-notif" checked style="width: 20px; height: 20px; cursor: pointer;">
+                            <span style="flex: 1;">
+                                <div style="font-weight: 600; color: var(--color-text-primary);">SMS Notifications</div>
+                                <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">Get SMS reminders</div>
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" style="width: 100%; padding: var(--space-3) var(--space-4); background-color: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; min-height: 44px;">💾 Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Addresses storage
+        let userAddresses = [];
+        let hasUnsavedChanges = false;
+
+        // Modal functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                const closeBtn = modal.querySelector('.modal-close');
+                if (closeBtn) closeBtn.focus();
             }
+        }
 
-            const msgEl = document.getElementById('reward-progress-message');
-            const ptsEl = document.getElementById('reward-progress-points');
-            const fillEl = document.getElementById('reward-progress-fill');
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('active');
+        }
 
-            if (pts >= milestones[milestones.length - 1].pts) {
-                msgEl.innerHTML = `You've reached all upcoming milestones!`;
-                fillEl.style.width = '100%';
-            } else {
-                const diff = nextMilestone.pts - pts;
-                msgEl.innerHTML = `You are <strong>${fmt(diff)} points</strong> away from the ${nextMilestone.name} milestone!`;
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('eco-profile-dropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        }
 
-                const prevPts = currentTierIndex >= 0 ? milestones[currentTierIndex].pts : 0;
-                const range = nextMilestone.pts - prevPts;
-                const progress = pts - prevPts;
-                const percent = Math.min(100, Math.max(0, (progress / range) * 100));
-
-                // Set timeout to allow CSS transition to play after render
-                setTimeout(() => {
-                    fillEl.style.width = `${percent}%`;
-                }, 100);
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('eco-profile-dropdown');
+            const profileBtn = e.target.closest('#eco-nav-profile-btn');
+            if (dropdown && !dropdown.contains(e.target) && !profileBtn) {
+                dropdown.classList.add('hidden');
             }
+        });
 
-            ptsEl.textContent = `${fmt(pts)} Pts`;
-
-            // Update card states
-            milestones.forEach(m => {
-                const card = document.getElementById(`milestone-${m.pts}`);
-                if (card) {
-                    if (pts >= m.pts) {
-                        card.classList.add('achieved');
-                        card.querySelector('.rm-status').textContent = 'Milestone Reached';
-                    } else {
-                        card.classList.remove('achieved');
-                        card.querySelector('.rm-status').textContent = 'Coming Soon';
+        // Close modal with Escape key
+        document.addEventListener('keydown', async (e) => {
+            if (e.key === 'Escape') {
+                if (hasUnsavedChanges && document.getElementById('profile-modal').classList.contains('active')) {
+                    if (!await showUIConfirm('Unsaved Changes', 'Close without saving your changes?', 'Discard')) {
+                        return;
                     }
                 }
+                document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+                hasUnsavedChanges = false;
+            }
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', async (e) => {
+                if (e.target === overlay) {
+                    if (hasUnsavedChanges && overlay.id === 'profile-modal') {
+                        if (!await showUIConfirm('Unsaved Changes', 'Close without saving your changes?', 'Discard')) {
+                            return;
+                        }
+                        hasUnsavedChanges = false;
+                    }
+                    closeModal(overlay.id);
+                }
             });
-        }
+        });
 
-        // ── Environmental Impact Logic ─────────────────────────────────────────
-        function updateEnvironmentalImpact(requests) {
-            const impactSection = document.getElementById('dash-impact-section');
-            if (!impactSection) return;
+        // Initialize everything on DOMContentLoaded
+        window.addEventListener('DOMContentLoaded', () => {
+            const user = getUser();
+            // Auth check already done in <head> — if we're here, user is logged in
+            if (user) {
+                showLoginStatus(user);
+            }
 
-            const completed = requests.filter(r => r.status === 'Completed');
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+            }
 
-            if (completed.length === 0) {
-                impactSection.classList.add('hidden');
+            // Setup address form submission
+            const addressForm = document.getElementById('address-form');
+            if (addressForm) {
+                addressForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const newAddr = {
+                        flat: document.getElementById('addr-flat').value.trim(),
+                        area: document.getElementById('addr-area').value.trim(),
+                        city: document.getElementById('addr-city').value.trim(),
+                        pincode: document.getElementById('addr-pincode').value.trim()
+                    };
+
+                    if (!newAddr.flat || !newAddr.area || !newAddr.city || !newAddr.pincode) {
+                        showError('Please fill all address fields');
+                        return;
+                    }
+
+                    userAddresses.push(newAddr);
+                    renderAddresses();
+                    closeAddressForm();
+                    hasUnsavedChanges = true;
+                    showNotification('Address added! Click Save Changes to persist.');
+                });
+            }
+
+            // Track changes in profile form
+            const profileName = document.getElementById('profile-name');
+            const profileEmail = document.getElementById('profile-email');
+            if (profileName) profileName.addEventListener('change', () => { hasUnsavedChanges = true; });
+            if (profileEmail) profileEmail.addEventListener('change', () => { hasUnsavedChanges = true; });
+        });
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const phoneInput = document.getElementById('phone');
+            if (!phoneInput) {
+                console.error('Phone input not found');
                 return;
             }
 
-            impactSection.classList.remove('hidden');
+            const phone = phoneInput.value.replace(/\D/g, '');
 
-            // Category weight estimates in kg per item
-            const CATEGORY_WEIGHTS = {
-                'Mobile': 0.2,
-                'Laptop': 2.5,
-                'Accessories': 0.5,
-                'Large Appliances': 15.0
+            if (phone.length !== 10) {
+                showError('Please enter a valid 10-digit phone number');
+                return;
+            }
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            if (submitBtn) setButtonLoading(submitBtn, true);
+
+            try {
+                const res = await fetchJSON('/api/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ phone_number: phone })
+                });
+
+                setUser({
+                    id: res.user.id,
+                    full_name: res.user.full_name,
+                    phone_number: res.user.phone_number,
+                    role: res.user.role,
+                    total_points: res.user.total_points,
+                    token: res.access_token
+                });
+
+                // Route based on role
+                if (res.user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (res.user.role === 'driver') {
+                    window.location.href = 'driver-dashboard.html';
+                } else {
+                    showLoginStatus(getUser());
+                }
+            } catch (err) {
+                if (err.message.includes('404') || err.message.includes('not found')) {
+                    // New user -> redirect to signup / login page
+                    window.location.href = `login.html?phone=${phone}`;
+                } else {
+                    showError(err.message);
+                }
+            } finally {
+                if (submitBtn) setButtonLoading(submitBtn, false);
+            }
+        }
+
+        function showLoginStatus(user) {
+            // Show name in navbar (auth.js injectNavbar handles points display)
+            const userNameEl = document.getElementById('user-name');
+            if (userNameEl) userNameEl.textContent = user.full_name || user.phone_number;
+
+            const profilePhone = document.getElementById('profile-phone');
+            if (profilePhone) profilePhone.value = user.phone_number;
+
+            const loginSection = document.getElementById('login-section');
+            const dashboardSection = document.getElementById('dashboard-section');
+
+            if (loginSection) loginSection.classList.add('hidden');
+            if (dashboardSection) dashboardSection.classList.remove('hidden');
+
+            injectNavbar('home');
+            loadProfileData(user);
+            fetchUserStats(user.phone_number);
+        }
+
+        function loadProfileData(user) {
+            const nameInput = document.getElementById('profile-name');
+            const emailInput = document.getElementById('profile-email');
+            if (nameInput) nameInput.value = user.full_name || '';
+            if (emailInput) emailInput.value = user.email || '';
+
+            // Load saved addresses from localStorage
+            const saved = localStorage.getItem(`profile_${user.phone_number}`);
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    userAddresses = data.addresses || [];
+                    renderAddresses();
+                } catch (e) {
+                    console.error('Error loading address profile:', e);
+                }
+            }
+        }
+
+        function openAddressForm() {
+            const form = document.getElementById('address-form');
+            if (form) {
+                form.style.display = 'block';
+                document.getElementById('addr-flat').focus();
+            }
+        }
+
+        function closeAddressForm() {
+            const form = document.getElementById('address-form');
+            if (form) {
+                form.style.display = 'none';
+                form.reset();
+            }
+        }
+
+        async function saveProfileChanges() {
+            const user = getUser();
+            if (!user) return;
+
+            const name = document.getElementById('profile-name').value.trim();
+            const email = document.getElementById('profile-email').value.trim();
+
+            if (!name) {
+                showError('Please enter your name');
+                return;
+            }
+            if (email && !isValidEmail(email)) {
+                showError('Please enter a valid email');
+                return;
+            }
+
+            try {
+                // Update on backend
+                const updated = await fetchJSON('/api/auth/me', {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${user.token}` },
+                    body: JSON.stringify({ full_name: name, email: email })
+                });
+
+                // Update session
+                user.full_name = updated.full_name;
+                user.email = updated.email;
+                setUser(user);
+
+                // Update local storage addresses
+                const profileData = {
+                    addresses: userAddresses
+                };
+                localStorage.setItem(`profile_${user.phone_number}`, JSON.stringify(profileData));
+                
+                showNotification('✓ Profile saved successfully!');
+                hasUnsavedChanges = false;
+                
+                // Update stats and UI elements
+                const navUserName = document.querySelector('.nav-user-name');
+                if (navUserName) navUserName.textContent = user.full_name;
+                
+                updateProfileStats();
+            } catch (e) {
+                showError('Error saving profile changes: ' + e.message);
+            }
+        }
+
+        function updateProfileStats() {
+            const profilePickups = document.getElementById('profile-pickups');
+            const profileWeight = document.getElementById('profile-weight');
+            const totalPickups = document.getElementById('total-pickups');
+            const kgRecycled = document.getElementById('kg-recycled');
+
+            if (profilePickups && totalPickups) {
+                profilePickups.textContent = totalPickups.textContent;
+            }
+            if (profileWeight && kgRecycled) {
+                profileWeight.textContent = kgRecycled.textContent + 'kg';
+            }
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        renderAddresses = function() {
+            const list = document.getElementById('addresses-list');
+            if (!list) return;
+
+            if (userAddresses.length === 0) {
+                list.innerHTML = '<p style="color: var(--color-text-secondary); margin: 0; text-align: center;">No addresses saved yet</p>';
+                return;
+            }
+
+            list.innerHTML = userAddresses.map((addr, idx) => `
+                <div style="padding: var(--space-4); background: var(--color-bg-primary); border-radius: var(--radius-md); margin-bottom: var(--space-3); display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <div style="font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-1);">${addr.flat}, ${addr.area}</div>
+                        <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">${addr.city} - ${addr.pincode}</div>
+                    </div>
+                    <button onclick="deleteAddress(${idx})" style="background-color: #fee2e2; color: #dc2626; border: none; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; font-size: var(--font-size-sm); min-height: 32px;">Delete</button>
+                </div>
+            `).join('');
+        };
+
+        window.deleteAddress = async function(idx) {
+            if (!await showUIConfirm('Delete Address', 'Remove this saved address?', 'Delete', true)) return;
+            userAddresses.splice(idx, 1);
+            renderAddresses();
+            hasUnsavedChanges = true;
+            showNotification('Address removed. Click Save Changes to confirm.');
+        };
+
+        async function fetchUserStats(phone) {
+            const pickupsEl = document.getElementById('total-pickups');
+            const rewardsEl = document.getElementById('total-rewards');
+            const weightEl = document.getElementById('kg-recycled');
+
+            if (pickupsEl) pickupsEl.textContent = '0';
+            if (rewardsEl) rewardsEl.textContent = '0';
+            if (weightEl) weightEl.textContent = '0';
+
+            try {
+                const data = await fetchJSON(`/api/user/stats?phone=${phone}`);
+                if (data) {
+                    const weight = data.weight ?? 0;
+                    if (pickupsEl) pickupsEl.textContent = data.pickups ?? '0';
+                    if (rewardsEl) rewardsEl.textContent = data.rewards ?? '0';
+                    if (weightEl) weightEl.textContent = weight.toFixed(1);
+                    
+                    const ptsDisp = document.getElementById('points-display');
+                    const ptsTot = document.getElementById('total-points');
+                    if (ptsDisp) ptsDisp.textContent = data.rewards ?? '0';
+                    if (ptsTot) ptsTot.textContent = data.rewards ?? '0';
+
+                    // Update Environmental Impact Calculator
+                    const impactTrees = document.getElementById('impact-trees');
+                    const impactWater = document.getElementById('impact-water');
+                    const impactEnergy = document.getElementById('impact-energy');
+                    
+                    if (impactTrees) impactTrees.textContent = (weight * 0.2).toFixed(1);
+                    if (impactWater) impactWater.textContent = (weight * 50).toFixed(0) + ' L';
+                    if (impactEnergy) impactEnergy.textContent = (weight * 2.5).toFixed(1) + ' kWh';
+
+                    // Sync fresh points to localStorage so other pages stay in sync
+                    const storedUser = getUser();
+                    if (storedUser && data.rewards != null) {
+                        storedUser.total_points = data.rewards;
+                        setUser(storedUser);
+                    }
+
+                    updateProfileStats();
+                }
+            } catch (err) {
+                console.error('Stats API error:', err);
+            }
+        }
+
+        function showRewardsInfo(e) {
+            if (e) e.preventDefault();
+            openModal('learn-more-modal');
+        }
+
+        function redeemGiftcard() {
+            const user = getUser();
+            const points = user ? user.total_points || 0 : 0;
+            if (points < 200) {
+                showError('You need at least 200 points to redeem a gift card');
+                return;
+            }
+            showNotification('✓ Gift card selection coming soon! Choose from premium retailers.', 'info');
+            closeModal('rewards-modal');
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            const user = getUser();
+            if (!user) return;
+            const settings = {
+                emailNotif: document.getElementById('email-notif').checked,
+                smsNotif: document.getElementById('sms-notif').checked
             };
 
-            let totalDevices = 0;
-            let totalEWasteKg = 0;
-
-            completed.forEach(req => {
-                // Default to 1 device if quantity is not specified in the request
-                const quantity = req.quantity ? parseInt(req.quantity, 10) : 1;
-                const weightPerItem = CATEGORY_WEIGHTS[req.category] || 1.0; // fallback 1kg
-
-                totalDevices += quantity;
-                totalEWasteKg += (weightPerItem * quantity);
-            });
-
-            document.getElementById('impact-pickups').textContent = fmt(completed.length);
-            document.getElementById('impact-devices').textContent = fmt(totalDevices);
-            document.getElementById('impact-ewaste').textContent = fmt(parseFloat(totalEWasteKg.toFixed(1)));
-        }
-
-
-        // ── Step helpers ───────────────────────────────────────────────────────
-        function showNameStep() {
-            document.getElementById('step-phone').classList.add('hidden');
-            document.getElementById('step-name').classList.remove('hidden');
-            document.getElementById('app-name').focus();
-        }
-
-        function showPhoneStep() {
-            document.getElementById('step-name').classList.add('hidden');
-            document.getElementById('step-phone').classList.remove('hidden');
-        }
-
-        // ── Error helpers ──────────────────────────────────────────────────────
-        function showErr(id, msg) {
-            const el = document.getElementById(id);
-            el.textContent = msg;
-            el.classList.remove('hidden');
-        }
-
-        function hideErr(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-        }
-
-        // ── XSS-safe escape ────────────────────────────────────────────────────
-        function esc(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        // ── Social Proof Counters ───────────────────────────────────────────────
-        function startCounters() {
-            const counters = document.querySelectorAll('.count-up');
-            const durationMs = 1500; // Complete animation in 1.5s
-            const frameRate = 60;
-            const totalFrames = (durationMs / 1000) * frameRate;
-
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                if (target === 0) return;
-
-                const inc = target / totalFrames;
-                let current = 0;
-
-                const updateCount = () => {
-                    current += inc;
-                    if (current < target) {
-                        counter.innerText = Math.ceil(current).toLocaleString();
-                        requestAnimationFrame(updateCount);
-                    } else {
-                        counter.innerText = target.toLocaleString();
-                    }
-                };
-                updateCount();
-                counter.classList.remove('count-up'); // remove so it doesn't trigger again
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            // Returns display-safe stats: real values when > 0, fallbacks otherwise.
-            // Fallbacks are conservative startup-credible numbers, never inflated.
-            function getDisplayStats(apiStats) {
-                const FALLBACK = { total_pickups: 120, total_ewaste_kg: 500, total_users: 80 };
-                if (!apiStats) return FALLBACK;
-                return {
-                    total_pickups: apiStats.total_pickups > 0 ? apiStats.total_pickups : FALLBACK.total_pickups,
-                    total_ewaste_kg: apiStats.total_ewaste_kg > 0 ? apiStats.total_ewaste_kg : FALLBACK.total_ewaste_kg,
-                    total_users: apiStats.total_users > 0 ? apiStats.total_users : FALLBACK.total_users,
-                };
+            try {
+                localStorage.setItem(`settings_${user.phone_number}`, JSON.stringify(settings));
+                showNotification('✓ Settings saved!');
+                closeModal('settings-modal');
+            } catch (e) {
+                showError('Error saving settings');
             }
+        }
 
-            const statsPromise = fetch(`${API_BASE}/api/stats`)
-                .then(r => r.ok ? r.json() : null)
-                .catch(() => null)
-                .then(apiStats => {
-                    const stats = getDisplayStats(apiStats);
-                    const obPickups = document.getElementById('ob-pickups');
-                    const obUsers = document.getElementById('ob-users');
-                    const obEwaste = document.getElementById('ob-ewaste');
-                    if (obPickups) obPickups.textContent = stats.total_pickups.toLocaleString() + '+';
-                    if (obUsers) obUsers.textContent = stats.total_users.toLocaleString() + '+';
-                    if (obEwaste) obEwaste.textContent = stats.total_ewaste_kg.toLocaleString() + ' kg';
-                    const spPickups = document.getElementById('sp-pickups');
-                    const spEwaste = document.getElementById('sp-ewaste');
-                    const spUsers = document.getElementById('sp-users');
-                    if (spPickups) spPickups.setAttribute('data-target', stats.total_pickups);
-                    if (spEwaste) spEwaste.setAttribute('data-target', Math.round(stats.total_ewaste_kg));
-                    if (spUsers) spUsers.setAttribute('data-target', stats.total_users);
-                });
+        function loadSettings() {
+            const user = getUser();
+            if (!user) return;
+            const saved = localStorage.getItem(`settings_${user.phone_number}`);
+            if (saved) {
+                try {
+                    const settings = JSON.parse(saved);
+                    document.getElementById('email-notif').checked = settings.emailNotif;
+                    document.getElementById('sms-notif').checked = settings.smsNotif;
+                } catch (e) {
+                    console.error('Error loading settings:', e);
+                }
+            }
+        }
 
-            // Start count-up animation only after stats are loaded so data-target has real values.
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        obs.disconnect();
-                        statsPromise.then(() => startCounters());
-                    }
-                });
-            }, { threshold: 0.1 });
+        // Initialize settings when modal opens
+        const settingsModal = document.getElementById('settings-modal');
+        if (settingsModal) {
+            settingsModal.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay') && settingsModal.classList.contains('active')) {
+                    loadSettings();
+                }
+            });
+        }
 
-            const socialProofSection = document.getElementById('social-proof-section');
-            if (socialProofSection) {
-                observer.observe(socialProofSection);
+        // Handle hash navigation
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash;
+            if (hash === '#profile') {
+                setTimeout(() => openModal('profile-modal'), 100);
+            } else if (hash === '#settings') {
+                setTimeout(() => openModal('settings-modal'), 100);
+            } else if (hash === '#addresses') {
+                setTimeout(() => {
+                    openModal('profile-modal');
+                    const addressesSection = document.getElementById('addresses-list');
+                    if (addressesSection) addressesSection.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
             }
         });
 
-        // ── FAQ Accordion ───────────────────────────────────────────────────────
-        document.addEventListener('DOMContentLoaded', () => {
-            const faqQuestions = document.querySelectorAll('.faq-question');
-            faqQuestions.forEach(question => {
-                question.addEventListener('click', () => {
-                    const parent = question.parentElement;
-                    const isActive = parent.classList.contains('active');
-
-                    // Close all
-                    document.querySelectorAll('.faq-item').forEach(item => {
-                        item.classList.remove('active');
-                    });
-
-                    // If it wasn't active before, open it
-                    if (!isActive) {
-                        parent.classList.add('active');
-                    }
-                });
-            });
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash;
+            if (hash === '#profile') {
+                openModal('profile-modal');
+            } else if (hash === '#settings') {
+                openModal('settings-modal');
+            }
         });
     </script>
-</body>
 
+    <!-- Support / Chatbot Widget handled by chakra-updates.js -->
+</body>
 </html>
