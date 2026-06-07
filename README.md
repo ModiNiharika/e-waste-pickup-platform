@@ -301,6 +301,23 @@ Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 > ```bash
 > python seed_personas.py
 > ```
+>
+> Once seeded, you can log in to the frontend pages using the following test personas (using their phone number as authentication):
+>
+> | Role | Name | Phone Number | Points / Description |
+> | :--- | :--- | :--- | :--- |
+> | **Customer (Heavy)** | Niharika Sharma | `9999999999` | 3,350 pts (Pre-seeded history) |
+> | **Customer (Medium)** | Priya Mehta | `9876543210` | 1,500 pts |
+> | **Customer (Medium)** | Suresh Patil | `9123456789` | 1,500 pts |
+> | **Customer (Light)** | Kavitha Nair | `7654321098` | 250 pts |
+> | **Customer (New)** | Aditya Rao | `8765432109` | 0 pts |
+> | **Driver 1** | Rajesh Kumar | `8888888888` | Vehicle: `KA05MN1234` |
+> | **Driver 2** | Mohammed Ali | `8765432108` | Vehicle: `KA03TF5678` |
+> | **Facility 1** | Amit Joshi | `7777777777` | GreenCycle Hub collection point |
+> | **Facility 2** | Preethi Reddy | `7666666666` | EcoProcess Centre collection point |
+> | **Super Admin** | Super Admin | `6666666666` | Admin dashboard access |
+>
+> *Note: For administrative API endpoints or direct admin updates, use the Admin Access Code: `ECO-ADMIN-2024`.*
 
 ### 2. Start the frontend
 
@@ -316,6 +333,30 @@ python -m http.server 5500
 ```
 
 Open `http://localhost:5500` in your browser. The backend auto-detects `localhost`/`127.0.0.1` and sets `API_BASE` correctly — no manual config needed.
+
+### 3. Run automated tests
+
+You can run the test suite to verify the application is working correctly:
+
+```bash
+# From the root directory:
+
+# Run unit tests (uses in-memory SQLite database)
+python -m unittest tests/unit_test.py
+
+# Run E2E integration tests (spins up a FastAPI TestClient)
+python tests/e2e_test.py
+```
+
+### Environment Variables
+
+The backend uses the following environment variables (which can be configured in a `backend/.env` file or in your production server environment):
+
+| Variable | Default Value | Description |
+| :--- | :--- | :--- |
+| `DATABASE_URL` | `sqlite:///./ewaste.db` | Connection string for the database (SQLite locally, PostgreSQL in production). |
+| `JWT_SECRET_KEY` | `chakra-secret-key-change-in-production` | Secret key used to sign JWT session tokens. |
+| `ADMIN_TOKEN` | `ECO-ADMIN-2024` | Auth token required for admin dashboard operations. |
 
 ---
 
