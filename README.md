@@ -2,9 +2,8 @@
 
 # ♻️ Chakra — E-Waste Recycling Platform
 
-**Production-ready full-stack platform for doorstep e-waste pickup, real-time tracking, device-specific rewards, secure data destruction, and environmental impact maximization.**
+**Full-stack platform for doorstep e-waste pickup, real-time tracking, device-specific rewards, secure data destruction, and environmental impact reporting.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://your-site.vercel.app)
 [![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-green?style=for-the-badge&logo=fastapi)](https://e-waste-pickup-platform-j428.onrender.com/docs)
 [![Backend](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://e-waste-pickup-platform-j428.onrender.com)
 
@@ -14,7 +13,7 @@
 
 ## Overview
 
-Chakra connects residents with an e-waste pickup service through a clean, mobile-friendly web interface. Users register via phone number, schedule a free pickup from their doorstep, track the request status in real time, and earn reward points when their items are collected. A separate admin dashboard gives operators full lifecycle control — accepting, scheduling, completing, or cancelling requests — with changes reflected immediately on every user's device.
+Chakra connects residents with an e-waste pickup service through a clean, mobile-friendly web interface. Users register via phone number, schedule a free pickup from their doorstep, track the request status in real time, and earn reward points when their items are collected. A separate admin dashboard gives operators full lifecycle control — accepting, scheduling, completing, or cancelling requests — with changes reflected immediately on every connected device.
 
 Built as a solo full-stack project to demonstrate end-to-end product development: REST API design, relational database modeling, client-side state management, and production deployment across two cloud platforms.
 
@@ -24,21 +23,7 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 | Surface | URL |
 |---|---|
-| **User App** | `https://e-waste-pickup-platform.vercel.app` *(update after deploy)* |
 | **API Swagger Docs** | [e-waste-pickup-platform-j428.onrender.com/docs](https://e-waste-pickup-platform-j428.onrender.com/docs) |
-| **Admin Dashboard** | `https://e-waste-pickup-platform.vercel.app/admin-login.html` |
-
-> [!NOTE]
-> **Test credentials (pre-seeded)**
->
-> | Role | Phone | Name | Password |
-> |------|-------|------|----------|
-> | Customer | `9999999999` | Niharika Customer | *(no password — phone-only login)* |
-> | Driver | `8888888888` | Rajesh Driver | *(no password — phone-only login)* |
-> | Collection Point | `7777777777` | Amit Collection Manager | *(no password — phone-only login)* |
-> | Admin | — | — | Access code: `ECO-ADMIN-2024` (via `/admin-login.html`) |
->
-> Login flow: enter phone → if new user, enter name → dashboard. No OTP required.
 
 > [!WARNING]
 > **Note on Render free tier:** The backend may take 30–60 seconds to respond on the first request after a period of inactivity. This is expected behavior on the free plan.
@@ -67,25 +52,25 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 ## Features
 
-### 👥 Customer Dashboard
-- **Multi-role Login** — Support for Customer, Driver, Collection Point, Admin roles with role-based routing
+### Customer Dashboard
+- **Multi-role Login** — Customer, Driver, Collection Point, Admin roles with role-based routing
 - **Phone-based Authentication** — 10-digit phone with JWT tokens (24hr expiry) and bcrypt password hashing
 - **Smart Pickup Scheduling** — Device categories (Mobile/Laptop/Accessories/Large Appliances/Special) with real-time points calculation
-- **Sub-categories** — Refrigerator (1200), AC (1100), Washing Machine (1050), Microwave (800), TV (900), Dishwasher (950)
+- **Sub-categories** — Refrigerator, AC, Washing Machine, Microwave, TV, Dishwasher
 - **5-Step Journey Timeline** — Real-time tracking: Collected → In Transit → At Facility → Processing → Recycled
-- **Points Calculation** — Device-specific points × quantity (Mobile: 200, Laptop: 500, Accessories: 50, Large: 1000, Special: up to 1200)
+- **Points Calculation** — Device-specific points × quantity (Mobile: 200, Laptop: 500, Accessories: 50, Large: 1000)
 - **Reward Redemption** — Cashback via Razorpay (100 points = ₹10)
 - **Data-Wipe Certificates** — Auto-generated PDF with data destruction guarantee and verification URL
-- **Referral System** — Share code with WhatsApp/Email, earn 500pts per successful referral
-- **Promo Codes** — Redeem campaign codes (WELCOME50, REFER10, EARTH50, BULK20, etc.)
-- **Recycling Impact** — See CO₂ prevented, materials recovered, landfill diverted metrics
+- **Referral System** — Share code via WhatsApp/Email, earn 500 pts per successful referral
+- **Promo Codes** — Redeem campaign codes for bonus points
+- **Recycling Impact** — CO₂ prevented, materials recovered, landfill diverted metrics
 
-### 🚗 Driver Dashboard
+### Driver Dashboard
 - **Job Queue** — Real-time list of assigned pickups with customer location
 - **Job Management** — Accept jobs, view status, update location, call customer
 - **Route Optimization** — Batch multiple pickups in one trip
 
-### 📊 Admin Dashboard  
+### Admin Dashboard
 - **Complete Request Lifecycle** — Accept → Schedule → Complete; Cancel at any stage
 - **Advanced Search & Filter** — By Request ID, category, address, phone number, status, date range
 - **Real-time Statistics** — Total, Active, Completed, Cancelled, Recycled counts
@@ -94,19 +79,19 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 - **Pickup Analytics** — Request volume trends, category breakdown, points distribution
 - **Promo Code Management** — Create campaign codes with flexible discounts and usage limits
 
-### 💳 Payment & Monetization
-- **Razorpay Integration** — Secure payment processing (2.3% platform fee)
+### Payment & Monetization
+- **Razorpay Integration** — Secure payment processing
 - **Payment History** — Complete transaction log per user
 - **Instant Cashback** — Points deducted immediately upon payment verification
 
-### 🔔 Notifications (Infrastructure Ready)
+### Notifications (Infrastructure Ready)
 - **Email Notifications** — 5 templates: Pickup Scheduled, Driver Assigned, Item Collected, Item Recycled, Payment Received
 - **SMS Support** — Critical updates via Twilio
 - **Push Ready** — Firebase Cloud Messaging infrastructure configured
 
-### 🔐 Security & Compliance
+### Security & Compliance
 - **JWT Authentication** — 24-hour token expiry, bcrypt password hashing
-- **RBAC** — 37 distinct permissions per role
+- **RBAC** — Role-based permissions per user type
 - **Data Protection** — Military-grade data wipe certification
 - **Audit Logging** — Complete activity tracking
 
@@ -123,23 +108,8 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 | **Frontend** | HTML5 · CSS3 · Vanilla JavaScript (no build step) |
 | **Notifications** | SendGrid (email) · Twilio (SMS) · Firebase (push) |
 | **Infrastructure** | Render (backend + PostgreSQL) · Vercel (frontend) |
-| **Version Control** | Git with feature branches |
 
-**Zero Frontend Build Overhead** — Static files eliminate toolchain complexity. Deploy instantly to any CDN.
-
-**Complete Dependency Tree:**
-```
-fastapi==0.110.0
-uvicorn==0.29.0  
-python-dotenv==1.0.1
-sqlalchemy==2.0.41
-psycopg2-binary==2.9.9
-PyJWT==2.8.1
-bcrypt==4.1.1
-pydantic-settings==2.1.0
-razorpay==1.2.0
-python-multipart==0.0.6
-```
+Zero frontend build overhead — static files eliminate toolchain complexity and deploy instantly to any CDN.
 
 ---
 
@@ -173,35 +143,34 @@ python-multipart==0.0.6
 e-waste-pickup-platform/
 │
 ├── backend/
-│   ├── main.py                    # FastAPI app — 50+ endpoints including payments, notifications
-│   ├── models.py                  # 15 SQLAlchemy tables (User, PickupRequest, Payment, etc.)
-│   ├── schemas.py                 # 50+ Pydantic v2 validation schemas
-│   ├── auth_service.py            # JWT, RBAC, 37 permissions, points calculation
-│   ├── notification_service.py    # Email/SMS/push templates (5 templates)
+│   ├── main.py                    # FastAPI app — 50+ endpoints
+│   ├── models.py                  # SQLAlchemy tables (User, PickupRequest, Payment, etc.)
+│   ├── schemas.py                 # Pydantic v2 validation schemas
+│   ├── auth_service.py            # JWT, RBAC, permissions, points calculation
+│   ├── notification_service.py    # Email/SMS/push templates
 │   ├── certificate_service.py     # PDF cert generation
 │   ├── promo_service.py           # Discount codes, campaign management
 │   ├── referral_service.py        # Viral growth, referral tracking
 │   ├── database.py                # Engine, session, DATABASE_URL from env
-│   └── requirements.txt            # All dependencies including Razorpay
+│   └── requirements.txt
 │
 └── frontend/
     ├── index.html                 # Customer dashboard with points display
     ├── login.html                 # Phone-based authentication
     ├── schedule.html              # Pickup form with device sub-categories
     ├── track.html                 # Journey timeline tracking
-    ├── disposal.html              # "How We Recycle" page with process flow
+    ├── disposal.html              # How We Recycle page with process flow
     ├── journey.html               # Detailed pickup journey visualization
+    ├── collection-point.html      # Collection point operator view
     ├── admin-login.html           # Admin authentication gate
     ├── admin.html                 # Admin dashboard with analytics
-    ├── admin-dashboard.html       # Enhanced admin interface
     ├── driver-dashboard.html      # Driver job queue
     ├── auth.js                    # JWT auth + multi-role routing
-    ├── ux-helpers.js              # 400+ lines: notifications, validation, loading states
+    ├── ux-helpers.js              # Notifications, validation, loading states
     ├── payment.js                 # Razorpay payment flow
     ├── referral.js                # Referral system UI
     ├── chakra-updates.js          # Profile dropdown, navbar utilities
-    ├── style.css                  # Design system (Chakra brand, dark theme)
-    └── style.css                  # Design system — cache-busted with ?v=21
+    └── style.css                  # Design system (Chakra brand, dark theme)
 ```
 
 ---
@@ -214,9 +183,9 @@ Create a new pickup request.
 **Request body**
 ```json
 {
-  "full_name": "Niharika Modi",
+  "full_name": "Jane Smith",
   "phone_number": "9876543210",
-  "address": "Flat: 1, Area: XYZ, City: Hyderabad, Pincode: 500001",
+  "address": "Flat 1, Area XYZ, City: Hyderabad, Pincode: 500001",
   "category": "Mobile",
   "estimated_quantity": 2,
   "preferred_date": "2026-06-01",
@@ -230,14 +199,13 @@ Valid categories: `Mobile` · `Laptop` · `Accessories` · `Large Appliances`
 ```json
 {
   "id": 42,
-  "address": "Flat: 1, Area: XYZ, City: Hyderabad, Pincode: 500001",
   "category": "Mobile",
   "estimated_quantity": 2,
   "estimated_points": 400,
   "status": "Pending",
   "preferred_date": "2026-06-01",
   "time_slot": "Morning",
-  "submitted_at": "2026-05-28T14:30:00"
+  "submitted_at": "2026-06-01T14:30:00"
 }
 ```
 
@@ -249,7 +217,7 @@ Fetch all requests for a user by phone number.
 **Response `200`**
 ```json
 {
-  "user": { "full_name": "Niharika Modi", "total_points": 400 },
+  "user": { "full_name": "Jane Smith", "total_points": 400 },
   "requests": [
     {
       "id": 42,
@@ -310,19 +278,17 @@ Points are multiplied by quantity — submitting 3 laptops earns **1,500 pts**. 
 - Python 3.10+
 - No Node.js or build tools required
 
-### 2. Start the backend
+### 1. Start the backend
 
 ```bash
 cd backend
 
-# Create and activate virtual environment
 python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # Mac/Linux
 
 pip install -r requirements.txt
 
-# Start with auto-reload (recommended for development)
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -335,13 +301,12 @@ Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 > ```bash
 > python seed_personas.py
 > ```
-> This creates the 4 pre-seeded test accounts shown in the credentials table above.
 
-### 3. Start the frontend
+### 2. Start the frontend
 
 Keep the backend terminal running, open a new terminal:
 
-**Option A — VS Code Live Server** *(recommended, runs on port 5500)*  
+**Option A — VS Code Live Server** *(recommended)*  
 Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension → right-click `frontend/index.html` → **Open with Live Server**.
 
 **Option B — Python HTTP server**
@@ -351,25 +316,6 @@ python -m http.server 5500
 ```
 
 Open `http://localhost:5500` in your browser. The backend auto-detects `localhost`/`127.0.0.1` and sets `API_BASE` correctly — no manual config needed.
-
-### 4. Login with test credentials
-
-| Role | URL | Phone |
-|------|-----|-------|
-| Customer | `http://localhost:5500/login.html` | `9999999999` |
-| Driver | `http://localhost:5500/login.html` | `8888888888` |
-| Collection Point | `http://localhost:5500/login.html` | `7777777777` |
-| Admin | `http://localhost:5500/admin-login.html` | Access code: `ECO-ADMIN-2024` |
-
-Enter the phone number → press Continue → you are logged in. No OTP, no password.
-
-### 5. Admin Dashboard
-
-Navigate to `http://localhost:5500/admin-login.html` and enter:
-
-```text
-ECO-ADMIN-2024
-```
 
 ---
 
@@ -390,11 +336,11 @@ ECO-ADMIN-2024
 
 4. Add environment variables:
 
-| Variable | Value |
+| Variable | Description |
 |---|---|
-| `DATABASE_URL` | Internal PostgreSQL URL from your Render DB (create a free PostgreSQL on Render first) |
+| `DATABASE_URL` | Internal PostgreSQL URL from your Render DB |
 | `PYTHON_VERSION` | `3.12.9` |
-| `ADMIN_TOKEN` | Your chosen admin password (default: `ECO-ADMIN-2024`) |
+| `ADMIN_TOKEN` | Your chosen admin access token |
 
 5. Deploy. Tables are created automatically on first request via `create_all()`.
 
@@ -420,32 +366,30 @@ const API_BASE = (window.location.hostname === 'localhost' || ...)
 4. Deploy. Static files are served directly — no build step required.
 
 > [!TIP]
-> **Render free tier cold starts:** The first request after ~15 minutes of inactivity takes 30–60 seconds. This is normal. Subsequent requests are fast. Upgrade to a paid plan to eliminate cold starts.
+> **Render free tier cold starts:** The first request after ~15 minutes of inactivity takes 30–60 seconds. Subsequent requests are fast. Upgrade to a paid plan to eliminate cold starts.
 
 ---
 
-## Phase 4 Roadmap
+## Roadmap
 
 | Feature | Status | Timeline |
 |---------|--------|----------|
-| Real-time GPS tracking | 📋 Designed | Q3 2026 |
-| In-app chatbot support | 📋 Ready | Q3 2026 |
-| Video disposal transparency | 📋 Designed | Q3 2026 |
-| Advanced analytics dashboard | 📋 Designed | Q3 2026 |
-| Mobile app (React Native) | 📋 Planned | Q4 2026 |
-| Merchant partnerships | 📋 Planned | Q4 2026 |
-| Competitive feature parity | 📋 Designed | Q3-Q4 2026 |
+| Real-time GPS tracking | Designed | Q3 2026 |
+| In-app chatbot support | Ready | Q3 2026 |
+| Video disposal transparency | Designed | Q3 2026 |
+| Advanced analytics dashboard | Designed | Q3 2026 |
+| Mobile app (React Native) | Planned | Q4 2026 |
+| Merchant partnerships | Planned | Q4 2026 |
 
-**Currently Phase 3 Complete:**
-- ✅ Multi-role RBAC system
-- ✅ JWT authentication
-- ✅ Device-specific points
-- ✅ Payment processing (Razorpay)
-- ✅ Email/SMS notifications (infrastructure)
-- ✅ Certificates & compliance
-- ✅ Promo codes & referrals
-- ✅ Driver & admin dashboards
-- ✅ 80% platform complete
+**Phase 3 Complete:**
+- Multi-role RBAC system
+- JWT authentication
+- Device-specific points
+- Payment processing (Razorpay)
+- Email/SMS notifications (infrastructure)
+- Certificates & compliance
+- Promo codes & referrals
+- Driver & admin dashboards
 
 ---
 
@@ -461,17 +405,8 @@ const API_BASE = (window.location.hostname === 'localhost' || ...)
 
 ---
 
-## Author
-
-**Niharika Modi**
-[LinkedIn](https://www.linkedin.com/in/niharika-modi-6a293931b/) · [GitHub](https://github.com/ModiNiharika) 
-
----
-
 <div align="center">
 
 *Built with FastAPI, PostgreSQL, and plain HTML/CSS/JS — no frontend framework.*
-
-⭐ Star this repo if you found it useful!
 
 </div>
