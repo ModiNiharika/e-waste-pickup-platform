@@ -7,9 +7,15 @@ const AUTH_STORAGE_KEY = 'eco_user';
 const ADMIN_STORAGE_KEY = 'eco_admin';
 
 // ─── 1. API Configuration ─────────────────────────────────────
-const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
-    ? 'http://127.0.0.1:8000'
-    : 'https://e-waste-pickup-platform-j428.onrender.com';
+// Default to the production Render backend URL.
+// Only override to localhost if explicitly running on local development ports (like Live Server 5500).
+// This prevents mobile apps (using file:// or capacitor://localhost) from incorrectly pointing to localhost.
+let API_BASE = 'https://e-waste-pickup-platform-j428.onrender.com';
+
+if ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && 
+    ['5500', '5501', '8080', '3000', '8000'].includes(window.location.port)) {
+    API_BASE = 'http://127.0.0.1:8000';
+}
 
 async function fetchJSON(url, options = {}) {
     let targetUrl = url;
