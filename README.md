@@ -36,6 +36,10 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 ![Dashboard](images/dashboard.png)
 
+### Customer-dashboard
+
+![Customer Dashboard](images/customer-dashboard.png)
+
 ### Schedule Pickup
 
 ![Schedule](images/schedule.png)
@@ -44,9 +48,21 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 ![Track](images/track.png)
 
+### Facility-dashboard
+
+![Facility Dashboard](images/facility-dashboard.png)
+
 ### Admin Dashboard
 
 ![Admin](images/admin.png)
+
+### Facilility Analytics
+
+![Facility Analytics](images/facility-analytics.png)
+
+### Admin Analytics
+
+![Admin Analytics](images/admin-analytics.png)
 
 ---
 

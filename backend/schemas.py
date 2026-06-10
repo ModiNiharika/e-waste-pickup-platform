@@ -25,6 +25,7 @@ class UserRegister(BaseModel):
     full_name: str
     email: Optional[str] = None
     role: UserRole = UserRole.CUSTOMER
+    facility_name: Optional[str] = None
 
 class UserUpdate(BaseModel):
     full_name: Optional[str] = None
@@ -37,6 +38,8 @@ class UserResponse(BaseModel):
     email: Optional[str]
     role: UserRole
     total_points: int
+    account_status: Optional[str] = "active"
+    facility_name: Optional[str] = None
     created_at: datetime
 
     class Config:
@@ -106,9 +109,12 @@ class AdminPickupRequestResponse(BaseModel):
     full_name: Optional[str] = None
     phone_number: Optional[str] = None
     assigned_driver_id: Optional[int] = None
+    assigned_collection_point_id: Optional[int] = None
 
 class StatusUpdate(BaseModel):
     status: Literal['Pending', 'Accepted', 'Scheduled', 'In Transit', 'Collected', 'At Facility', 'Processing', 'Completed', 'Recycled', 'Cancelled']
+    assigned_driver_id: Optional[int] = None
+    assigned_collection_point_id: Optional[int] = None
 
 class CancelRequestPayload(BaseModel):
     phone_number: str = Field(..., min_length=10, max_length=15)
@@ -125,11 +131,11 @@ class RescheduleRequestPayload(BaseModel):
 
 class TrackingRequest(BaseModel):
     id: int
-    category: str
-    address: str
-    estimated_quantity: int
-    estimated_points: int
-    status: str
+    category: Optional[str] = "Unknown"
+    address: Optional[str] = "Unknown"
+    estimated_quantity: Optional[int] = 1
+    estimated_points: Optional[int] = 0
+    status: Optional[str] = "Pending"
     is_rescheduled: bool = False
     preferred_date: Optional[str] = None
     time_slot: Optional[str] = None
@@ -139,8 +145,8 @@ class TrackingRequest(BaseModel):
         from_attributes = True
 
 class TrackingUser(BaseModel):
-    full_name: str
-    total_points: int
+    full_name: Optional[str] = None
+    total_points: Optional[int] = 0
 
 class TrackingResponse(BaseModel):
     user: TrackingUser

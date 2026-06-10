@@ -7,6 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=20">
     <script src="core.js?v=31"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body { background: var(--color-bg-secondary); }
         .cp-container {
@@ -112,7 +113,7 @@
             <a href="index.html" class="nav-brand"><img src="chakra.svg" alt="Chakra" style="height:34px;border-radius:6px;display:block;"></a>
             <div class="nav-links"><span class="admin-nav-badge">🏭 Facility Portal</span></div>
             <div class="nav-right">
-                <span style="font-weight:600; color: var(--color-text-secondary);">${navEsc(user.full_name || 'Facility')}</span>
+                <span style="font-weight:600; color: var(--color-text-secondary);">${navEsc(user.facility_name || user.full_name || 'Facility')}</span>
                 <button class="nav-btn nav-logout" onclick="clearUser()">Logout</button>
             </div>
         `;
@@ -124,11 +125,34 @@
         <div class="cp-header animate-slideUp">
             <div class="cp-info">
                 <div class="role-badge">🏭 Collection Point</div>
-                <h1>Facility Inventory Management</h1>
-                <p style="color: var(--color-text-secondary); margin: 0;">Receive items from drivers and process them for recycling.</p>
+                <h1 id="cp-title">Facility Dashboard</h1>
+                <p id="cp-subtitle" style="color: var(--color-text-secondary); margin: 0;">Receive items from drivers and process them for recycling.</p>
             </div>
             <div style="display:flex; gap:12px;">
                 <button class="btn btn-outline" onclick="loadInventory()">🔄 Refresh List</button>
+            </div>
+        </div>
+
+        <script>
+            document.getElementById('cp-title').textContent = (user.facility_name || user.full_name || 'Facility') + ' Dashboard';
+            document.getElementById('cp-subtitle').innerHTML = `Managed by <strong>${navEsc(user.full_name)}</strong> · Receive and process e-waste items.`;
+            if (user.account_status === 'pending') {
+                document.querySelector('.cp-header').insertAdjacentHTML('afterend', `
+                    <div style="background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 16px; border-radius: 8px; margin-bottom: 24px; text-align: center; font-weight: 600; box-shadow: var(--shadow-sm);">
+                        ⏳ Account Pending Approval. You cannot process items until an administrator approves your account.
+                    </div>
+                `);
+            }
+        </script>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:var(--space-8);">
+            <div style="background:var(--color-bg-primary); padding:var(--space-6); border-radius:var(--radius-lg); border:1px solid var(--color-border-light); box-shadow:var(--shadow-sm);">
+                <h3 style="font-size:var(--font-size-base); margin-top:0; margin-bottom:16px; color:var(--color-text-secondary); text-transform:uppercase;">Incoming Pickups Trend</h3>
+                <canvas id="chart-cp-trend"></canvas>
+            </div>
+            <div style="background:var(--color-bg-primary); padding:var(--space-6); border-radius:var(--radius-lg); border:1px solid var(--color-border-light); box-shadow:var(--shadow-sm);">
+                <h3 style="font-size:var(--font-size-base); margin-top:0; margin-bottom:16px; color:var(--color-text-secondary); text-transform:uppercase;">Processing vs Completed</h3>
+                <canvas id="chart-cp-ratio"></canvas>
             </div>
         </div>
 
@@ -153,20 +177,23 @@
     </div>
 
     <script>
+        let trendChart, ratioChart;
+
         async function loadInventory() {
             try {
                 const res = await fetchJSON('/admin/requests', {
                     headers: { 'X-Admin-Token': ADMIN_TOKEN }
                 });
                 
-                // Show items at or past the facility stage
-                const inventory = res.filter(r => ['At Facility', 'Completed', 'Processing', 'Recycled'].includes(r.status));
+                // STRICT FILTERING: Show items assigned to this facility ONLY.
+                const inventory = res.filter(r => 
+                    r.assigned_collection_point_id === user.id && ['At Facility', 'Completed', 'Processing', 'Recycled'].includes(r.status)
+                );
                 
                 const tbody = document.getElementById('inventory-tbody');
                 if (inventory.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 48px; color: var(--color-text-secondary);">📭 No inventory items at facility.</td></tr>';
-                    return;
-                }
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 48px; color: var(--color-text-secondary);">📭 No inventory items assigned to this facility.</td></tr>';
+                } else {
                 
                 tbody.innerHTML = inventory.map(item => {
                     const statusMap = { 'At Facility': ['status-at-facility', 'Arrived at Facility'], 'Completed': ['status-completed', 'Waiting to Process'], 'Processing': ['status-processing', 'Processing'], 'Recycled': ['status-recycled', 'Recycled ♻️'] };
@@ -203,6 +230,98 @@
                         </tr>
                     `;
                 }).join('');
+                }
+
+                // Render Charts
+                const dateCounts = {};
+                let procCount = 0;
+                let compCount = 0;
+
+                inventory.forEach(r => {
+                    const date = r.created_at ? r.created_at.split('T')[0] : 'Unknown';
+                    dateCounts[date] = (dateCounts[date] || 0) + 1;
+                    if (r.status === 'Processing' || r.status === 'At Facility') procCount++;
+                    if (r.status === 'Completed' || r.status === 'Recycled') compCount++;
+                });
+
+                const dates = Object.keys(dateCounts).sort();
+                
+                // Create Gradient
+                const ctxTrend = document.getElementById('chart-cp-trend').getContext('2d');
+                const gradientTrend = ctxTrend.createLinearGradient(0, 0, 0, 400);
+                gradientTrend.addColorStop(0, 'rgba(139, 92, 246, 0.4)');
+                gradientTrend.addColorStop(1, 'rgba(139, 92, 246, 0.0)');
+
+                if (trendChart) trendChart.destroy();
+                trendChart = new Chart(ctxTrend, {
+                    type: 'line',
+                    data: { 
+                        labels: dates, 
+                        datasets: [{ 
+                            label: 'Incoming Items', 
+                            data: dates.map(dt => dateCounts[dt]), 
+                            borderColor: '#8b5cf6', 
+                            backgroundColor: gradientTrend,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#8b5cf6',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            fill: true,
+                            tension: 0.4 
+                        }] 
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                                titleFont: { family: 'Outfit', size: 13 },
+                                bodyFont: { family: 'Outfit', size: 14, weight: 'bold' },
+                                padding: 12,
+                                cornerRadius: 8,
+                                displayColors: false
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { borderDash: [4, 4], color: '#e2e8f0' }, ticks: { stepSize: 1, font: { family: 'Outfit' } } },
+                            x: { grid: { display: false }, ticks: { font: { family: 'Outfit' } } }
+                        },
+                        animation: { duration: 1000, easing: 'easeOutQuart' }
+                    }
+                });
+
+                if (ratioChart) ratioChart.destroy();
+                ratioChart = new Chart(document.getElementById('chart-cp-ratio'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['In Process', 'Completed / Recycled'],
+                        datasets: [{ 
+                            data: [procCount, compCount], 
+                            backgroundColor: ['#f59e0b', '#10b981'],
+                            hoverOffset: 4,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        cutout: '70%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: { family: 'Outfit', size: 13 }, usePointStyle: true, padding: 20 } },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                                titleFont: { family: 'Outfit', size: 13 },
+                                bodyFont: { family: 'Outfit', size: 14, weight: 'bold' },
+                                padding: 12,
+                                cornerRadius: 8
+                            }
+                        },
+                        animation: { animateScale: true, animateRotate: true, duration: 1000, easing: 'easeOutQuart' }
+                    }
+                });
+
             } catch (err) {
                 console.error(err);
                 document.getElementById('inventory-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 24px; color:red;">Failed to load inventory.</td></tr>';
@@ -210,16 +329,18 @@
         }
 
         window.updateStatus = async function(reqId, newStatus) {
+            if (user.account_status === 'pending') { showToast('Account pending approval', 'error'); loadInventory(); return; }
             if (!newStatus) return;
             if (!await showUIConfirm('Update Job', `Mark Job #${reqId} as ${newStatus}?`)) {
                 loadInventory();
                 return;
             }
             try {
+                const payload = { status: newStatus };
                 await fetchJSON(`/api/requests/${reqId}/status`, {
                     method: 'PATCH',
                     headers: { 'X-Admin-Token': ADMIN_TOKEN },
-                    body: JSON.stringify({ status: newStatus })
+                    body: JSON.stringify(payload)
                 });
                 showToast(`Job #${reqId} marked as ${newStatus}`, 'success');
                 if (newStatus === 'Recycled') {

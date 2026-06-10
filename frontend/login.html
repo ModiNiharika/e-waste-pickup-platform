@@ -158,6 +158,19 @@
             font-weight: 600;
             border: 1px solid var(--color-border-light);
             color: var(--color-text-secondary);
+            transition: all 0.2s ease;
+        }
+        
+        .role-chip:hover {
+            cursor: pointer;
+            border-color: var(--color-border-default);
+            background: var(--color-bg-secondary);
+        }
+        
+        .role-chip.selected {
+            background: #e0e7ff;
+            border-color: #4f46e5;
+            color: #4f46e5;
         }
 
         .field-label {
@@ -348,10 +361,10 @@
                     <p class="form-subheading">Enter your phone number to sign in or create an account.</p>
 
                     <div class="role-chips">
-                        <span class="role-chip">👤 Customer</span>
-                        <span class="role-chip">🚗 Driver</span>
-                        <span class="role-chip">🏭 Facility</span>
-                        <span class="role-chip">👑 Admin</span>
+                        <span class="role-chip selected" data-role="customer">👤 Customer</span>
+                        <span class="role-chip" data-role="driver">🚗 Driver</span>
+                        <span class="role-chip" data-role="collection_point">🏭 Facility</span>
+                        <span class="role-chip" data-role="admin">👑 Admin</span>
                     </div>
 
                     <div class="field-group">
@@ -382,6 +395,12 @@
                         <label class="field-label" for="name-input">Full Name</label>
                         <input type="text" id="name-input" class="field-input"
                                placeholder="e.g. Niharika Sharma" autocomplete="name">
+                    </div>
+
+                    <div class="field-group hidden" id="facility-field">
+                        <label class="field-label" for="facility-input">Facility / Organization Name</label>
+                        <input type="text" id="facility-input" class="field-input"
+                               placeholder="e.g. EcoRecycle Hub">
                     </div>
 
                     <button class="submit-btn" id="create-btn">Create Account &#8594;</button>
@@ -442,9 +461,34 @@
             ['phone', 'name', 'admin'].forEach(s => {
                 document.getElementById(`step-${s}`).classList.toggle('hidden', s !== name);
             });
+            if (name === 'name') {
+                const facField = document.getElementById('facility-field');
+                if (facField) {
+                    if (selectedRole === 'collection_point') {
+                        facField.classList.remove('hidden');
+                    } else {
+                        facField.classList.add('hidden');
+                    }
+                }
+            }
         }
 
         let verifiedPhone = '';
+        let selectedRole = 'customer';
+
+        // Wire up role chips
+        document.querySelectorAll('.role-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                if (chip.dataset.role === 'admin') {
+                    showStep('admin');
+                    document.getElementById('admin-code-input').focus();
+                    return;
+                }
+                document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                selectedRole = chip.dataset.role;
+            });
+        });
 
         // ─── Step 1: Phone ────────────────────────────────────────────────────
         const continueBtn = document.getElementById('continue-btn');
@@ -495,6 +539,8 @@
                     phone_number: d.user.phone_number,
                     role: d.user.role,
                     total_points: d.user.total_points,
+                    account_status: d.user.account_status,
+                    facility_name: d.user.facility_name,
                     token: d.access_token
                 });
                 redirectByRole(d.user.role, returnTo);
@@ -524,6 +570,7 @@
         async function handleCreate() {
             nameError.classList.remove('show');
             const name = nameInput.value.trim();
+            const facilityName = document.getElementById('facility-input').value.trim();
 
             if (!name || name.length < 2) {
                 nameError.textContent = 'Please enter your full name (at least 2 characters).';
@@ -532,14 +579,25 @@
                 return;
             }
 
+            if (selectedRole === 'collection_point' && (!facilityName || facilityName.length < 2)) {
+                nameError.textContent = 'Please enter the Facility / Organization Name.';
+                nameError.classList.add('show');
+                document.getElementById('facility-input').focus();
+                return;
+            }
+
             createBtn.disabled = true;
             createBtn.textContent = 'Creating account…';
 
             try {
+                const payload = { phone_number: verifiedPhone, full_name: name, role: selectedRole };
+                if (selectedRole === 'collection_point') {
+                    payload.facility_name = facilityName;
+                }
                 const regRes = await fetch(`${API_BASE}/api/auth/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ phone_number: verifiedPhone, full_name: name })
+                    body: JSON.stringify(payload)
                 });
 
                 if (!regRes.ok) {
@@ -555,6 +613,12 @@
 
                 if (!loginRes.ok) {
                     const e = await loginRes.json().catch(() => ({}));
+                    if (loginRes.status === 403 && e.detail && e.detail.toLowerCase().includes('awaiting admin approval')) {
+                        if (typeof showToast !== 'undefined') showToast('Account created! Awaiting admin approval.', 'success');
+                        else alert('Account created! Awaiting admin approval.');
+                        setTimeout(() => location.replace('index.html'), 2000);
+                        return;
+                    }
                     throw new Error(e.detail || `Login failed: ${loginRes.statusText}`);
                 }
 
@@ -565,6 +629,8 @@
                     phone_number: d.user.phone_number,
                     role: d.user.role,
                     total_points: d.user.total_points,
+                    account_status: d.user.account_status,
+                    facility_name: d.user.facility_name,
                     token: d.access_token
                 });
                 redirectByRole(d.user.role, returnTo);

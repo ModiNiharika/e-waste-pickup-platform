@@ -260,11 +260,21 @@
     <script>
         document.getElementById('driver-display-name').textContent = user.full_name || user.phone_number || 'Driver';
         
+        if (user.account_status === 'pending') {
+            document.querySelector('.driver-header').insertAdjacentHTML('afterend', `
+                <div style="background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 16px; border-radius: 8px; margin-bottom: 24px; text-align: center; font-weight: 600; box-shadow: var(--shadow-sm);">
+                    ⏳ Account Pending Approval. You cannot accept jobs until an administrator approves your account.
+                </div>
+            `);
+            document.getElementById('online-btn').style.opacity = '0.5';
+        }
+
         let allJobs = [];
         let currentFilter = 'all';
         let isOnline = true;
 
         function toggleOnline() {
+            if (user.account_status === 'pending') { showToast('Account pending approval', 'error'); return; }
             isOnline = !isOnline;
             const btn = document.getElementById('online-btn');
             btn.textContent = isOnline ? '🟢 Online' : '🔴 Offline';
@@ -280,10 +290,12 @@
                 });
                 
                 // Driver sees all actionable requests (available pool + in-progress)
-                allJobs = res.filter(r => ['Pending','Accepted','Scheduled','In Transit','Collected'].includes(r.status));
+                allJobs = res.filter(r => r.status === 'Pending' || 
+                    (r.assigned_driver_id === user.id && ['Accepted','Scheduled','In Transit','Collected'].includes(r.status))
+                );
                 
                 // Update stats
-                document.getElementById('completed-pickups').textContent = res.filter(r => r.status === 'Completed').length;
+                document.getElementById('completed-pickups').textContent = res.filter(r => r.assigned_driver_id === user.id && r.status === 'Completed').length;
                 document.getElementById('assigned-pickups').textContent = allJobs.filter(r => r.status !== 'Pending').length;
                 
                 renderJobs();
@@ -334,7 +346,7 @@
                     `;
                 } else if (isPickedUp) {
                     actions = `
-                        <button class="btn-job btn-job-primary" onclick="updateJobStatus(${job.id}, 'At Facility')">Drop at Facility</button>
+                        <button class="btn-job btn-job-primary" onclick="updateJobStatus(${job.id}, 'At Facility')">Drop at Assigned Facility</button>
                         <button class="btn-job btn-job-secondary" onclick="window.location.href='tel:${job.phone_number}'">📞 Call</button>
                         <a href="${mapLink}" target="_blank" class="btn-job btn-job-secondary" style="grid-column:1/-1; text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center;">📍 Navigate</a>
                     `;
@@ -365,12 +377,15 @@
         }
 
         window.updateJobStatus = async function(reqId, newStatus) {
+            if (user.account_status === 'pending') { showToast('Account pending approval', 'error'); return; }
             if (!await showUIConfirm('Update Job', `Mark Job #${reqId} as "${newStatus}"?`)) return;
             try {
+                const payload = { status: newStatus };
+                if (newStatus === 'Accepted') payload.assigned_driver_id = user.id;
                 await fetchJSON(`/api/requests/${reqId}/status`, {
                     method: 'PATCH',
                     headers: { 'X-Admin-Token': ADMIN_TOKEN },
-                    body: JSON.stringify({ status: newStatus })
+                    body: JSON.stringify(payload)
                 });
                 showToast(`Job #${reqId} is now ${newStatus}`, 'success');
                 loadJobs();

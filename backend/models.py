@@ -48,6 +48,7 @@ class User(Base):
     total_points = Column(Integer, default=0)
     role = Column(String, default="customer", index=True)
     is_verified = Column(Boolean, default=False)
+    account_status = Column(String, default="active")
     notification_preferences = Column(JSON, default={
         "email": True,
         "sms": False,

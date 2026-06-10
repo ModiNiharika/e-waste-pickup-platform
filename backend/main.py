@@ -35,9 +35,9 @@ with engine.connect() as _conn:
         "ALTER TABLE users ADD COLUMN is_verified INTEGER DEFAULT 0",
         "ALTER TABLE users ADD COLUMN notification_preferences TEXT DEFAULT '{}'",
         # PromoCode columns
-        "ALTER TABLE promo_codes ADD COLUMN description TEXT",
-        "ALTER TABLE promo_codes ADD COLUMN discount_percent INTEGER DEFAULT 0",
-        "ALTER TABLE promo_codes ADD COLUMN discount_rupees INTEGER DEFAULT 0",
+        "ALTER TABLE promo_codes ADD COLUMN uses_remaining INTEGER DEFAULT 0",
+        "ALTER TABLE users ADD COLUMN account_status TEXT DEFAULT 'active'",
+        "ALTER TABLE promo_codes ADD COLUMN min_points_required INTEGER DEFAULT 0",
         "ALTER TABLE promo_codes ADD COLUMN expiry_date TIMESTAMP",
         "ALTER TABLE promo_codes ADD COLUMN uses_remaining INTEGER DEFAULT 0",
         "ALTER TABLE promo_codes ADD COLUMN min_points_required INTEGER DEFAULT 0",
@@ -186,6 +186,12 @@ def health():
 
 # ─── AUTH ENDPOINTS ───────────────────────────────────────────────────────────
 
+@app.get("/api/users/check")
+def check_user(phone: str, db: Session = Depends(get_db)):
+    clean_phone = normalize_phone(phone)
+    existing = db.query(models.User).filter(models.User.phone_number == clean_phone).first()
+    return {"exists": existing is not None}
+
 @app.post("/api/auth/register", response_model=schemas.UserResponse)
 def register(data: schemas.UserRegister, db: Session = Depends(get_db)):
     """Register a new user or get existing user by phone number"""
@@ -196,17 +202,45 @@ def register(data: schemas.UserRegister, db: Session = Depends(get_db)):
     if existing:
         return existing
 
+    role_str = data.role.value if hasattr(data.role, 'value') else data.role
+    if role_str == "admin":
+        raise HTTPException(status_code=403, detail="Admin accounts cannot be registered through this flow.")
+        
+    if role_str == "collection_point":
+        if not data.facility_name or not data.facility_name.strip():
+            raise HTTPException(status_code=400, detail="Facility name is required for Collection Point accounts.")
+        
+        existing_facility = db.query(models.CollectionPointProfile).filter(
+            func.lower(models.CollectionPointProfile.organization_name) == data.facility_name.strip().lower()
+        ).first()
+        
+        if existing_facility:
+            raise HTTPException(status_code=400, detail="Facility name is already registered.")
+
+    status = "pending" if role_str in ["driver", "collection_point"] else "active"
+
     # Create new user
     new_user = models.User(
         full_name=data.full_name,
         phone_number=clean_phone,
         email=data.email,
-        role=data.role.value if isinstance(data.role, str) else data.role,
+        role=role_str,
+        account_status=status,
         is_verified=True  # Phone-based registration is auto-verified
     )
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
+    
+    if role_str == "collection_point":
+        new_profile = models.CollectionPointProfile(
+            user_id=new_user.id,
+            organization_name=data.facility_name.strip(),
+            phone_number=clean_phone
+        )
+        db.add(new_profile)
+        db.commit()
+
     return new_user
 
 
@@ -219,6 +253,11 @@ def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
     if not user:
         raise HTTPException(status_code=404, detail="User not found. Please register first.")
 
+    if user.role in ["driver", "collection_point"]:
+        status = getattr(user, 'account_status', 'active')
+        if status == "rejected":
+            raise HTTPException(status_code=403, detail="Your account application was rejected.")
+
     # Generate JWT token — handle both enum and plain string role values
     role_val = user.role.value if hasattr(user.role, 'value') else (user.role or 'customer')
     token = auth_service.create_access_token(
@@ -226,6 +265,12 @@ def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
         phone_number=user.phone_number,
         role_str=role_val
     )
+
+    facility_name = None
+    if role_val == "collection_point":
+        cp = db.query(models.CollectionPointProfile).filter(models.CollectionPointProfile.user_id == user.id).first()
+        if cp:
+            facility_name = cp.organization_name
 
     return {
         "access_token": token,
@@ -235,7 +280,9 @@ def login(data: schemas.UserLogin, db: Session = Depends(get_db)):
             "full_name": user.full_name,
             "phone_number": user.phone_number,
             "role": role_val,
-            "total_points": user.total_points or 0
+            "total_points": user.total_points or 0,
+            "account_status": getattr(user, 'account_status', 'active'),
+            "facility_name": facility_name
         }
     }
 
@@ -562,8 +609,12 @@ def update_request_status(
     if not req:
         raise HTTPException(status_code=404, detail=f"Request #{req_id} not found.")
 
-    # Update status
+    # Update status and assignments
     req.status = update.status
+    if update.assigned_driver_id is not None:
+        req.assigned_driver_id = update.assigned_driver_id
+    if update.assigned_collection_point_id is not None:
+        req.assigned_collection_point_id = update.assigned_collection_point_id
 
     # Create milestone for this status change
     milestone = models.PickupMilestone(
@@ -923,6 +974,9 @@ def get_admin_analytics(db: Session = Depends(get_db)):
 def get_all_users(db: Session = Depends(get_db)):
     """Return all users for admin user management."""
     users = db.query(models.User).order_by(models.User.id.desc()).all()
+    facility_profiles = db.query(models.CollectionPointProfile).all()
+    fac_map = {fp.user_id: fp.organization_name for fp in facility_profiles}
+
     return [
         {
             "id": u.id,
@@ -930,6 +984,8 @@ def get_all_users(db: Session = Depends(get_db)):
             "phone_number": u.phone_number,
             "email": u.email,
             "role": u.role,
+            "account_status": getattr(u, 'account_status', 'active'),
+            "facility_name": fac_map.get(u.id) if u.role == "collection_point" else None,
             "total_points": u.total_points or 0,
             "is_verified": u.is_verified,
             "created_at": u.created_at.isoformat() if u.created_at else None,
@@ -937,6 +993,20 @@ def get_all_users(db: Session = Depends(get_db)):
         }
         for u in users
     ]
+
+
+@app.patch("/admin/users/{user_id}/status", dependencies=[Depends(verify_admin_token)])
+def update_user_account_status(user_id: int, status: str, db: Session = Depends(get_db)):
+    """Update user account status (admin only)."""
+    user = db.query(models.User).filter(models.User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    valid_statuses = ["active", "pending", "rejected"]
+    if status not in valid_statuses:
+        raise HTTPException(status_code=400, detail=f"Invalid status. Must be one of: {valid_statuses}")
+    user.account_status = status
+    db.commit()
+    return {"id": user_id, "account_status": status}
 
 
 @app.patch("/admin/users/{user_id}", dependencies=[Depends(verify_admin_token)])
@@ -999,7 +1069,8 @@ def get_all_requests(db: Session = Depends(get_db)):
             submitted_at=req.submitted_at,
             full_name=req.owner.full_name if req.owner else None,
             phone_number=req.owner.phone_number if req.owner else None,
-            assigned_driver_id=None,
+            assigned_driver_id=req.assigned_driver_id,
+            assigned_collection_point_id=req.assigned_collection_point_id,
         )
         for req in requests
     ]

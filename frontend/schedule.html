@@ -51,6 +51,25 @@
             padding: 0 var(--gutter-md);
         }
 
+        /* Time Chips */
+        .time-chip {
+            flex: 1;
+            text-align: center;
+            padding: var(--space-3);
+            border: 1px solid var(--color-border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition-base);
+            color: var(--color-text-secondary);
+        }
+        .time-chip.active {
+            border: 2px solid var(--color-primary);
+            background: var(--color-primary-lighter);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        
         @media (max-width: 768px) {
             .schedule-container {
                 margin: var(--space-6) auto;
@@ -680,9 +699,9 @@
                                     <label>Preferred Time Slot</label>
                                     <input type="hidden" id="time-slot" value="Morning">
                                     <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-2);">
-                                        <div class="time-chip active" data-val="Morning" style="flex: 1; text-align: center; padding: var(--space-3); border: 2px solid var(--color-primary); background: var(--color-primary-lighter); color: var(--color-primary); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; transition: all var(--transition-base);">Morning<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">9 AM - 12 PM</div></div>
-                                        <div class="time-chip" data-val="Afternoon" style="flex: 1; text-align: center; padding: var(--space-3); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); cursor: pointer; font-weight: 500; transition: all var(--transition-base); color: var(--color-text-secondary);">Afternoon<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">12 PM - 4 PM</div></div>
-                                        <div class="time-chip" data-val="Evening" style="flex: 1; text-align: center; padding: var(--space-3); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); cursor: pointer; font-weight: 500; transition: all var(--transition-base); color: var(--color-text-secondary);">Evening<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">4 PM - 7 PM</div></div>
+                                        <div class="time-chip active" data-val="Morning">Morning<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">9 AM - 12 PM</div></div>
+                                        <div class="time-chip" data-val="Afternoon">Afternoon<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">12 PM - 4 PM</div></div>
+                                        <div class="time-chip" data-val="Evening">Evening<div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: 4px;">4 PM - 7 PM</div></div>
                                     </div>
                                 </div>
                             </div>

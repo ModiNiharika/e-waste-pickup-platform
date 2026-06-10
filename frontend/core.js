@@ -49,6 +49,13 @@ function setUser(user) {
 
 function clearUser() {
     localStorage.removeItem(AUTH_STORAGE_KEY);
+    // Clear any cached profile and settings data for isolation
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key && (key.startsWith('profile_') || key.startsWith('settings_'))) {
+            localStorage.removeItem(key);
+        }
+    }
     window.location.href = 'index.html';
 }
 

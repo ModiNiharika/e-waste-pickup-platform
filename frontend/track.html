@@ -1,3 +1,4 @@
+<!-- TRACK_VERSION_TEST_2026 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -676,54 +677,48 @@
                     const today = new Date().toLocaleDateString('en-IN', { year:'numeric', month:'long', day:'numeric' });
 
                     const win = window.open('', '_blank');
-                    win.document.write(`<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Chakra Recycling Certificate</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #f0f4f8; font-family: 'Outfit', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 32px 16px; }
-  .cert { background: #fff; border-radius: 20px; max-width: 720px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.12); overflow: hidden; }
-  .cert-header { background: linear-gradient(160deg, #0B111E 0%, #152035 100%); padding: 40px 48px 32px; text-align: center; position: relative; }
-  .cert-header img { width: 180px; height: auto; }
-  .cert-badge { display: inline-block; background: rgba(0,255,135,0.15); border: 1px solid rgba(0,255,135,0.4); color: #00FF87; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-top: 16px; }
-  .cert-body { padding: 40px 48px; }
-  .cert-title { font-size: 1.6rem; font-weight: 800; color: #0B111E; text-align: center; margin-bottom: 6px; }
-  .cert-subtitle { text-align: center; color: #64748b; font-size: 0.9rem; margin-bottom: 36px; }
-  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
-  .cert-field { background: #f8fafc; border-radius: 12px; padding: 14px 16px; }
-  .cert-field-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-bottom: 4px; }
-  .cert-field-value { font-size: 0.95rem; font-weight: 600; color: #1e293b; }
-  .cert-note { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 32px; }
-  .cert-note-icon { font-size: 1.4rem; flex-shrink: 0; }
-  .cert-note-text { font-size: 0.85rem; color: #166534; line-height: 1.6; }
-  .cert-footer { border-top: 1px solid #e2e8f0; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }
-  .cert-footer-brand { font-size: 0.8rem; color: #94a3b8; }
-  .cert-footer-id { font-size: 0.75rem; color: #cbd5e1; font-family: monospace; }
-  .cert-pre { font-family: monospace; font-size: 0.82rem; background: #f1f5f9; border-radius: 10px; padding: 16px; white-space: pre-wrap; color: #334155; margin-bottom: 24px; max-height: 220px; overflow-y: auto; }
-  @media print { body { background: #fff; } .cert { box-shadow: none; } }
-  @media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr; } .cert-body, .cert-footer { padding-left: 24px; padding-right: 24px; } .cert-header { padding: 28px 24px; } }
-</style>
-</head>
-<body>
-<div class="cert">
-  <div class="cert-header">
-    <img src="chakra.svg" alt="Chakra E-Waste Recycling">
-    <div class="cert-badge">✓ Certified Recycling Record</div>
-  </div>
-  <div class="cert-body">
-    <h1 class="cert-title">Certificate of Responsible Recycling</h1>
-    <p class="cert-subtitle">This certifies that the following e-waste has been responsibly processed.</p>
-    <div class="cert-grid">
+                    win.document.write("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Chakra Recycling Certificate</title>\n");
+                    win.document.write("<link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap\" rel=\"stylesheet\">\n");
+                    win.document.write("<style>\n");
+                    win.document.write("  * { box-sizing: border-box; margin: 0; padding: 0; }\n");
+                    win.document.write("  body { background: #f0f4f8; font-family: 'Outfit', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 32px 16px; }\n");
+                    win.document.write("  .cert { background: #fff; border-radius: 20px; max-width: 720px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.12); overflow: hidden; }\n");
+                    win.document.write("  .cert-header { background: linear-gradient(160deg, #0B111E 0%, #152035 100%); padding: 40px 48px 32px; text-align: center; position: relative; }\n");
+                    win.document.write("  .cert-header img { width: 180px; height: auto; }\n");
+                    win.document.write("  .cert-badge { display: inline-block; background: rgba(0,255,135,0.15); border: 1px solid rgba(0,255,135,0.4); color: #00FF87; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-top: 16px; }\n");
+                    win.document.write("  .cert-body { padding: 40px 48px; }\n");
+                    win.document.write("  .cert-title { font-size: 1.6rem; font-weight: 800; color: #0B111E; text-align: center; margin-bottom: 6px; }\n");
+                    win.document.write("  .cert-subtitle { text-align: center; color: #64748b; font-size: 0.9rem; margin-bottom: 36px; }\n");
+                    win.document.write("  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }\n");
+                    win.document.write("  .cert-field { background: #f8fafc; border-radius: 12px; padding: 14px 16px; }\n");
+                    win.document.write("  .cert-field-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin-bottom: 4px; }\n");
+                    win.document.write("  .cert-field-value { font-size: 0.95rem; font-weight: 600; color: #1e293b; }\n");
+                    win.document.write("  .cert-note { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 32px; }\n");
+                    win.document.write("  .cert-note-icon { font-size: 1.4rem; flex-shrink: 0; }\n");
+                    win.document.write("  .cert-note-text { font-size: 0.85rem; color: #166534; line-height: 1.6; }\n");
+                    win.document.write("  .cert-footer { border-top: 1px solid #e2e8f0; padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; background: #f8fafc; }\n");
+                    win.document.write("  .cert-footer-brand { font-size: 0.8rem; color: #94a3b8; }\n");
+                    win.document.write("  .cert-footer-id { font-size: 0.75rem; color: #cbd5e1; font-family: monospace; }\n");
+                    win.document.write("  .cert-pre { font-family: monospace; font-size: 0.82rem; background: #f1f5f9; border-radius: 10px; padding: 16px; white-space: pre-wrap; color: #334155; margin-bottom: 24px; max-height: 220px; overflow-y: auto; }\n");
+                    win.document.write("  @media print { body { background: #fff; } .cert { box-shadow: none; } }\n");
+                    win.document.write("  @media (max-width: 560px) { .cert-grid { grid-template-columns: 1fr; } .cert-body, .cert-footer { padding-left: 24px; padding-right: 24px; } .cert-header { padding: 28px 24px; } }\n");
+                    win.document.write("</style>\n</head>\n<body>\n");
+                    
+                    win.document.write("<div class=\"cert\">\n  <div class=\"cert-header\">\n    <img src=\"chakra.svg\" alt=\"Chakra E-Waste Recycling\">\n    <div class=\"cert-badge\">✓ Certified Recycling Record</div>\n  </div>\n");
+                    win.document.write("  <div class=\"cert-body\">\n    <h1 class=\"cert-title\">Certificate of Responsible Recycling</h1>\n    <p class=\"cert-subtitle\">This certifies that the following e-waste has been responsibly processed.</p>\n");
+                    
+                    win.document.write(`    <div class="cert-grid">
       <div class="cert-field"><div class="cert-field-label">Certificate Holder</div><div class="cert-field-value">${userName}</div></div>
       <div class="cert-field"><div class="cert-field-label">Request ID</div><div class="cert-field-value">#${id}</div></div>
       <div class="cert-field"><div class="cert-field-label">Issued On</div><div class="cert-field-value">${today}</div></div>
       <div class="cert-field"><div class="cert-field-label">Status</div><div class="cert-field-value" style="color:#16a34a;">♻️ Recycled</div></div>
-    </div>
-    ${certText ? `<div class="cert-pre">${certText.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>` : ''}
-    <div class="cert-note">
+    </div>\n`);
+                    
+                    if (certText) {
+                        win.document.write(`    <div class="cert-pre">${certText.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>\n`);
+                    }
+                    
+                    win.document.write(`    <div class="cert-note">
       <div class="cert-note-icon">🌱</div>
       <div class="cert-note-text">Your e-waste has been responsibly dismantled and recycled in accordance with environmental regulations. All data-bearing devices have been securely wiped. Thank you for contributing to a cleaner planet.</div>
     </div>
@@ -732,9 +727,11 @@
     <div class="cert-footer-brand">Chakra E-Waste Recycling Platform · chakra.eco</div>
     <div class="cert-footer-id">ID: CHAKRA-${id}-${Date.now().toString(36).toUpperCase()}</div>
   </div>
-</div>
-<script>setTimeout(() => window.print(), 600);<\/script>
-</body></html>`);
+</div>\n`);
+                    
+                    win.document.write("<scr" + "ipt>setTimeout(() => window.print(), 600);</scr" + "ipt>\n");
+                    win.document.write("</body>\n</html>");
+                    
                     win.document.close();
                 } else {
                     showToast('Certificate not available yet.', 'info');
