@@ -16,73 +16,50 @@ from promo_service import PromoService
 from referral_service import ReferralService
 from database import engine, SessionLocal
 
-models.Base.metadata.create_all(bind=engine)
+with engine.begin() as conn:
 
-# Startup migrations — add columns and indexes introduced after initial deploy.
-# try/except swallows "already exists" errors so every restart is safe.
-with engine.connect() as _conn:
-    for _stmt in [
-        "ALTER TABLE pickup_requests ADD COLUMN preferred_date VARCHAR",
-        "ALTER TABLE pickup_requests ADD COLUMN time_slot VARCHAR",
-        "ALTER TABLE pickup_requests ADD COLUMN recurring_plan VARCHAR DEFAULT 'One Time'",
-        "ALTER TABLE pickup_requests ADD COLUMN is_rescheduled BOOLEAN DEFAULT FALSE",
-        "ALTER TABLE pickup_requests ADD COLUMN cancellation_reason TEXT",
-        "ALTER TABLE pickup_requests ADD COLUMN submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
-        "ALTER TABLE pickup_requests ADD COLUMN sub_category VARCHAR",
-        "ALTER TABLE pickup_requests ADD COLUMN actual_quantity_collected INTEGER",
-        "ALTER TABLE pickup_requests ADD COLUMN assigned_driver_id INTEGER",
-        "ALTER TABLE pickup_requests ADD COLUMN assigned_collection_point_id INTEGER",
-        "ALTER TABLE pickup_requests ADD COLUMN estimated_weight_kg FLOAT",
-        "ALTER TABLE pickup_requests ADD COLUMN material_breakdown JSON",
-        "ALTER TABLE pickup_requests ADD COLUMN data_wipe_certificate_url VARCHAR",
-        "ALTER TABLE pickup_requests ADD COLUMN driver_photos JSON",
-        "ALTER TABLE pickup_requests ADD COLUMN disposal_date TIMESTAMP",
-        "ALTER TABLE pickup_requests ADD COLUMN recycled_at TIMESTAMP",
-        "ALTER TABLE pickup_requests ADD COLUMN collection_point_notes TEXT",
-        "ALTER TABLE pickup_requests ADD COLUMN promo_code_applied VARCHAR",
-        "ALTER TABLE pickup_requests ADD COLUMN bonus_points_earned INTEGER DEFAULT 0",
-        "ALTER TABLE pickup_requests ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
-        "ALTER TABLE pickup_requests ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
-        "CREATE INDEX IF NOT EXISTS idx_pr_user_id ON pickup_requests (user_id)",
-        "CREATE INDEX IF NOT EXISTS idx_pr_status  ON pickup_requests (status)",
-        "ALTER TABLE users ADD COLUMN email VARCHAR",
-        "ALTER TABLE users ADD COLUMN password_hash VARCHAR",
-        "ALTER TABLE users ADD COLUMN referral_code VARCHAR",
-        "ALTER TABLE users ADD COLUMN role VARCHAR DEFAULT 'customer'",
-        "ALTER TABLE users ADD COLUMN is_verified BOOLEAN DEFAULT FALSE",
-        # Convert existing INTEGER column to BOOLEAN in PostgreSQL (safely ignored in SQLite)
-        "ALTER TABLE users ALTER COLUMN is_verified TYPE BOOLEAN USING (is_verified::BOOLEAN)",
-        "ALTER TABLE users ADD COLUMN notification_preferences JSON DEFAULT '{}'::json",
-        # Fix existing text columns that should be JSON in PostgreSQL
-        "ALTER TABLE users ALTER COLUMN notification_preferences TYPE JSON USING (notification_preferences::JSON)",
-        # PromoCode columns
-        "ALTER TABLE promo_codes ADD COLUMN uses_remaining INTEGER DEFAULT 0",
-        "ALTER TABLE users ADD COLUMN account_status VARCHAR DEFAULT 'active'",
-        "ALTER TABLE users ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
-        "ALTER TABLE users ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
-        "ALTER TABLE promo_codes ADD COLUMN min_points_required INTEGER DEFAULT 0",
-        "ALTER TABLE promo_codes ADD COLUMN expiry_date TIMESTAMP",
-        "ALTER TABLE promo_codes ADD COLUMN uses_remaining INTEGER DEFAULT 0",
-        "ALTER TABLE promo_codes ADD COLUMN min_points_required INTEGER DEFAULT 0",
-        "ALTER TABLE promo_codes ADD COLUMN is_single_use BOOLEAN DEFAULT FALSE",
-        # UserReferral columns
-        "ALTER TABLE user_referrals ADD COLUMN completed_at TIMESTAMP",
-        # Notification columns
-        "ALTER TABLE notifications ADD COLUMN message TEXT",
-        # Lowercase role columns for existing databases
-        "UPDATE users SET role = LOWER(role) WHERE role IS NOT NULL",
-    ]:
+    def run(stmt):
         try:
-            _conn.execute(text(_stmt))
-            _conn.commit()
-            print(f"Startup migration SUCCESS: {_stmt}")
+            conn.execute(text(stmt))
         except Exception as e:
-            _conn.rollback()
-            error_msg = str(e).lower()
-            if "duplicate column" in error_msg or "already exists" in error_msg:
-                pass  # Idempotency achieved, column exists
-            else:
-                print(f"Startup migration warning: {_stmt} - {e}")
+            msg = str(e).lower()
+            if "duplicate column" in msg or "already exists" in msg:
+                return
+            print("Migration error:", stmt, e)
+
+    # USERS
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash VARCHAR")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_code VARCHAR")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR DEFAULT 'customer'")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS account_status VARCHAR DEFAULT 'active'")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+
+    run("""
+        ALTER TABLE users
+        ALTER COLUMN is_verified TYPE BOOLEAN
+        USING (CASE WHEN is_verified = 1 THEN TRUE ELSE FALSE END)
+    """)
+
+    # PICKUP REQUESTS
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS sub_category VARCHAR")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS actual_quantity_collected INTEGER")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS assigned_driver_id INTEGER")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS assigned_collection_point_id INTEGER")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS estimated_weight_kg FLOAT")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS material_breakdown JSONB")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS driver_photos JSONB")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+
+    # INDEXES
+    run("CREATE INDEX IF NOT EXISTS idx_pr_user_id ON pickup_requests(user_id)")
+    run("CREATE INDEX IF NOT EXISTS idx_pr_status ON pickup_requests(status)")
+
+    # NORMALIZE ROLE
+    run("UPDATE users SET role = LOWER(role) WHERE role IS NOT NULL")
 
 app = FastAPI(title="E-Waste Platform API")
 
