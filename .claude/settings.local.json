@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m venv venv)",
+      "PowerShell(cd \"C:\\\\Users\\\\rkran\\\\Downloads\\\\e-waste-pickup-platform\\\\e-waste-pickup-platform\\\\backend\"; .\\\\venv\\\\Scripts\\\\activate; pip install -q -r requirements-local.txt; echo \"✅ Backend dependencies installed\"; uvicorn main:app --reload --port 8000 &)",
+      "Bash(python -c \"from database import SessionLocal; from models import User; db = SessionLocal\\(\\); users = db.query\\(User\\).all\\(\\); print\\(f'Total users: {len\\(users\\)}'\\); [print\\(f'  {u.id}: {u.phone_number} | {u.full_name} | role={u.role}'\\) for u in users]; db.close\\(\\)\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}

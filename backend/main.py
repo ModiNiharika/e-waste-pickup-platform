@@ -1,5 +1,7 @@
 import os
-from fastapi import FastAPI, Depends, HTTPException, Query, Header
+import traceback
+from fastapi import FastAPI, Depends, HTTPException, Query, Header, Request
+from fastapi.responses import JSONResponse
 from typing import Optional
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import text, func
@@ -26,13 +28,30 @@ with engine.connect() as _conn:
         "ALTER TABLE pickup_requests ADD COLUMN is_rescheduled BOOLEAN DEFAULT FALSE",
         "ALTER TABLE pickup_requests ADD COLUMN cancellation_reason TEXT",
         "ALTER TABLE pickup_requests ADD COLUMN submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+        "ALTER TABLE pickup_requests ADD COLUMN sub_category TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN actual_quantity_collected INTEGER",
+        "ALTER TABLE pickup_requests ADD COLUMN assigned_driver_id INTEGER",
+        "ALTER TABLE pickup_requests ADD COLUMN assigned_collection_point_id INTEGER",
+        "ALTER TABLE pickup_requests ADD COLUMN estimated_weight_kg REAL",
+        "ALTER TABLE pickup_requests ADD COLUMN material_breakdown TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN data_wipe_certificate_url TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN driver_photos TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN disposal_date TIMESTAMP",
+        "ALTER TABLE pickup_requests ADD COLUMN recycled_at TIMESTAMP",
+        "ALTER TABLE pickup_requests ADD COLUMN collection_point_notes TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN promo_code_applied TEXT",
+        "ALTER TABLE pickup_requests ADD COLUMN bonus_points_earned INTEGER DEFAULT 0",
+        "ALTER TABLE pickup_requests ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+        "ALTER TABLE pickup_requests ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
         "CREATE INDEX IF NOT EXISTS idx_pr_user_id ON pickup_requests (user_id)",
         "CREATE INDEX IF NOT EXISTS idx_pr_status  ON pickup_requests (status)",
         "ALTER TABLE users ADD COLUMN email TEXT",
         "ALTER TABLE users ADD COLUMN password_hash TEXT",
         "ALTER TABLE users ADD COLUMN referral_code TEXT",
         "ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'customer'",
-        "ALTER TABLE users ADD COLUMN is_verified INTEGER DEFAULT 0",
+        "ALTER TABLE users ADD COLUMN is_verified BOOLEAN DEFAULT FALSE",
+        # Convert existing INTEGER column to BOOLEAN in PostgreSQL (safely ignored in SQLite)
+        "ALTER TABLE users ALTER COLUMN is_verified TYPE BOOLEAN USING (is_verified::BOOLEAN)",
         "ALTER TABLE users ADD COLUMN notification_preferences TEXT DEFAULT '{}'",
         # PromoCode columns
         "ALTER TABLE promo_codes ADD COLUMN uses_remaining INTEGER DEFAULT 0",
@@ -114,11 +133,21 @@ _ALLOWED_ORIGINS = [
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
+    allow_origins=_ALLOWED_ORIGINS,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    # Log the full traceback for debugging on Render
+    traceback.print_exc()
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error. Database schema might be out of sync.", "error": str(exc)},
+        headers={"Access-Control-Allow-Origin": "*"}
+    )
 
 # ─── Admin authentication ─────────────────────────────────────────────────────
 # Set ADMIN_TOKEN as an environment variable on Render.

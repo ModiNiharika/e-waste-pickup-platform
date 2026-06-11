@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+console.log("hello");
+function test() {
+    var win = {};
+    win.document = {};
+    win.document.write = function() {};
+    win.document.write(`<!DOCTYPE html>
+<html>
+<body>
+<script>setTimeout(() => window.print(), 600);</scr` + `ipt>
+</body></html>`);
+    win.document.close();
+}
+window.cancelReq = async function(id) {
+    console.log(id);
+};
+initTracking();
+</script>
+</body>
+</html>
