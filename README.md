@@ -56,10 +56,6 @@ Built as a solo full-stack project to demonstrate end-to-end product development
 
 ![Admin](images/admin.png)
 
-### Facilility Analytics
-
-![Facility Analytics](images/facility-analytics.png)
-
 ### Admin Analytics
 
 ![Admin Analytics](images/admin-analytics.png)
@@ -323,15 +319,15 @@ Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 > | Role | Name | Phone Number | Points / Description |
 > | :--- | :--- | :--- | :--- |
 > | **Customer (Heavy)** | Niharika Sharma | `9999999999` | 3,350 pts (Pre-seeded history) |
-> | **Customer (Medium)** | Priya Mehta | `9876543210` | 1,500 pts |
-> | **Customer (Medium)** | Suresh Patil | `9123456789` | 1,500 pts |
-> | **Customer (Light)** | Kavitha Nair | `7654321098` | 250 pts |
-> | **Customer (New)** | Aditya Rao | `8765432109` | 0 pts |
+> | **Customer (Medium)** | Josphine | `9182731928` |
+> | **Customer** | Suresh Patil | `9123456789` | 
+> | **Customer** | John | `9080706050` | 
+> | **Customer** | Aditya Rao | `8765432109` | 0 pts |
 > | **Driver 1** | Rajesh Kumar | `8888888888` | Vehicle: `KA05MN1234` |
 > | **Driver 2** | Mohammed Ali | `8765432108` | Vehicle: `KA03TF5678` |
-> | **Facility 1** | Amit Joshi | `7777777777` | GreenCycle Hub collection point |
+> | **Facility 1** | Amit Joshi | `8777777777` | GreenCycle Hub collection point |
 > | **Facility 2** | Preethi Reddy | `7666666666` | EcoProcess Centre collection point |
-> | **Super Admin** | Super Admin | `6666666666` | Admin dashboard access |
+> | **Super Admin** | Super Admin | Admin dashboard access |
 >
 > *Note: For administrative API endpoints or direct admin updates, use the Admin Access Code: `ECO-ADMIN-2024`.*
 
