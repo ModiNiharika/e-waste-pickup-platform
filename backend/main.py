@@ -14,52 +14,43 @@ from notification_service import NotificationService, on_item_recycled
 from certificate_service import CertificateService
 from promo_service import PromoService
 from referral_service import ReferralService
-from database import engine, SessionLocal
-
-with engine.begin() as conn:
-
-    def run(stmt):
-        try:
+from database import engine, SessionLocal,Base
+Base.metadata.create_all(bind=engine)
+def run(stmt):
+    try:
+        with engine.begin() as conn:
             conn.execute(text(stmt))
-        except Exception as e:
-            msg = str(e).lower()
-            if "duplicate column" in msg or "already exists" in msg:
-                return
-            print("Migration error:", stmt, e)
+    except Exception as e:
+        print(f"Migration error: {stmt}\n{e}")
 
-    # USERS
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash VARCHAR")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_code VARCHAR")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR DEFAULT 'customer'")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS account_status VARCHAR DEFAULT 'active'")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    run("ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
 
-    run("""
-        ALTER TABLE users
-        ALTER COLUMN is_verified TYPE BOOLEAN
-        USING (CASE WHEN is_verified = 1 THEN TRUE ELSE FALSE END)
-    """)
+# USERS
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash VARCHAR")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_code VARCHAR")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR DEFAULT 'customer'")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS account_status VARCHAR DEFAULT 'active'")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+run("ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
 
-    # PICKUP REQUESTS
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS sub_category VARCHAR")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS actual_quantity_collected INTEGER")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS assigned_driver_id INTEGER")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS assigned_collection_point_id INTEGER")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS estimated_weight_kg FLOAT")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS material_breakdown JSONB")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS driver_photos JSONB")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+# PICKUP REQUESTS
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS sub_category VARCHAR")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS actual_quantity_collected INTEGER")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS assigned_driver_id INTEGER")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS assigned_collection_point_id INTEGER")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS estimated_weight_kg FLOAT")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS material_breakdown JSONB")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS driver_photos JSONB")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+run("ALTER TABLE pickup_requests ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
 
-    # INDEXES
-    run("CREATE INDEX IF NOT EXISTS idx_pr_user_id ON pickup_requests(user_id)")
-    run("CREATE INDEX IF NOT EXISTS idx_pr_status ON pickup_requests(status)")
+# INDEXES
+run("CREATE INDEX IF NOT EXISTS idx_pr_user_id ON pickup_requests(user_id)")
+run("CREATE INDEX IF NOT EXISTS idx_pr_status ON pickup_requests(status)")
 
-    # NORMALIZE ROLE
-    run("UPDATE users SET role = LOWER(role) WHERE role IS NOT NULL")
+# NORMALIZE ROLE
+run("UPDATE users SET role = LOWER(role) WHERE role IS NOT NULL")
 
 app = FastAPI(title="E-Waste Platform API")
 
